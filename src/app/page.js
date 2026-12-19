@@ -33,24 +33,24 @@ const atouts = [
 ];
 
 const etapes = [
-  { src: `${IMG}/etape-croquis.png`, alt: "Croquis coté de la pièce" },
-  { src: `${IMG}/etape-3d.png`, alt: "Modèle 3D de la pièce" },
-  { src: `${IMG}/etape-prototype.png`, alt: "Pièce réelle usinée" },
+  { src: `${IMG}/etape-croquis.webp`, alt: "Croquis coté de la pièce" },
+  { src: `${IMG}/etape-3d.webp`, alt: "Modèle 3D de la pièce" },
+  { src: `${IMG}/etape-prototype.webp`, alt: "Pièce réelle usinée" },
 ];
 
 const projets = [
   {
-    src: `${IMG}/projet-treuil.png`,
+    src: `${IMG}/projet-treuil.webp`,
     titre: "Treuil motorisé de levage",
     texte: "Conception, dimensionnement et réalisation d'un treuil compact pour une application de manutention.",
   },
   {
-    src: `${IMG}/projet-preenseur.png`,
+    src: `${IMG}/projet-preenseur.webp`,
     titre: "Préhenseur automatisé",
     texte: "Conception d'un système de préhension pour la manipulation de pièces, avec étude cinématique et validation par prototype.",
   },
   {
-    src: `${IMG}/projet-reducteur.png`,
+    src: `${IMG}/projet-reducteur.webp`,
     titre: "Réducteur d'entraînement",
     texte: "Étude, conception et réalisation d'un réducteur mécanique intégrant des exigences de performance et de fabrication.",
   },
@@ -92,7 +92,7 @@ export default function HomePage() {
       <div className="max-w-[96rem] mx-auto px-6 md:px-10 pt-6 md:pt-8">
       <section className="relative min-h-[30rem] md:min-h-[38rem] flex items-center overflow-hidden rounded-2xl shadow-xl">
         <Image
-          src={`${IMG}/hero-accueil.png`}
+          src={`${IMG}/hero-accueil.webp`}
           alt="Étudiants du BTS CPI travaillant en CAO et en impression 3D"
           fill
           priority
@@ -134,7 +134,7 @@ export default function HomePage() {
       <section className="max-w-[96rem] mx-auto px-6 md:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-0 items-center">
         <div className="relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden shadow-xl lg:mr-10">
           <Image
-            src={`${IMG}/reducteur.png`}
+            src={`${IMG}/reducteur.webp`}
             alt="Réducteur à engrenages ouvert"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

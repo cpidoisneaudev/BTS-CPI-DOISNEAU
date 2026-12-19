@@ -18,20 +18,20 @@ const IMG = '/images/stage';
 const conteneur = 'max-w-[96rem] mx-auto px-6 md:px-10';
 
 const secteurs = [
-  { label: 'Automobile', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=300&q=80' },
-  { label: 'Aéronautique', img: 'https://images.unsplash.com/photo-1598621961279-557cec9ba744?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-  { label: 'Robotique', img: 'https://images.unsplash.com/photo-1563207153-f403bf289096?w=300&q=80' },
-  { label: 'Médical', img: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=300&q=80' },
-  { label: 'Énergie', img: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=300&q=80' },
-  { label: 'Naval', img: 'https://images.unsplash.com/photo-1775606723628-d91325e20a18?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-  { label: 'Ferroviaire', img: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=300&q=80' },
-  { label: 'Défense', img: 'https://images.unsplash.com/photo-1600959134647-9b373b5082c4?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+  { label: 'Automobile', img: `${IMG}/02_automobile.webp` },
+  { label: 'Aéronautique', img: `${IMG}/03_aeronautique.webp` },
+  { label: 'Robotique', img: `${IMG}/04_robotique.webp` },
+  { label: 'Médical', img: `${IMG}/05_medical.webp` },
+  { label: 'Énergie', img: `${IMG}/06_energie.webp` },
+  { label: 'Naval', img: `${IMG}/07_naval.webp` },
+  { label: 'Ferroviaire', img: `${IMG}/08_ferroviaire.webp` },
+  { label: 'Défense', img: `${IMG}/09_defense.webp` },
 ];
 
 const competences = [
-  { code: 'C1', img: 'competence-c1.png', titre: "S'intégrer dans un environnement professionnel", desc: "Comprendre l'organisation, les méthodes et les enjeux de l'entreprise, et adopter une posture professionnelle." },
-  { code: 'C3', img: 'competence-c3.png', titre: 'Formuler et transmettre des informations', desc: 'Produire, structurer et communiquer des informations techniques adaptées (modèles 3D, plans, notes, rendus, etc.).' },
-  { code: 'C4', img: 'competence-c4.png', titre: "S'impliquer dans un groupe projet", desc: "Collaborer au sein d'une équipe, partager les informations, contribuer aux choix techniques et respecter les objectifs du projet." },
+  { code: 'C1', img: 'competence-c1.webp', titre: "S'intégrer dans un environnement professionnel", desc: "Comprendre l'organisation, les méthodes et les enjeux de l'entreprise, et adopter une posture professionnelle." },
+  { code: 'C3', img: 'competence-c3.webp', titre: 'Formuler et transmettre des informations', desc: 'Produire, structurer et communiquer des informations techniques adaptées (modèles 3D, plans, notes, rendus, etc.).' },
+  { code: 'C4', img: 'competence-c4.webp', titre: "S'impliquer dans un groupe projet", desc: "Collaborer au sein d'une équipe, partager les informations, contribuer aux choix techniques et respecter les objectifs du projet." },
 ];
 
 const etapes = [
@@ -68,12 +68,12 @@ const missions = [
 ];
 
 const conseils = [
-  { img: 'conseil-secteurs.png', titre: 'Cibler les bons secteurs', desc: 'Identifiez les secteurs et entreprises en lien avec la conception de produits (BE, R&D, ingénierie, etc.).' },
-  { img: 'conseil-tot.png', titre: 'Commencez tôt', desc: 'Anticipez vos démarches (2 à 3 mois avant le début du stage) pour multiplier les opportunités.' },
-  { img: 'conseil-cv.png', titre: 'Soignez votre CV', desc: 'Mettez en avant vos compétences techniques (CAO, modélisation, projet) et vos réalisations.' },
-  { img: 'conseil-telephone.png', titre: 'Relancez par téléphone', desc: "Après l'envoi de votre candidature, une relance courtoise permet souvent d'obtenir une réponse plus rapide." },
-  { img: 'conseil-reseaux.png', titre: 'Utilisez les réseaux', desc: "Appuyez-vous sur LinkedIn et le réseau de l'établissement (anciens étudiants, partenaires, etc.)." },
-  { img: 'conseil-lettre.png', titre: 'Personnalisez chaque lettre', desc: "Adaptez votre lettre de motivation à l'entreprise et au contexte de ses activités et projets." },
+  { img: 'conseil-secteurs.webp', titre: 'Cibler les bons secteurs', desc: 'Identifiez les secteurs et entreprises en lien avec la conception de produits (BE, R&D, ingénierie, etc.).' },
+  { img: 'conseil-tot.webp', titre: 'Commencez tôt', desc: 'Anticipez vos démarches (2 à 3 mois avant le début du stage) pour multiplier les opportunités.' },
+  { img: 'conseil-cv.webp', titre: 'Soignez votre CV', desc: 'Mettez en avant vos compétences techniques (CAO, modélisation, projet) et vos réalisations.' },
+  { img: 'conseil-telephone.webp', titre: 'Relancez par téléphone', desc: "Après l'envoi de votre candidature, une relance courtoise permet souvent d'obtenir une réponse plus rapide." },
+  { img: 'conseil-reseaux.webp', titre: 'Utilisez les réseaux', desc: "Appuyez-vous sur LinkedIn et le réseau de l'établissement (anciens étudiants, partenaires, etc.)." },
+  { img: 'conseil-lettre.webp', titre: 'Personnalisez chaque lettre', desc: "Adaptez votre lettre de motivation à l'entreprise et au contexte de ses activités et projets." },
 ];
 
 // Nombre d'entreprises partenaires (document public Firestore)
@@ -160,7 +160,7 @@ export default function StagesPage() {
           </div>
         </div>
         <div className="relative h-64 sm:h-80 lg:h-auto lg:min-h-[26rem] mx-6 md:mx-10 mb-8 lg:my-10 lg:ml-0 rounded-2xl overflow-hidden shadow-xl">
-          <Image src={`${IMG}/hero-stage.png`} alt="Étudiant en stage dans un bureau d'études avec son tuteur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <Image src={`${IMG}/hero-stage.webp`} alt="Étudiant en stage dans un bureau d'études avec son tuteur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
         </div>
       </section>
 
@@ -245,8 +245,8 @@ export default function StagesPage() {
         </Titre>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {[
-            { img: 'u52-rapport.png', alt: 'Étudiant rédigeant son rapport de stage', titre: 'Le rapport numérique', items: rapport },
-            { img: 'u52-soutenance.png', alt: 'Étudiant présentant sa soutenance devant le jury', titre: 'La soutenance orale', items: soutenance },
+            { img: 'u52-rapport.webp', alt: 'Étudiant rédigeant son rapport de stage', titre: 'Le rapport numérique', items: rapport },
+            { img: 'u52-soutenance.webp', alt: 'Étudiant présentant sa soutenance devant le jury', titre: 'La soutenance orale', items: soutenance },
           ].map((b) => (
             <div key={b.titre} className="bg-cpi-card rounded-xl shadow-md overflow-hidden grid grid-cols-1 sm:grid-cols-[45%_55%]">
               <div className="relative h-48 sm:h-auto">
@@ -338,7 +338,7 @@ export default function StagesPage() {
       {/* ===== UNE QUESTION ? ===== */}
       <section className="max-w-[96rem] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center pb-10">
         <div className="relative h-56 sm:h-72 mx-6 md:mx-10 lg:mr-0 rounded-2xl overflow-hidden shadow-xl">
-          <Image src={`${IMG}/contact.png`} alt="Étudiants du BTS CPI en bureau d'études" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src={`${IMG}/contact.webp`} alt="Étudiants du BTS CPI en bureau d'études" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="px-6 md:px-10 pt-8 lg:pt-0">
           <h2 className="font-display font-black text-cpi-navy text-3xl md:text-[2.25rem] leading-tight">
