@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/15 bg-cpi-navy px-6 md:px-10 py-10">
       
-      <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mb-8">
+      <div className="max-w-[96rem] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10 mb-8">
         
         {/* Logo + description - pleine largeur sur mobile */}
         <div className="col-span-2 md:col-span-1">
@@ -56,7 +56,7 @@ export default function Footer() {
       </div>
 
       {/* Bas du footer */}
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-white/15">
+      <div className="max-w-[96rem] mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 pt-6 border-t border-white/15">
         <p className="text-white/70 text-xs text-center sm:text-left">
           © {annee} CPI Doisneau — Lycée Robert Doisneau, Corbeil-Essonnes
         </p>

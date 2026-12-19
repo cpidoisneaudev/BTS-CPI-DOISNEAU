@@ -78,31 +78,35 @@ const Avatar = ({ size = 32 }) => {
   const links = mounted && user ? privateLinks : publicLinks;
 
   return (
-    <nav className="bg-white border-b border-cpi-border sticky top-0 z-50" suppressHydrationWarning>
+    <nav className="bg-cpi-bg/95 backdrop-blur border-b border-cpi-border shadow-sm sticky top-0 z-50" suppressHydrationWarning>
 
-      <div className="flex items-center justify-between px-6 md:px-10 py-4">
+      <div className="flex items-center justify-between gap-6 px-6 md:px-10 py-3">
 
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-4">
-          <span className="font-display font-black text-cpi-navy text-2xl md:text-[28px] leading-none">
+        <Link href="/" className="flex items-center gap-4 shrink-0">
+          <span className="relative font-display font-black text-cpi-navy text-[1.625rem] md:text-[2rem] leading-none tracking-tight pt-2">
+            {/* Arc décoratif au-dessus du logo */}
+            <svg viewBox="0 0 120 20" className="absolute -top-1 left-6 w-24 h-4 text-cpi-teal" fill="none" aria-hidden="true">
+              <path d="M4 17 C 35 -3, 85 -3, 116 10" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+            </svg>
             CPI Doisneau
           </span>
-          <span className="hidden xl:block border-l border-cpi-border pl-4 font-display text-[11px] leading-tight text-cpi-navy">
+          <span className="hidden xl:block border-l-2 border-cpi-navy/30 pl-4 font-display font-bold text-[0.8125rem] leading-snug text-cpi-navy">
             BTS Conception<br />de Produits Industriels<br />
-            <span className="text-cpi-ink/70">Lycée Robert Doisneau</span>
+            <span className="font-normal">Lycée Robert Doisneau</span>
           </span>
         </Link>
 
         {/* Liens desktop */}
-        <div className="hidden lg:flex items-center gap-7">
+        <div className="hidden lg:flex items-center gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm transition-colors ${
+              className={`text-[0.9375rem] font-semibold transition-colors pb-1 border-b-2 ${
                 pathname === link.href
-                  ? 'text-cpi-teal font-semibold border-b-2 border-cpi-teal pb-1'
-                  : 'text-cpi-navy hover:text-cpi-teal'
+                  ? 'text-cpi-teal border-cpi-teal'
+                  : 'text-cpi-navy border-transparent hover:text-cpi-teal'
               }`}
             >
               {link.label}
@@ -116,7 +120,7 @@ const Avatar = ({ size = 32 }) => {
                 🔔
               </span>
               {comptesEnAttente > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[0.625rem] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {comptesEnAttente}
                 </span>
               )}
@@ -165,9 +169,9 @@ const Avatar = ({ size = 32 }) => {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 bg-cpi-navy text-white text-sm font-semibold px-4 py-2.5 rounded-md hover:bg-cpi-teal transition-colors"
+              className="inline-flex items-center gap-2 bg-cpi-navy text-white text-[0.9375rem] font-semibold px-5 py-3 rounded-lg shadow-sm hover:bg-cpi-teal transition-colors"
             >
-              <IconUser size={18} /> Accéder à mon espace
+              <IconUser size={20} /> Accéder à mon espace
             </Link>
           )}
         </div>
@@ -197,7 +201,7 @@ const Avatar = ({ size = 32 }) => {
 
       {/* Menu mobile */}
       {isOpen && (
-        <div className="lg:hidden border-t border-cpi-border bg-white px-6 py-4 flex flex-col gap-4">
+        <div className="lg:hidden border-t border-cpi-border bg-cpi-bg px-6 py-4 flex flex-col gap-4">
           {links.map((link) => (
             <Link
               key={link.href}

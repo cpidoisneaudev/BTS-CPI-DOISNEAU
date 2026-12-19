@@ -17,8 +17,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
-      <body className={`${inter.className} ${merriweather.variable}`}>
+    <html lang="fr" className={merriweather.variable} suppressHydrationWarning>
+      <body className={inter.className}>
         <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
           <AuthProvider>
             <SidebarProvider>
