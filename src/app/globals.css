@@ -60,10 +60,10 @@
   --foreground: var(--text-primary);
 }
 
-/* Grands écrans : tout le site (textes, marges, largeurs en rem) grandit
-   proportionnellement, pour ne pas paraître "perdu" au milieu de l'écran */
-@media (min-width: 1700px) { html { font-size: 18px; } }
-@media (min-width: 2200px) { html { font-size: 20px; } }
+/* Grands écrans (> 1920 px) : tout le site (textes, marges, largeurs en rem)
+   grandit proportionnellement à la largeur de l'écran. Un écran 4K affiche
+   donc exactement la même mise en page qu'un écran 1920 px, en plus grand. */
+@media (min-width: 1920px) { html { font-size: calc(100vw / 120); } }
 
 /* =============================================
    BASE

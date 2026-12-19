@@ -80,7 +80,7 @@ const Avatar = ({ size = 32 }) => {
   return (
     <nav className="bg-cpi-bg/95 backdrop-blur border-b border-cpi-border shadow-sm sticky top-0 z-50" suppressHydrationWarning>
 
-      <div className="flex items-center justify-between gap-6 px-6 md:px-10 py-3">
+      <div className="max-w-[96rem] mx-auto flex items-center justify-between gap-6 px-6 md:px-10 py-3">
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-4 shrink-0">

@@ -1,718 +1,331 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
+import {
+  IconClipboardList, IconBulb, IconDeviceDesktop, IconSettings, IconBox,
+  IconArrowRight, IconUsers, IconExternalLink, IconMail, IconBriefcase,
+} from "@tabler/icons-react";
 
-const matieres = [
-  {
-    icon: "⚙️",
-    titre: "Comportement mécanique",
-    heures: "6h/semaine",
-    desc: "Étude statique, cinématique, dynamique et énergétique des structures. Dimensionnement par la Résistance des Matériaux.",
-    color: "from-[#00b4d8]/20 to-[#00b4d8]/5",
-    border: "border-[#00b4d8]/30",
-  },
-  {
-    icon: "📐",
-    titre: "Construction mécanique",
-    heures: "10h/semaine",
-    desc: "Conception Assistée par Ordinateur (SolidWorks, CATIA V5), dessin technique, spécifications dimensionnelles et géométriques.",
-    color: "from-[#9d95e8]/20 to-[#9d95e8]/5",
-    border: "border-[#9d95e8]/30",
-  },
-  {
-    icon: "🖥️",
-    titre: "Conception mécanique",
-    heures: "4h/semaine",
-    desc: "Analyse fonctionnelle, cahier des charges, recherche de solutions innovantes, maquette numérique 3D et simulation.",
-    color: "from-[#e07b39]/20 to-[#e07b39]/5",
-    border: "border-[#e07b39]/30",
-  },
-  {
-    icon: "🏭",
-    titre: "Industrialisation",
-    heures: "4h/semaine",
-    desc: "Matériaux et procédés de fabrication, préindustrialisation, optimisation des solutions techniques, prototypage.",
-    color: "from-green-500/20 to-green-500/5",
-    border: "border-green-500/30",
-  },
+// Page sans interactivité : rendue côté serveur (plus rapide, pas de "use client")
+// 📁 Photos et logos à déposer dans /public/images/formation/
+const IMG = "/images/formation";
+const PARCOURSUP = "https://www.parcoursup.gouv.fr";
+const conteneur = "max-w-[96rem] mx-auto px-6 md:px-10";
+
+const chiffres = [
+  { valeur: "2 ans", label: "de formation" },
+  { valeur: "8 semaines", label: "de stage en entreprise" },
+  { valeur: "Bac+2", label: "diplôme national" },
 ];
 
+const objectifs = [
+  "Analyser un besoin et un cahier des charges.",
+  "Concevoir des solutions techniques adaptées.",
+  "Modéliser en 3D des produits et réaliser les plans (CAO/DAO).",
+  "Développer et valider des prototypes.",
+];
+
+const matieres = [
+  { img: "matiere-comportement.png", titre: "Comportement mécanique", desc: "Étude des efforts, résistances et déformations (RDM, simulations)." },
+  { img: "matiere-construction.png", titre: "Construction mécanique", desc: "Définition des liaisons, cotation, tolérances et choix des solutions techniques." },
+  { img: "matiere-conception.png", titre: "Conception mécanique", desc: "Conception de produits complexes, assemblages et choix de solutions." },
+  { img: "matiere-industrialisation.png", titre: "Industrialisation", desc: "Préparation de la fabrication, choix de procédés et réalisation de prototypes." },
+];
+
+const generaux = ["Culture générale et expression", "Anglais", "Mathématiques", "Physique-Chimie"];
+
 const competences = [
-  {
-    icon: "📋",
-    titre: "Analyse du besoin",
-    desc: "Rédiger un cahier des charges fonctionnel complet",
-  },
-  {
-    icon: "💡",
-    titre: "Conception préliminaire",
-    desc: "Proposer des solutions techniques innovantes",
-  },
-  {
-    icon: "🖱️",
-    titre: "CAO / DAO",
-    desc: "Maîtriser SolidWorks, CATIA V5 et les outils de simulation",
-  },
-  {
-    icon: "🔩",
-    titre: "Conception détaillée",
-    desc: "Définir et coter les pièces mécaniques",
-  },
-  {
-    icon: "🖨️",
-    titre: "Prototypage",
-    desc: "Réaliser et valider des prototypes physiques et numériques",
-  },
-  {
-    icon: "👥",
-    titre: "Travail collaboratif",
-    desc: "Mener des projets en équipe pluridisciplinaire",
-  },
+  { icon: IconClipboardList, titre: "Analyse du besoin", desc: "Identifier les attentes et les contraintes du projet." },
+  { icon: IconBulb, titre: "Conception préliminaire", desc: "Proposer et comparer des solutions techniques." },
+  { icon: IconDeviceDesktop, titre: "CAO / DAO", desc: "Modéliser en 3D et produire les plans." },
+  { icon: IconSettings, titre: "Conception détaillée", desc: "Définir et valider la solution technique retenue." },
+  { icon: IconBox, titre: "Prototypage", desc: "Réaliser et tester une maquette ou un prototype." },
+];
+
+const logiciels = [
+  { img: "logo-solidworks.png", nom: "SolidWorks" },
+  { img: "logo-catia.png", nom: "CATIA V5" },
+  { img: "logo-rdm6.png", nom: "RDM6" },
+  { img: "logo-topsolid.png", nom: "TopSolid" },
 ];
 
 const debouches = [
-  {
-    metier: "Technicien Bureau d'Études",
-    secteur: "Industrie mécanique",
-    icon: "📊",
-  },
-  {
-    metier: "Dessinateur Projeteur",
-    secteur: "Automobile / Aéronautique",
-    icon: "✏️",
-  },
-  { metier: "Chargé d'Affaires", secteur: "Bureau d'études", icon: "💼" },
-  {
-    metier: "Technicien Méthodes",
-    secteur: "Production industrielle",
-    icon: "⚙️",
-  },
-  { metier: "Designer Industriel", secteur: "Conception produits", icon: "🎨" },
-  {
-    metier: "Responsable de Projet",
-    secteur: "Entreprise industrielle",
-    icon: "🏆",
-  },
+  { metier: "Technicien bureau d'études", desc: "conception, modélisation et mise en plan de produits industriels." },
+  { metier: "Dessinateur projeteur", desc: "réalisation des modèles 3D et de la définition des pièces et ensembles." },
+  { metier: "Technicien méthodes", desc: "préparation et optimisation de la fabrication des produits." },
 ];
 
 const poursuites = [
-  {
-    titre: "Licence Pro",
-    desc: "Conception et Amélioration de Processus Industriels (Bac+3)",
-    icon: "🎓",
-    color: "bg-[#00b4d8]/10 border-[#00b4d8]/30 text-[#00b4d8]",
-  },
-  {
-    titre: "Prépa ATS",
-    desc: "Classe préparatoire pour intégrer les grandes écoles d'ingénieurs",
-    icon: "📚",
-    color: "bg-[#9d95e8]/10 border-[#9d95e8]/30 text-[#9d95e8]",
-  },
-  {
-    titre: "École d'Ingénieurs",
-    desc: "INSA, ICAM, IMT, Arts et Métiers... (Bac+5)",
-    icon: "🏛️",
-    color: "bg-[#e07b39]/10 border-[#e07b39]/30 text-[#e07b39]",
-  },
-  {
-    titre: "BUT / Licence",
-    desc: "3ème année de BUT Génie Mécanique ou Licence généraliste",
-    icon: "📖",
-    color: "bg-green-500/10 border-green-500/30 text-green-400",
-  },
+  { titre: "Licence Pro", desc: "Spécialisation en conception, industrialisation ou production." },
+  { titre: "Prépa ATS", desc: "Préparation en un an aux concours des écoles d'ingénieurs." },
+  { titre: "École d'ingénieurs", desc: "Poursuite d'études par concours ou sur dossier (écoles généralistes ou spécialisées)." },
+  { titre: "BUT / Licence", desc: "Poursuite possible en BUT (ex. GMP) ou en licence universitaire (sciences pour l'ingénieur, mécanique)." },
 ];
 
-const chiffres = [
-  { valeur: "2 ans", label: "de formation intensive", icon: "📅" },
-  { valeur: "32h", label: "de cours par semaine", icon: "⏰" },
-  { valeur: "8 sem.", label: "de stage en entreprise", icon: "🏢" },
-  { valeur: "80", label: "étudiants formés", icon: "👨‍🎓" },
+const bacs = [
+  "Bac général (toutes spécialités)",
+  "Bac STI2D — Sciences et Technologies",
+  "Bac Pro EDPI / MP3D",
+  "Bac Pro TRPM (Technicien en Réalisation de Produits Mécaniques)",
 ];
+
+const qualites = ["Rigueur", "Curiosité", "Créativité", "Esprit d'analyse", "Travail en équipe", "Organisation", "Communication"];
+
+function Souligne({ className = "" }) {
+  return <span className={`block w-16 h-1 rounded-full bg-cpi-teal ${className}`} />;
+}
+
+function Titre({ children, className = "" }) {
+  return (
+    <div className={className}>
+      <h2 className="font-display font-black text-cpi-navy text-3xl md:text-[2.5rem] leading-tight">{children}</h2>
+      <Souligne className="mt-3" />
+    </div>
+  );
+}
+
+// Petit carré bleu-vert devant les listes (comme la maquette)
+const Puce = () => <span className="w-2.5 h-2.5 bg-cpi-teal shrink-0 mt-[0.45rem]" aria-hidden="true" />;
 
 export default function FormationPage() {
   return (
-    <div className="bg-[#0d1117] text-[#e6edf3] min-h-screen">
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#00b4d8]/10 via-transparent to-[#9d95e8]/10 pointer-events-none" />
-        <div className="absolute top-0 left-0 w-96 h-96 bg-[#00b4d8]/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#9d95e8]/5 rounded-full blur-3xl pointer-events-none" />
+    <div className="bg-cpi-bg text-cpi-ink">
 
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative">
-          <div>
-            <div className="inline-flex items-center gap-2 bg-[#00b4d8]/10 border border-[#00b4d8]/30 rounded-full px-4 py-1.5 text-xs text-[#00b4d8] mb-6">
-              🎓 Formation Bac+2 — Lycée Robert Doisneau
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-              BTS <span className="text-[#00b4d8]">Conception</span>
-              <br />
-              de Produits
-              <br />
-              <span className="text-[#9d95e8]">Industriels</span>
-            </h1>
-            <p className="text-[#8b949e] text-base leading-relaxed mb-8 max-w-lg">
-              Formez-vous aux métiers de la conception mécanique et du bureau
-              d'études. Maîtrisez les outils numériques de pointe pour concevoir
-              les produits industriels de demain.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-6 py-3 rounded-lg hover:bg-[#0099bb] transition-colors"
-              >
-                Nous contacter
-              </Link>
-              <a
-                href="https://www.parcoursup.gouv.fr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border border-[#21262d] text-[#e6edf3] text-sm px-6 py-3 rounded-lg hover:border-[#00b4d8] transition-colors"
-              >
-                S'inscrire sur Parcoursup {"→"}
-              </a>
-            </div>
-          </div>
-
-          {/* Image hero — à remplacer */}
-          <div className="hidden lg:block relative h-96 rounded-2xl overflow-hidden border border-[#21262d]">
-            <div className="w-full h-full bg-[#161b22] flex items-center justify-center">
-              <div className="text-center text-[#8b949e]">
-                <div className="text-6xl mb-4">
-                  <Image
-                    src="/tp_CAO.jpg"
-                    alt="BTS CPI — Lycée Robert Doisneau"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <p className="text-sm">Photo des étudiants en TP</p>
-                <p className="text-xs mt-1">(à remplacer)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CHIFFRES CLÉS */}
-      <section className="border-y border-[#21262d] bg-[#161b22]/50">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {chiffres.map((c, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl mb-2">{c.icon}</div>
-                <div className="text-3xl font-bold text-[#00b4d8] mb-1">
-                  {c.valeur}
-                </div>
-                <div className="text-xs text-[#8b949e]">{c.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRÉSENTATION */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Image — à remplacer */}
-          <div className="relative h-80 rounded-2xl overflow-hidden border border-[#21262d] order-2 lg:order-1">
-            <div className="w-full h-full bg-[#161b22] flex items-center justify-center">
-              <div className="text-center text-[#8b949e]">
-                <div className="text-5xl mb-3">
-                                    <Image
-                    src="/salle_cao.jpeg"
-                    alt="BTS CPI — Lycée Robert Doisneau"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <p className="text-sm">Photo salle CAO</p>
-                <p className="text-xs mt-1">(à remplacer)</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="order-1 lg:order-2">
-            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-              La formation
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-5">
-              Devenez expert en
-              <br />
-              <span className="text-[#00b4d8]">conception industrielle</span>
-            </h2>
-            <p className="text-[#8b949e] text-sm leading-relaxed mb-5">
-              Le titulaire du BTS CPI est un concepteur de produits industriels
-              mécaniques. Il travaille en{" "}
-              <strong className="text-[#e6edf3]">Bureau d'Études</strong> où il
-              utilise les outils numériques de modélisation 3D CAO, les outils
-              de calcul et de simulation.
-            </p>
-            <p className="text-[#8b949e] text-sm leading-relaxed mb-6">
-              Il collabore avec des spécialistes des domaines de la
-              motorisation, des automatismes, de l'énergie et des procédés de
-              transformation au sein d'une équipe de conception.
-            </p>
-            <div className="flex flex-col gap-3">
-              {[
-                "✅ Analyser un besoin et rédiger un cahier des charges",
-                "✅ Concevoir des solutions techniques innovantes",
-                "✅ Maîtriser les logiciels CAO professionnels",
-                "✅ Pré-industrialiser et prototyper un produit",
-              ].map((item, i) => (
-                <p key={i} className="text-sm text-[#e6edf3]">
-                  {item}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MATIÈRES */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <div className="text-center mb-12">
-            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-              Programme
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              Les matières enseignées
-            </h2>
-            <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-              Un programme équilibré entre enseignements techniques et généraux
-              pour former des techniciens complets.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {matieres.map((m, i) => (
-              <div
-                key={i}
-                className={`bg-gradient-to-br ${m.color} border ${m.border} rounded-2xl p-6 hover:scale-[1.01] transition-transform`}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="text-4xl">{m.icon}</div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <h3 className="text-base font-semibold text-[#e6edf3]">
-                        {m.titre}
-                      </h3>
-                      <span className="text-xs bg-[#0d1117]/50 text-[#8b949e] px-2 py-1 rounded-full">
-                        {m.heures}
-                      </span>
-                    </div>
-                    <p className="text-sm text-[#8b949e] leading-relaxed">
-                      {m.desc}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Enseignements généraux */}
-          <div className="mt-6 bg-[#161b22] border border-[#21262d] rounded-2xl p-6">
-            <h3 className="text-sm font-semibold text-[#e6edf3] mb-4">
-              📚 Enseignements généraux
-            </h3>
-            <div className="flex flex-wrap gap-3">
-              {[
-                "Culture générale & Expression (3h)",
-                "Anglais LV1 (2h)",
-                "Mathématiques (2h30)",
-                "Physique-Chimie (2h)",
-                "Accompagnement personnalisé (1h30)",
-              ].map((m, i) => (
-                <span
-                  key={i}
-                  className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] px-3 py-1.5 rounded-full"
-                >
-                  {m}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* COMPÉTENCES */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-            Savoir-faire
+      {/* ===== HERO : texte à gauche, photo à droite ===== */}
+      <section className="max-w-[96rem] mx-auto grid grid-cols-1 lg:grid-cols-[45%_55%]">
+        <div className="px-6 md:px-10 py-12 lg:py-16 flex flex-col justify-center">
+          <h1 className="font-display font-black text-cpi-navy text-4xl md:text-5xl xl:text-[3.4rem] leading-[1.1]">
+            BTS Conception de Produits Industriels
+          </h1>
+          <Souligne className="my-6 w-20" />
+          <p className="text-lg md:text-xl text-cpi-navy max-w-xl">
+            Formez-vous aux métiers de la conception mécanique et du bureau d&apos;études.
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
-            Compétences développées
-          </h2>
-          <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-            À l'issue du BTS CPI, vous maîtriserez l'ensemble de la chaîne de
-            conception industrielle.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {competences.map((c, i) => (
-            <div
-              key={i}
-              className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 hover:border-[#00b4d8]/40 transition-colors group"
-            >
-              <div className="text-3xl mb-3">{c.icon}</div>
-              <h3 className="text-sm font-semibold text-[#e6edf3] mb-2 group-hover:text-[#00b4d8] transition-colors">
-                {c.titre}
-              </h3>
-              <p className="text-xs text-[#8b949e] leading-relaxed">{c.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* LOGICIELS */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <div className="text-center mb-12">
-            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-              Outils professionnels
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              Logiciels utilisés
-            </h2>
-            <p className="text-[#8b949e] text-sm">
-              Les mêmes outils que les professionnels de l'industrie
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { nom: "SolidWorks", type: "CAO 3D", icon: "🔷" },
-              { nom: "CATIA V5", type: "CAO 3D avancée", icon: "🔶" },
-              { nom: "RDM6", type: "Calcul de structures", icon: "📊" },
-              { nom: "TopSolid", type: "CAO / FAO", icon: "⚡" },
-            ].map((l, i) => (
-              <div
-                key={i}
-                className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 text-center hover:border-[#00b4d8]/40 transition-colors"
-              >
-                <div className="text-4xl mb-3">{l.icon}</div>
-                <p className="text-sm font-semibold text-[#e6edf3] mb-1">
-                  {l.nom}
-                </p>
-                <p className="text-xs text-[#8b949e]">{l.type}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-4 text-center">
-            <Link
-              href="/logiciels"
-              className="text-sm text-[#00b4d8] hover:underline"
-            >
-              En savoir plus sur les logiciels {"→"}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* STAGE */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-              Expérience terrain
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-5">
-              8 semaines de stage
-              <br />
-              <span className="text-[#00b4d8]">en entreprise</span>
-            </h2>
-            <p className="text-[#8b949e] text-sm leading-relaxed mb-6">
-              En fin de première année, vous intégrez une entreprise
-              industrielle pendant 8 semaines. Cette immersion vous permet de
-              découvrir le monde professionnel, d'appliquer vos connaissances et
-              de rédiger un rapport de stage soutenu devant jury.
-            </p>
-            <div className="flex flex-col gap-3">
-              {[
-                { icon: "🏢", text: "Bureau d'études mécaniques" },
-                { icon: "🚗", text: "Industrie automobile & aéronautique" },
-                { icon: "🤖", text: "Fabricants de machines spéciales" },
-                { icon: "💊", text: "Industries médicales & pharmaceutiques" },
-              ].map((s, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-3 bg-[#161b22] border border-[#21262d] rounded-lg px-4 py-3"
-                >
-                  <span className="text-xl">{s.icon}</span>
-                  <span className="text-sm text-[#8b949e]">{s.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Image stage — à remplacer */}
-          <div className="relative h-80 rounded-2xl overflow-hidden border border-[#21262d]">
-            <div className="w-full h-full bg-[#161b22] flex items-center justify-center">
-              <div className="text-center text-[#8b949e]">
-                <div className="text-5xl mb-3">
-                    <Image
-                    src="/stage.jpg"
-                    alt="BTS CPI — Lycée Robert Doisneau"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                <p className="text-sm">Photo stage en entreprise</p>
-                <p className="text-xs mt-1">(à remplacer)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DÉBOUCHÉS */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <div className="text-center mb-12">
-            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-              Carrière
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              Débouchés professionnels
-            </h2>
-            <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-              Le BTS CPI ouvre les portes de nombreux secteurs industriels en
-              forte demande de techniciens qualifiés.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {debouches.map((d, i) => (
-              <div
-                key={i}
-                className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 hover:border-[#00b4d8]/40 transition-colors group"
-              >
-                <div className="text-3xl mb-3">{d.icon}</div>
-                <h3 className="text-sm font-semibold text-[#e6edf3] mb-1 group-hover:text-[#00b4d8] transition-colors">
-                  {d.metier}
-                </h3>
-                <p className="text-xs text-[#8b949e]">{d.secteur}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Secteurs */}
-          <div className="mt-8 bg-[#161b22] border border-[#21262d] rounded-2xl p-6">
-            <h3 className="text-sm font-semibold text-[#e6edf3] mb-4">
-              🏭 Secteurs d'activité
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "Automobile",
-                "Aéronautique",
-                "Spatial",
-                "Médical",
-                "Agroalimentaire",
-                "Énergie",
-                "Défense",
-                "Mécanique agricole",
-                "Robotique",
-                "Électronique",
-              ].map((s, i) => (
-                <span
-                  key={i}
-                  className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] px-3 py-1.5 rounded-full hover:border-[#00b4d8] hover:text-[#00b4d8] transition-colors cursor-default"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* POURSUITES D'ÉTUDES */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-            Après le BTS
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
-            Poursuites d'études
-          </h2>
-          <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-            Le BTS CPI est un tremplin vers de nombreuses formations
-            supérieures.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {poursuites.map((p, i) => (
-            <div
-              key={i}
-              className={`border rounded-2xl p-6 ${p.color} hover:scale-[1.02] transition-transform`}
-            >
-              <div className="text-3xl mb-3">{p.icon}</div>
-              <h3 className="text-sm font-semibold mb-2">{p.titre}</h3>
-              <p className="text-xs opacity-80 leading-relaxed">{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ADMISSION */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Conditions */}
-            <div>
-              <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-                Rejoindre la formation
-              </p>
-              <h2 className="text-2xl font-bold mb-6">
-                Conditions d'admission
-              </h2>
-              <div className="flex flex-col gap-4">
-                <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-5">
-                  <h3 className="text-sm font-semibold text-[#e6edf3] mb-3">
-                    🎓 Baccalauréats acceptés
-                  </h3>
-                  <div className="flex flex-col gap-2">
-                    {[
-                      "Bac général (toutes spécialités)",
-                      "Bac STI2D — Sciences et Technologies",
-                      "Bac Pro EDPI / MP3D",
-                      "Bac Pro TRPM (Technicien en Réalisation de Produits Mécaniques)",
-                    ].map((b, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-2 text-sm text-[#8b949e]"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#00b4d8] flex-shrink-0" />
-                        {b}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-5">
-                  <h3 className="text-sm font-semibold text-[#e6edf3] mb-3">
-                    ✨ Qualités recherchées
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      "Rigueur",
-                      "Curiosité",
-                      "Créativité",
-                      "Esprit d'analyse",
-                      "Travail en équipe",
-                      "Organisation",
-                      "Communication",
-                    ].map((q, i) => (
-                      <span
-                        key={i}
-                        className="text-xs bg-[#00b4d8]/10 border border-[#00b4d8]/30 text-[#00b4d8] px-2 py-1 rounded-full"
-                      >
-                        {q}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <div className="flex flex-col gap-4">
-              <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-1">
-                Candidature
-              </p>
-              <h2 className="text-2xl font-bold mb-2">Comment s'inscrire ?</h2>
-              <p className="text-[#8b949e] text-sm leading-relaxed mb-4">
-                Les candidatures se font via la plateforme nationale Parcoursup.
-                N'hésitez pas à nous contacter pour toute question sur la
-                formation.
-              </p>
-
-              <div className="flex flex-col gap-3">
-                <a
-                  href="https://www.parcoursup.gouv.fr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-6 py-4 rounded-xl hover:bg-[#0099bb] transition-colors group"
-                >
-                  <span>Candidater sur Parcoursup</span>
-                  <span className="group-hover:translate-x-1 transition-transform">
-                    {"→"}
-                  </span>
-                </a>
-                <Link
-                  href="/contact"
-                  className="flex items-center justify-between border border-[#21262d] text-[#e6edf3] text-sm px-6 py-4 rounded-xl hover:border-[#00b4d8] transition-colors group"
-                >
-                  <span>Contacter l'équipe pédagogique</span>
-                  <span className="group-hover:translate-x-1 transition-transform">
-                    →
-                  </span>
-                </Link>
-                <Link
-                  href="/stages"
-                  className="flex items-center justify-between border border-[#21262d] text-[#e6edf3] text-sm px-6 py-4 rounded-xl hover:border-[#00b4d8] transition-colors group"
-                >
-                  <span>Rechercher un stage</span>
-                  <span className="group-hover:translate-x-1 transition-transform">
-                    {"→"}
-                  </span>
-                </Link>
-              </div>
-
-              {/* Stats taux réussite */}
-              <div className="mt-2 bg-gradient-to-r from-green-500/10 to-[#00b4d8]/10 border border-green-500/20 rounded-xl p-5">
-                <div className="flex items-center gap-3">
-                  <div className="text-3xl">🏆</div>
-                  <div>
-                    <p className="text-2xl font-bold text-green-400">+90%</p>
-                    <p className="text-xs text-[#8b949e]">
-                      Taux de réussite moyen au BTS CPI en France
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA FINAL */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20 text-center">
-        <div className="bg-gradient-to-br from-[#00b4d8]/10 via-[#161b22] to-[#9d95e8]/10 border border-[#21262d] rounded-3xl p-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Prêt à rejoindre le
-            <br />
-            <span className="text-[#00b4d8]">BTS CPI Doisneau ?</span>
-          </h2>
-          <p className="text-[#8b949e] text-sm max-w-lg mx-auto mb-8">
-            Rejoignez une formation d'excellence et devenez l'expert en
-            conception industrielle que les entreprises recherchent.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-8 py-3.5 rounded-xl hover:bg-[#0099bb] transition-colors"
-            >
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
+            <a href={PARCOURSUP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center bg-cpi-navy text-white font-semibold px-6 py-3.5 rounded-md hover:bg-cpi-teal transition-colors">
+              Candidater sur Parcoursup
+            </a>
+            <Link href="/contact" className="inline-flex items-center justify-center border-2 border-cpi-navy text-cpi-navy font-semibold px-6 py-3 rounded-md hover:bg-cpi-navy hover:text-white transition-colors">
               Nous contacter
             </Link>
-            <Link
-              href="/equipe"
-              className="border border-[#21262d] text-[#e6edf3] text-sm px-8 py-3.5 rounded-xl hover:border-[#00b4d8] transition-colors"
-            >
-              Voir l'équipe pédagogique
+          </div>
+        </div>
+        <div className="relative h-64 sm:h-80 lg:h-auto lg:min-h-[26rem]">
+          <Image src={`${IMG}/hero-formation.png`} alt="Étudiants du BTS CPI en conception assistée par ordinateur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+        </div>
+      </section>
+
+      {/* ===== CHIFFRES CLÉS ===== */}
+      <section className="bg-cpi-band text-white">
+        <div className={`${conteneur} grid grid-cols-3 divide-x divide-white/40 py-5`}>
+          {chiffres.map((c) => (
+            <div key={c.valeur} className="text-center px-2">
+              <p className="font-display font-bold text-xl sm:text-2xl md:text-4xl leading-tight">{c.valeur}</p>
+              <p className="text-sm md:text-lg text-white/90">{c.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== DEVENEZ EXPERT ===== */}
+      <section className={`${conteneur} pt-10 pb-0`}>
+        <Titre className="mb-6">Devenez expert en conception industrielle</Titre>
+      </section>
+      <section className="max-w-[96rem] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center">
+        <div className="relative h-64 sm:h-80 lg:h-[22rem]">
+          <Image src={`${IMG}/expert.png`} alt="Étudiant mesurant une pièce de réducteur au pied à coulisse" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="px-6 md:px-10 lg:px-12 py-10 text-cpi-navy">
+          <p className="text-lg leading-relaxed mb-5">
+            Le BTS CPI vous forme à la conception, au développement et à la définition de produits
+            industriels, de l&apos;analyse du besoin jusqu&apos;à la réalisation de prototypes.
+          </p>
+          <ul className="space-y-2.5">
+            {objectifs.map((o) => (
+              <li key={o} className="flex gap-3 text-lg"><Puce />{o}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ===== MATIÈRES ===== */}
+      <section className="border-t border-cpi-border">
+        <div className={`${conteneur} py-10`}>
+          <Titre className="mb-6">Les matières enseignées</Titre>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {matieres.map((m) => (
+              <article key={m.titre}>
+                <div className="relative aspect-[2/1] bg-white">
+                  <Image src={`${IMG}/${m.img}`} alt={m.titre} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <h3 className="font-bold text-cpi-navy text-lg mt-3">{m.titre}</h3>
+                <p className="text-sm text-cpi-navy/90 leading-snug">{m.desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 bg-white/70 border border-cpi-border rounded-md px-5 py-3 flex flex-col md:flex-row md:items-center gap-3 md:gap-0">
+            <p className="font-bold text-cpi-navy md:pr-6 md:mr-6 md:border-r md:border-cpi-navy/40 shrink-0">Enseignements généraux</p>
+            <ul className="flex flex-wrap md:flex-nowrap md:justify-between md:flex-1 gap-x-8 gap-y-2">
+              {generaux.map((g) => (
+                <li key={g} className="flex items-center gap-2 text-sm text-cpi-navy">
+                  <span className="w-2.5 h-2.5 bg-cpi-teal" aria-hidden="true" />{g}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== COMPÉTENCES : 5 étapes reliées par des flèches ===== */}
+      <section className="border-t border-cpi-border">
+        <div className={`${conteneur} py-10`}>
+          <Titre className="mb-8">Compétences développées</Titre>
+          <ol className="flex flex-col md:flex-row md:items-start gap-6 md:gap-2">
+            {competences.map(({ icon: Icon, titre, desc }, i) => (
+              <li key={titre} className="contents">
+                <div className="flex-1 text-center">
+                  <Icon size={64} stroke={1.2} className="text-cpi-navy mx-auto" />
+                  <h3 className="font-bold text-cpi-navy mt-3">{titre}</h3>
+                  <p className="text-sm text-cpi-navy/90 leading-snug mt-1">{desc}</p>
+                </div>
+                {i < competences.length - 1 && (
+                  <IconArrowRight size={30} className="text-cpi-teal shrink-0 mx-auto md:mt-6 rotate-90 md:rotate-0" aria-hidden="true" />
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8 flex items-center gap-4">
+            <span className="hidden md:block flex-1 h-px bg-cpi-navy/30" />
+            <p className="flex items-center gap-3 text-cpi-navy text-sm md:text-base">
+              <IconUsers size={26} stroke={1.4} className="shrink-0" />
+              <span><strong>Un travail en mode projet et en collaboration,</strong> au plus proche des pratiques du bureau d&apos;études.</span>
+            </p>
+            <span className="hidden md:block flex-1 h-px bg-cpi-navy/30" />
+          </div>
+        </div>
+      </section>
+
+      {/* ===== LOGICIELS ===== */}
+      <section className="border-y border-cpi-border bg-white/40">
+        <div className={`${conteneur} py-5 flex flex-col lg:flex-row lg:items-center gap-5`}>
+          <h2 className="font-display font-black text-cpi-navy text-2xl md:text-3xl shrink-0 lg:pr-10">Logiciels utilisés</h2>
+          <ul className="grid grid-cols-2 md:grid-cols-4 flex-1 md:divide-x md:divide-cpi-navy/30">
+            {logiciels.map((l) => (
+              <li key={l.nom} className="relative h-12 md:h-10 mx-6">
+                <Image src={`${IMG}/${l.img}`} alt={l.nom} fill sizes="200px" className="object-contain" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ===== STAGE (photo + texte) | DÉBOUCHÉS ===== */}
+      <section className="max-w-[96rem] mx-auto grid grid-cols-1 lg:grid-cols-[60%_40%]">
+        <div className="relative min-h-[18rem] lg:min-h-[20rem] flex items-center overflow-hidden">
+          <Image src={`${IMG}/stage.png`} alt="Étudiant en stage dans un bureau d'études" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-cpi-navy/90 via-cpi-navy/70 to-transparent" />
+          <div className="relative px-6 md:px-10 py-10 max-w-md text-white">
+            <h2 className="font-display font-black text-3xl md:text-[2.5rem] leading-tight">8 semaines<br />en entreprise</h2>
+            <p className="mt-4 leading-snug text-white/95">
+              Une immersion en milieu professionnel pour mettre en pratique vos compétences,
+              découvrir le fonctionnement d&apos;un bureau d&apos;études et renforcer votre projet.
+            </p>
+          </div>
+        </div>
+        <div className="px-6 md:px-10 py-10 flex flex-col justify-center">
+          <h2 className="font-display font-black text-cpi-navy text-2xl md:text-3xl mb-5">Débouchés professionnels</h2>
+          <ul className="space-y-4">
+            {debouches.map((d) => (
+              <li key={d.metier} className="flex gap-3 text-cpi-navy">
+                <Puce /><span><strong>{d.metier} :</strong> {d.desc}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ===== POURSUITES D'ÉTUDES ===== */}
+      <section className="border-t border-cpi-border">
+        <div className={`${conteneur} py-10`}>
+          <h2 className="font-display font-black text-cpi-navy text-2xl md:text-3xl mb-6">Poursuites d&apos;études</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 lg:divide-x lg:divide-cpi-navy/30">
+            {poursuites.map((p, i) => (
+              <li key={p.titre} className={`${i > 0 ? "lg:pl-8" : ""} lg:pr-8`}>
+                <h3 className="font-display font-bold text-cpi-navy text-lg">{p.titre}</h3>
+                <p className="text-sm text-cpi-navy/90 leading-snug mt-1">{p.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ===== CONDITIONS D'ADMISSION ===== */}
+      <section className="max-w-[96rem] mx-auto border-t border-cpi-border grid grid-cols-1 lg:grid-cols-[68%_32%]">
+        <div className="px-6 md:px-10 py-10">
+          <Titre className="mb-6">Conditions d&apos;admission</Titre>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 md:divide-x md:divide-cpi-navy/30">
+            <div className="md:pr-8">
+              <h3 className="font-display font-bold text-cpi-navy text-xl bg-cpi-border/70 px-4 py-2 mb-4">Baccalauréats acceptés</h3>
+              <ul className="space-y-2 pl-4">
+                {bacs.map((b) => (
+                  <li key={b} className="flex gap-3 text-cpi-navy text-lg leading-snug">
+                    <span className="w-2 h-2 rounded-full bg-cpi-teal shrink-0 mt-2.5" aria-hidden="true" />{b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="md:pl-8">
+              <h3 className="font-display font-bold text-cpi-navy text-xl bg-cpi-border/70 px-4 py-2 mb-4">Qualités recherchées</h3>
+              <ul className="space-y-1 pl-4">
+                {qualites.map((q) => (
+                  <li key={q} className="flex gap-3 text-cpi-navy text-lg leading-snug">
+                    <span className="w-2 h-2 rounded-full bg-cpi-teal shrink-0 mt-2.5" aria-hidden="true" />{q}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="relative h-64 lg:h-auto">
+          <Image src={`${IMG}/admission.png`} alt="Plan technique et pièce mécanique" fill sizes="(min-width: 1024px) 32vw, 100vw" className="object-cover" />
+        </div>
+      </section>
+
+      {/* ===== COMMENT S'INSCRIRE ===== */}
+      <section className="border-t border-cpi-border">
+        <div className={`${conteneur} py-10`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[60%_40%] gap-8 lg:gap-0 items-center">
+            <div className="lg:pr-10 lg:border-r lg:border-cpi-navy/30">
+              <Titre className="mb-5">Comment s&apos;inscrire ?</Titre>
+              <p className="text-lg text-cpi-navy leading-relaxed">
+                Les candidatures se font via la plateforme nationale Parcoursup.
+                N&apos;hésitez pas à nous contacter pour toute question sur la formation.
+              </p>
+            </div>
+            <div className="lg:pl-12">
+              {/* ⚠️ Chiffre à vérifier avant publication */}
+              <p className="font-display font-black text-cpi-teal text-5xl md:text-6xl">+90%</p>
+              <p className="text-lg text-cpi-navy mt-1">Taux de réussite moyen au BTS CPI en France</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-10">
+            <a href={PARCOURSUP} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-3 bg-cpi-navy text-white font-semibold text-lg px-6 py-4 rounded-md hover:bg-cpi-teal transition-colors">
+              <IconExternalLink size={24} /> Candidater sur Parcoursup
+            </a>
+            <Link href="/contact" className="flex items-center justify-center gap-3 border-2 border-cpi-teal text-cpi-navy font-semibold text-lg px-6 py-3.5 rounded-md hover:bg-white transition-colors">
+              <IconMail size={24} /> Contacter l&apos;équipe pédagogique
+            </Link>
+            <Link href="/stages" className="flex items-center justify-center gap-3 border-2 border-cpi-teal text-cpi-navy font-semibold text-lg px-6 py-3.5 rounded-md hover:bg-white transition-colors">
+              <IconBriefcase size={24} /> Rechercher un stage
             </Link>
           </div>
         </div>
       </section>
+
+
+
     </div>
   );
 }
