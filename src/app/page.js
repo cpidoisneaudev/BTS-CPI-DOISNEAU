@@ -80,7 +80,7 @@ export default function HomePage() {
               </Link>
             )}
             <Link
-              href="/programme"
+              href="/formation"
               className="border border-[#30363d] text-[#e6edf3] text-sm px-6 py-3 rounded-lg hover:border-[#8b949e] transition-colors text-center"
             >
               Découvrir le BTS

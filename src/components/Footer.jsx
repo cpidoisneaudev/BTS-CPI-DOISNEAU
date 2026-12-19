@@ -27,7 +27,7 @@ export default function Footer() {
         <div>
           <h4 className="text-[#e6edf3] text-sm font-medium mb-4">Formation</h4>
           <div className="flex flex-col gap-2">
-            <Link href="/programme" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Programme</Link>
+            <Link href="/formation" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Programme</Link>
             <Link href="/equipe" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Équipe éducative</Link>
             <Link href="/logiciels" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Logiciels</Link>
             <Link href="/stages" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Recherche de stage</Link>
@@ -38,8 +38,8 @@ export default function Footer() {
         <div>
           <h4 className="text-[#e6edf3] text-sm font-medium mb-4">Espace privé</h4>
           <div className="flex flex-col gap-2">
-            <Link href="/app/dashboard" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Dashboard étudiant</Link>
-            <Link href="/app/dashboard" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Espace professeur</Link>
+            <Link href="/dashboard" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Dashboard étudiant</Link>
+            <Link href="/dashboard" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Espace professeur</Link>
             <Link href="/login" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Connexion</Link>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function Footer() {
         <div>
           <h4 className="text-[#e6edf3] text-sm font-medium mb-4">Lycée</h4>
           <div className="flex flex-col gap-2">
-            <a href="https://lycee-doisneau.fr" target="_blank" rel="noopener noreferrer" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Site du lycée</a>
+            <a href="https://lyc-doisneau-corbeil.ac-versailles.fr/" target="_blank" rel="noopener noreferrer" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Site du lycée</a>
             <Link href="/contact" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Contact</Link>
             <Link href="/mentions-legales" className="text-[#8b949e] text-sm hover:text-[#e6edf3] transition-colors">Mentions légales</Link>
           </div>

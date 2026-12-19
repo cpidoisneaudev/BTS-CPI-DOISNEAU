@@ -139,9 +139,9 @@ const Avatar = ({ size = 32 }) => {
 
               {userData?.role === 'ADMIN' && (
                 <Link
-                  href="/admin"
+                  href="/admin/utilisateurs"
                   className={`text-sm transition-colors ${
-                    pathname === '/admin'
+                    pathname.startsWith('/admin')
                       ? 'text-[#e6edf3]'
                       : 'text-[#8b949e] hover:text-[#e6edf3]'
                   }`}
@@ -234,7 +234,7 @@ const Avatar = ({ size = 32 }) => {
               </Link>
               {userData?.role === 'ADMIN' && (
                 <Link
-                  href="/admin"
+                  href="/admin/utilisateurs"
                   onClick={() => setIsOpen(false)}
                   className="text-sm py-2 border-b border-[#21262d] text-[#8b949e] hover:text-[#e6edf3]"
                 >
