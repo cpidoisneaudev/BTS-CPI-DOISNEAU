@@ -96,7 +96,7 @@ export default function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[center_25%]"
         />
         {/* Voile pour garder le texte lisible sur la photo (plus fort sur mobile) */}
         <div className="absolute inset-0 bg-cpi-navy/65 md:bg-transparent md:bg-gradient-to-r md:from-cpi-navy/75 md:via-cpi-navy/25 md:to-transparent" />
@@ -177,14 +177,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {etapes.map((etape, i) => (
               <div key={etape.src} className="contents">
-                <div className="relative w-full h-44 sm:h-36 md:h-40 rounded-lg overflow-hidden shadow-lg bg-white/10">
-                  <Image src={etape.src} alt={etape.alt} fill sizes="(min-width: 640px) 22vw, 100vw" className="object-cover" />
+                <div className="relative flex-1 aspect-[4/3] rounded-lg overflow-hidden shadow-lg bg-white/10">
+                  <Image src={etape.src} alt={etape.alt} fill sizes="(min-width: 1024px) 22vw, 33vw" className="object-cover" />
                 </div>
                 {i < etapes.length - 1 && (
-                  <IconChevronRight size={28} className="shrink-0 rotate-90 sm:rotate-0" aria-hidden="true" />
+                  <IconChevronRight className="shrink-0 w-5 h-5 sm:w-7 sm:h-7" aria-hidden="true" />
                 )}
               </div>
             ))}
