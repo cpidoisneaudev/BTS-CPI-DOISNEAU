@@ -189,7 +189,7 @@ export default function EpreuvesPage() {
           {/* Image — remplace /epreuves-hero.jpg par ta vraie photo dans /public */}
           <div className="hidden lg:block relative h-96 rounded-2xl overflow-hidden border border-[#21262d]">
             <Image
-              src="/epreuves-hero.jpg"
+              src="/examens.jpg"
               alt="Étudiants BTS CPI en salle d'examen"
               fill
               className="object-cover"
@@ -203,7 +203,7 @@ export default function EpreuvesPage() {
               <div className="text-center text-[#8b949e]">
                 <div className="text-6xl mb-4">
                                       <Image
-                    src="/devoir.jpg"
+                    src="/examens_V1.jpg"
                     alt="BTS CPI — Lycée Robert Doisneau"
                     fill
                     className="object-cover"

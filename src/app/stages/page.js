@@ -1,7 +1,12 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { useAuth } from '@/lib/AuthContext';
 
 const competences = [
   {
@@ -39,49 +44,6 @@ const etapes = [
   { num: '06', titre: 'Rédiger le rapport', desc: "Rapport numérique de 30 pages + annexes en anglais. Visé par l'entreprise avant remise.", icon: '📝' },
 ];
 
-const documents = [
-  {
-    titre: 'Lettre de motivation',
-    desc: "Exemple de lettre destinée au DRH ou responsable Bureau d'Études.",
-    taille: '36.3 KB',
-    href: '/documents/lettre-motivation.pdf',
-    color: 'border-[#00b4d8]/30 hover:border-[#00b4d8]',
-    badge: 'PDF',
-    badgeColor: 'bg-[#00b4d8]/10 text-[#00b4d8] border-[#00b4d8]/30',
-    icon: '✉️',
-  },
-  {
-    titre: 'Curriculum Vitae (CV)',
-    desc: 'Exemple de CV — structure à reproduire avec vos informations réelles.',
-    taille: '129.4 KB',
-    href: '/documents/cv-exemple.pdf',
-    color: 'border-[#9d95e8]/30 hover:border-[#9d95e8]',
-    badge: 'PDF',
-    badgeColor: 'bg-[#9d95e8]/10 text-[#9d95e8] border-[#9d95e8]/30',
-    icon: '👤',
-  },
-  {
-    titre: "Lettre d'acceptation",
-    desc: "À remettre à l'administration du lycée une fois l'entreprise trouvée.",
-    taille: '186.6 KB',
-    href: '/documents/lettre-acceptation.pdf',
-    color: 'border-[#e07b39]/30 hover:border-[#e07b39]',
-    badge: 'PDF',
-    badgeColor: 'bg-[#e07b39]/10 text-[#e07b39] border-[#e07b39]/30',
-    icon: '📄',
-  },
-  {
-    titre: 'Grille évaluation tuteur',
-    desc: 'Grille destinée au tuteur en entreprise pour évaluer le stagiaire.',
-    taille: '84.7 KB',
-    href: '/documents/grille-tuteur.pdf',
-    color: 'border-green-500/30 hover:border-green-500',
-    badge: 'PDF',
-    badgeColor: 'bg-green-500/10 text-green-400 border-green-500/30',
-    icon: '📊',
-  },
-];
-
 const conseils = [
   { titre: 'Cibler les bons secteurs', desc: "Automobile, aéronautique, médical, robotique — cherchez des entreprises avec un vrai Bureau d'Études mécanique.", img: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=300&q=80' },
   { titre: 'Commencez tôt', desc: "Ne cherchez pas en avril ! Démarrez vos recherches dès janvier-février pour les meilleures opportunités.", img: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=300&q=80' },
@@ -102,7 +64,58 @@ const secteurs = [
   { label: 'Défense', detail: 'Systèmes hydrauliques', img: 'https://images.unsplash.com/photo-1600959134647-9b373b5082c4?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
 ];
 
+const missionsEntreprises = [
+  { titre: 'Conception de pièces', desc: "Modélisation 3D, mise en plan, calculs de dimensionnement sur SolidWorks ou CATIA V5.", icon: '⚙️' },
+  { titre: 'Amélioration produit', desc: "Analyse de l'existant, propositions d'optimisation technique ou industrielle.", icon: '📈' },
+  { titre: "Support Bureau d'Études", desc: "Participation aux revues de conception, mise à jour de dossiers techniques.", icon: '📐' },
+  { titre: 'Veille technologique', desc: "Recherche de solutions techniques, comparatif de matériaux ou de procédés.", icon: '🔎' },
+];
+
+function useStatEntreprises() {
+  const [count, setCount] = useState(null);
+
+  useEffect(() => {
+    let annule = false;
+    getDoc(doc(db, 'statsPubliques', 'stages'))
+      .then((snap) => {
+        if (annule) return;
+        if (snap.exists() && typeof snap.data().nombreEntreprises === 'number') {
+          setCount(snap.data().nombreEntreprises);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      annule = true;
+    };
+  }, []);
+
+  return count;
+}
+
 export default function StagesPage() {
+  const { userData, loading } = useAuth();
+  const router = useRouter();
+  const nombreEntreprises = useStatEntreprises();
+
+  const estConnecteVersStage =
+    userData?.role === 'ETUDIANT' || userData?.role === 'PROF' || userData?.role === 'ADMIN';
+
+  // Redirection automatique : un utilisateur connecté n'a rien à faire sur la page publique,
+  // il est renvoyé directement vers son espace Stage dédié.
+  useEffect(() => {
+    if (!loading && estConnecteVersStage) {
+      router.replace('/dashboard/stages');
+    }
+  }, [loading, estConnecteVersStage, router]);
+
+  if (loading || estConnecteVersStage) {
+    return (
+      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#0d1117] text-[#e6edf3] min-h-screen">
 
@@ -137,8 +150,8 @@ export default function StagesPage() {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <a href="#documents" className="bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-6 py-3 rounded-lg hover:bg-[#0099bb] transition-colors">
-                Télécharger les documents
+              <a href="#comment-ca-marche" className="bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-6 py-3 rounded-lg hover:bg-[#0099bb] transition-colors">
+                Découvrir le fonctionnement
               </a>
               <Link href="/contact" className="border border-[#21262d] text-[#e6edf3] text-sm px-6 py-3 rounded-lg hover:border-[#00b4d8] transition-colors">
                 Contacter l'équipe
@@ -155,9 +168,7 @@ export default function StagesPage() {
               className="object-cover"
               priority
             />
-            {/* Overlay gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117]/60 via-transparent to-transparent"/>
-            {/* Badge flottant */}
             <div className="absolute bottom-6 left-6 bg-[#0d1117]/80 backdrop-blur-sm border border-[#21262d] rounded-xl px-4 py-3">
               <p className="text-xs text-[#8b949e]">Stage en entreprise</p>
               <p className="text-sm font-semibold text-[#e6edf3]">Bureau d'Études industriel</p>
@@ -166,7 +177,7 @@ export default function StagesPage() {
         </div>
       </section>
 
-      {/* ── OBJECTIFS ── */}
+      {/* ── PRÉSENTATION GÉNÉRALE ── */}
       <section className="border-y border-[#21262d] bg-[#161b22]/50">
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-10">
           <p className="text-xs text-[#8b949e] text-center mb-6 uppercase tracking-widest">
@@ -181,27 +192,27 @@ export default function StagesPage() {
         </div>
       </section>
 
-{/* ── SECTEURS ── */}
-<section className="max-w-6xl mx-auto px-6 md:px-10 py-10">
-  <p className="text-xs text-[#8b949e] uppercase tracking-widest mb-5 text-center">Secteurs d'accueil</p>
-  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-    {secteurs.map((s, i) => (
-      <div key={i} className="relative h-36 rounded-xl overflow-hidden border border-[#21262d] group cursor-default">
-        <Image
-          src={s.img}
-          alt={s.label}
-          fill
-          className="object-cover group-hover:scale-110 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117]/90 via-[#0d1117]/30 to-transparent"/>
-        <div className="absolute bottom-0 left-0 right-0 p-3">
-          <p className="text-sm font-semibold text-[#e6edf3] leading-tight">{s.label}</p>
-          <p className="text-[10px] text-[#8b949e] mt-0.5">{s.detail}</p>
+      {/* ── SECTEURS ── */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-10">
+        <p className="text-xs text-[#8b949e] uppercase tracking-widest mb-5 text-center">Secteurs d'accueil</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {secteurs.map((s, i) => (
+            <div key={i} className="relative h-36 rounded-xl overflow-hidden border border-[#21262d] group cursor-default">
+              <Image
+                src={s.img}
+                alt={s.label}
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117]/90 via-[#0d1117]/30 to-transparent"/>
+              <div className="absolute bottom-0 left-0 right-0 p-3">
+                <p className="text-sm font-semibold text-[#e6edf3] leading-tight">{s.label}</p>
+                <p className="text-[10px] text-[#8b949e] mt-0.5">{s.detail}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-    ))}
-  </div>
-</section>
+      </section>
 
       {/* ── COMPÉTENCES ── */}
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-16">
@@ -216,7 +227,6 @@ export default function StagesPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {competences.map((c, i) => (
             <div key={i} className={`border rounded-2xl overflow-hidden ${c.color}`}>
-              {/* Image */}
               <div className="relative h-40 w-full">
                 <Image src={c.img} alt={c.titre} fill className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117]/70 to-transparent"/>
@@ -224,7 +234,6 @@ export default function StagesPage() {
                   {c.code}
                 </span>
               </div>
-              {/* Contenu */}
               <div className="p-5">
                 <h3 className="text-sm font-semibold text-[#e6edf3] mb-2">{c.titre}</h3>
                 <p className="text-xs text-[#8b949e] leading-relaxed">{c.desc}</p>
@@ -235,7 +244,7 @@ export default function StagesPage() {
       </section>
 
       {/* ── ÉTAPES ── */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
+      <section id="comment-ca-marche" className="bg-[#161b22]/30 py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="text-center mb-12">
             <p className="text-xs text-[#9d95e8] uppercase tracking-widest mb-3">Guide pratique</p>
@@ -264,48 +273,8 @@ export default function StagesPage() {
         </div>
       </section>
 
-      {/* ── DOCUMENTS ── */}
-      <section id="documents" className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <p className="text-xs text-[#e07b39] uppercase tracking-widest mb-3">Ressources</p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">Documents à télécharger</h2>
-          <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-            Tous les documents nécessaires pour préparer et valider votre stage.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {documents.map((d, i) => (
-            <div key={i} className={`bg-[#161b22] border rounded-xl p-5 transition-colors ${d.color}`}>
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="text-3xl">{d.icon}</div>
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-sm font-semibold text-[#e6edf3]">{d.titre}</h3>
-                      <span className={`text-xs px-2 py-0.5 rounded border ${d.badgeColor}`}>{d.badge}</span>
-                    </div>
-                    <p className="text-xs text-[#8b949e] leading-relaxed mb-2">{d.desc}</p>
-                    <span className="text-xs text-[#8b949e]">{d.taille}</span>
-                  </div>
-                </div>
-                <a href={d.href} download className="flex-shrink-0 bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#8b949e] text-xs px-3 py-2 rounded-lg transition-colors">
-                  Télécharger
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-4 bg-[#161b22] border border-[#21262d] rounded-xl p-5">
-          <p className="text-xs text-[#8b949e]">
-            ⚠️ Le CV proposé est basé sur des informations réelles et inventées — seule sa structure fait office d'exemple à reproduire avec vos vraies informations.
-          </p>
-        </div>
-      </section>
-
       {/* ── ÉPREUVE U52 ── */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="text-center mb-12">
             <p className="text-xs text-[#9d95e8] uppercase tracking-widest mb-3">Examen</p>
@@ -317,7 +286,6 @@ export default function StagesPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden">
-              {/* Image rapport */}
               <div className="relative h-48">
                 <Image
                   src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80"
@@ -349,7 +317,6 @@ export default function StagesPage() {
             </div>
 
             <div className="bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden">
-              {/* Image soutenance */}
               <div className="relative h-48">
                 <Image
                   src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80"
@@ -387,6 +354,77 @@ export default function StagesPage() {
         </div>
       </section>
 
+      {/* ── ENTREPRISES : POURQUOI NOUS ACCUEILLIR ── */}
+      <section className="bg-[#161b22]/30 py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          <div className="text-center mb-4">
+            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">Entreprises partenaires</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">Pourquoi accueillir un étudiant du BTS CPI ?</h2>
+          </div>
+
+          {nombreEntreprises !== null && (
+            <p className="text-center text-sm text-[#8b949e] mb-12">
+              <span className="text-[#00b4d8] font-semibold">
+                Plus de {nombreEntreprises} entreprise{nombreEntreprises > 1 ? 's' : ''}
+              </span>{' '}
+              {nombreEntreprises > 1 ? 'ont' : 'a'} déjà accueilli nos étudiants dans leur Bureau d'Études.
+            </p>
+          )}
+          {nombreEntreprises === null && (
+            <p className="text-center text-sm text-[#8b949e] mb-12 max-w-2xl mx-auto">
+              Un réseau d'entreprises partenaires, implantées dans divers secteurs industriels, accueille chaque année
+              nos étudiants en Bureau d'Études.
+            </p>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            {missionsEntreprises.map((m, i) => (
+              <div key={i} className="bg-[#161b22] border border-[#21262d] rounded-xl p-5">
+                <div className="text-2xl mb-3">{m.icon}</div>
+                <h3 className="text-sm font-semibold text-[#e6edf3] mb-2">{m.titre}</h3>
+                <p className="text-xs text-[#8b949e] leading-relaxed">{m.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-base font-semibold text-[#e6edf3] mb-2">Un accompagnement pédagogique tout au long du stage</h3>
+              <p className="text-xs text-[#8b949e] max-w-xl">
+                L'équipe pédagogique du BTS CPI reste en lien avec l'entreprise durant toute la durée du stage :
+                définition des missions, suivi régulier, évaluation finale.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="flex-shrink-0 bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-6 py-3 rounded-lg hover:bg-[#0099bb] transition-colors whitespace-nowrap"
+            >
+              Proposer un stage
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TEASER ESPACE PRIVÉ ── */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
+        <div className="bg-[#161b22] border border-[#21262d] rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <p className="text-xs text-[#9d95e8] uppercase tracking-widest mb-3">Étudiants BTS CPI</p>
+            <h3 className="text-xl font-bold mb-3">Un espace dédié à votre recherche de stage</h3>
+            <p className="text-sm text-[#8b949e] max-w-xl leading-relaxed">
+              Une fois connecté, retrouvez la carte détaillée des entreprises partenaires, le suivi de vos candidatures,
+              les documents réservés aux étudiants et le calendrier des échéances de votre promotion.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/stages"
+            className="flex-shrink-0 border border-[#00b4d8]/40 text-[#00b4d8] font-semibold text-sm px-6 py-3 rounded-xl hover:bg-[#00b4d8]/10 transition-colors whitespace-nowrap"
+          >
+            Accéder à l'espace étudiant
+          </Link>
+        </div>
+      </section>
+
       {/* ── CONSEILS ── */}
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
         <div className="text-center mb-12">
@@ -400,12 +438,10 @@ export default function StagesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {conseils.map((c, i) => (
             <div key={i} className="bg-[#161b22] border border-[#21262d] rounded-xl overflow-hidden hover:border-green-500/30 transition-colors group">
-              {/* Image */}
               <div className="relative h-36">
                 <Image src={c.img} alt={c.titre} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] to-transparent"/>
               </div>
-              {/* Contenu */}
               <div className="p-5">
                 <h3 className="text-sm font-semibold text-[#e6edf3] mb-2 group-hover:text-green-400 transition-colors">{c.titre}</h3>
                 <p className="text-xs text-[#8b949e] leading-relaxed">{c.desc}</p>
@@ -415,10 +451,9 @@ export default function StagesPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* ── CTA FINAL ── */}
       <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
         <div className="relative rounded-3xl overflow-hidden border border-[#21262d]">
-          {/* Image de fond */}
           <div className="absolute inset-0">
             <Image
               src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80"
@@ -428,7 +463,6 @@ export default function StagesPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-br from-[#00b4d8]/20 via-[#0d1117]/80 to-[#e07b39]/20"/>
           </div>
-          {/* Contenu */}
           <div className="relative p-12 text-center">
             <h2 className="text-3xl font-bold mb-4">
               Une question sur<br />

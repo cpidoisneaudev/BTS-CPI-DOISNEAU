@@ -49,7 +49,7 @@ const privateLinks = [
   { href: '/logiciels', label: 'Logiciels' },
   { href: '/stages', label: 'Stage' },
   { href: '/dashboard/projet', label: 'Projet' },
-  { href: '/Epreuves', label: 'Epreuves' },
+  { href: '/epreuves', label: 'Épreuves' },
 ];
 
   const handleLogout = async () => {

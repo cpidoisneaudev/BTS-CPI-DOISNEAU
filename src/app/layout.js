@@ -4,6 +4,7 @@ import { ThemeProvider } from 'next-themes';
 import { AuthProvider } from '@/lib/AuthContext';
 import { SidebarProvider } from '@/lib/SidebarContext';
 import AppShell from '@/components/AppShell';
+import DevTools from '@/components/DevTools';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
               <AppShell>
                 {children}
               </AppShell>
+              <DevTools />
             </SidebarProvider>
           </AuthProvider>
         </ThemeProvider>

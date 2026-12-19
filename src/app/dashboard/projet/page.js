@@ -642,7 +642,7 @@ export default function DashboardProjetPage() {
         {/* CTA BANNIÈRE */}
         <div style={{ borderRadius: 16, overflow: "hidden", position: "relative", marginBottom: 24, minHeight: isMobile ? 220 : 180 }}>
           <div style={{ position: "absolute", inset: 0, backgroundImage: "url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1400&q=80')", backgroundSize: "cover", backgroundPosition: "center", zIndex: 0 }} />
-          <div style={{ position: "absolute", inset: 0, background: isMobile ? "rgba(13,17,23,0.9)" : "linear-gradient(90deg, rgba(13,17,23,0.96) 45%, rgba(13,17,23,0.5) 100%)", zIndex: 1 }} />
+          <div style={{ position: "absolute", inset: 0, background: isMobile ? "rgba(13,17,23,0.9)" : "linear-gradient(90deg, rgba(13,17,13,0.96) 45%, rgba(13,17,23,0.5) 100%)", zIndex: 1 }} />
           <div style={{ position: "relative", zIndex: 2, padding: isMobile ? "28px 20px" : "40px 44px", maxWidth: 520 }}>
             <h2 style={{ fontSize: isMobile ? 18 : 24, fontWeight: 800, color: "#e6edf3", marginBottom: 10, lineHeight: 1.25 }}>
               Vous avez une idée ?<br />Faisons-la devenir réalité !
