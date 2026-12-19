@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import Image from 'next/image';
+import { IconUser } from '@tabler/icons-react';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
@@ -62,12 +63,12 @@ const Avatar = ({ size = 32 }) => {
   if (photo) {
     return (
       <Image src={photo} alt={user.displayName || 'Avatar'} width={size} height={size}
-        className="rounded-full border border-[#21262d]" style={{objectFit:'cover'}} />
+        className="rounded-full border border-cpi-border" style={{objectFit:'cover'}} />
     );
   }
   return (
     <div style={{ width: size, height: size }}
-      className="rounded-full bg-[#00b4d8] flex items-center justify-center text-[#0d1117] font-bold text-xs">
+      className="rounded-full bg-cpi-navy flex items-center justify-center text-white font-bold text-xs">
       {userData?.prenom?.charAt(0)}{userData?.nom?.charAt(0)}
     </div>
   );
@@ -77,19 +78,18 @@ const Avatar = ({ size = 32 }) => {
   const links = mounted && user ? privateLinks : publicLinks;
 
   return (
-    <nav className="bg-[#0d1117] border-b border-[#21262d] sticky top-0 z-50" suppressHydrationWarning>
+    <nav className="bg-white border-b border-cpi-border sticky top-0 z-50" suppressHydrationWarning>
 
       <div className="flex items-center justify-between px-6 md:px-10 py-4">
 
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#00b4d8] rounded-md flex items-center justify-center">
-            <svg viewBox="0 0 18 18" className="w-4 h-4 fill-[#0d1117]">
-              <polygon points="9,1 17,5 17,13 9,17 1,13 1,5"/>
-            </svg>
-          </div>
-          <span className="text-[#e6edf3] font-medium text-[15px]">
-            CPI <span className="text-[#00b4d8]">Doisneau</span>
+        <Link href="/" className="flex items-center gap-4">
+          <span className="font-display font-black text-cpi-navy text-2xl md:text-[28px] leading-none">
+            CPI Doisneau
+          </span>
+          <span className="hidden xl:block border-l border-cpi-border pl-4 font-display text-[11px] leading-tight text-cpi-navy">
+            BTS Conception<br />de Produits Industriels<br />
+            <span className="text-cpi-ink/70">Lycée Robert Doisneau</span>
           </span>
         </Link>
 
@@ -101,8 +101,8 @@ const Avatar = ({ size = 32 }) => {
               href={link.href}
               className={`text-sm transition-colors ${
                 pathname === link.href
-                  ? 'text-[#e6edf3]'
-                  : 'text-[#8b949e] hover:text-[#e6edf3]'
+                  ? 'text-cpi-teal font-semibold border-b-2 border-cpi-teal pb-1'
+                  : 'text-cpi-navy hover:text-cpi-teal'
               }`}
             >
               {link.label}
@@ -112,7 +112,7 @@ const Avatar = ({ size = 32 }) => {
           {/* Notification Admin desktop */}
           {mounted && userData?.role === 'ADMIN' && (
             <Link href="/admin/validation" className="relative flex items-center">
-              <span className="text-[#8b949e] hover:text-[#e6edf3] transition-colors text-lg">
+              <span className="text-cpi-ink hover:text-cpi-teal transition-colors text-lg">
                 🔔
               </span>
               {comptesEnAttente > 0 && (
@@ -130,8 +130,8 @@ const Avatar = ({ size = 32 }) => {
                 href="/dashboard"
                 className={`text-sm transition-colors ${
                   pathname === '/dashboard'
-                    ? 'text-[#e6edf3]'
-                    : 'text-[#8b949e] hover:text-[#e6edf3]'
+                    ? 'text-cpi-navy'
+                    : 'text-cpi-ink hover:text-cpi-teal'
                 }`}
               >
                 Dashboard
@@ -142,8 +142,8 @@ const Avatar = ({ size = 32 }) => {
                   href="/admin/utilisateurs"
                   className={`text-sm transition-colors ${
                     pathname.startsWith('/admin')
-                      ? 'text-[#e6edf3]'
-                      : 'text-[#8b949e] hover:text-[#e6edf3]'
+                      ? 'text-cpi-navy'
+                      : 'text-cpi-ink hover:text-cpi-teal'
                   }`}
                 >
                   Admin
@@ -151,12 +151,12 @@ const Avatar = ({ size = 32 }) => {
               )}
 
               {/* Avatar + prénom + logout */}
-              <div className="flex items-center gap-3 pl-4 border-l border-[#21262d]">
+              <div className="flex items-center gap-3 pl-4 border-l border-cpi-border">
                 <Avatar size={32} />
-                <span className="text-sm text-[#e6edf3]">{prenom}</span>
+                <span className="text-sm text-cpi-navy">{prenom}</span>
                 <button
                   onClick={handleLogout}
-                  className="text-xs text-[#8b949e] hover:text-red-400 transition-colors"
+                  className="text-xs text-cpi-ink hover:text-red-400 transition-colors"
                 >
                   Se déconnecter
                 </button>
@@ -165,9 +165,9 @@ const Avatar = ({ size = 32 }) => {
           ) : (
             <Link
               href="/login"
-              className="bg-[#00b4d8] text-[#0d1117] text-sm font-medium px-4 py-2 rounded-md hover:bg-[#0099bb] transition-colors"
+              className="inline-flex items-center gap-2 bg-cpi-navy text-white text-sm font-semibold px-4 py-2.5 rounded-md hover:bg-cpi-teal transition-colors"
             >
-              Accéder à mon espace
+              <IconUser size={18} /> Accéder à mon espace
             </Link>
           )}
         </div>
@@ -180,15 +180,15 @@ const Avatar = ({ size = 32 }) => {
         >
           {isOpen ? (
             <>
-              <span className="w-6 h-0.5 bg-[#e6edf3] rotate-45 translate-y-2 transition-all duration-300"/>
-              <span className="w-6 h-0.5 bg-[#e6edf3] opacity-0 transition-all duration-300"/>
-              <span className="w-6 h-0.5 bg-[#e6edf3] -rotate-45 -translate-y-2 transition-all duration-300"/>
+              <span className="w-6 h-0.5 bg-cpi-navy rotate-45 translate-y-2 transition-all duration-300"/>
+              <span className="w-6 h-0.5 bg-cpi-navy opacity-0 transition-all duration-300"/>
+              <span className="w-6 h-0.5 bg-cpi-navy -rotate-45 -translate-y-2 transition-all duration-300"/>
             </>
           ) : (
             <>
-              <span className="w-6 h-0.5 bg-[#e6edf3] transition-all duration-300"/>
-              <span className="w-6 h-0.5 bg-[#e6edf3] transition-all duration-300"/>
-              <span className="w-6 h-0.5 bg-[#e6edf3] transition-all duration-300"/>
+              <span className="w-6 h-0.5 bg-cpi-navy transition-all duration-300"/>
+              <span className="w-6 h-0.5 bg-cpi-navy transition-all duration-300"/>
+              <span className="w-6 h-0.5 bg-cpi-navy transition-all duration-300"/>
             </>
           )}
         </button>
@@ -197,16 +197,16 @@ const Avatar = ({ size = 32 }) => {
 
       {/* Menu mobile */}
       {isOpen && (
-        <div className="lg:hidden border-t border-[#21262d] bg-[#0d1117] px-6 py-4 flex flex-col gap-4">
+        <div className="lg:hidden border-t border-cpi-border bg-white px-6 py-4 flex flex-col gap-4">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className={`text-sm py-2 border-b border-[#21262d] transition-colors ${
+              className={`text-sm py-2 border-b border-cpi-border transition-colors ${
                 pathname === link.href
-                  ? 'text-[#e6edf3]'
-                  : 'text-[#8b949e] hover:text-[#e6edf3]'
+                  ? 'text-cpi-navy'
+                  : 'text-cpi-ink hover:text-cpi-teal'
               }`}
             >
               {link.label}
@@ -217,7 +217,7 @@ const Avatar = ({ size = 32 }) => {
             <Link
               href="/admin/validation"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 text-sm py-2 border-b border-[#21262d] text-red-400"
+              className="flex items-center gap-2 text-sm py-2 border-b border-cpi-border text-red-400"
             >
               🔔 {comptesEnAttente} compte{comptesEnAttente > 1 ? 's' : ''} en attente
             </Link>
@@ -228,7 +228,7 @@ const Avatar = ({ size = 32 }) => {
               <Link
                 href="/dashboard"
                 onClick={() => setIsOpen(false)}
-                className="text-sm py-2 border-b border-[#21262d] text-[#8b949e] hover:text-[#e6edf3]"
+                className="text-sm py-2 border-b border-cpi-border text-cpi-ink hover:text-cpi-teal"
               >
                 Dashboard
               </Link>
@@ -236,14 +236,14 @@ const Avatar = ({ size = 32 }) => {
                 <Link
                   href="/admin/utilisateurs"
                   onClick={() => setIsOpen(false)}
-                  className="text-sm py-2 border-b border-[#21262d] text-[#8b949e] hover:text-[#e6edf3]"
+                  className="text-sm py-2 border-b border-cpi-border text-cpi-ink hover:text-cpi-teal"
                 >
                   Admin
                 </Link>
               )}
               <div className="flex items-center gap-3 py-2">
                 <Avatar size={32} />
-                <span className="text-sm text-[#e6edf3]">{prenom}</span>
+                <span className="text-sm text-cpi-navy">{prenom}</span>
               </div>
               <button
                 onClick={handleLogout}
@@ -256,7 +256,7 @@ const Avatar = ({ size = 32 }) => {
             <Link
               href="/login"
               onClick={() => setIsOpen(false)}
-              className="bg-[#00b4d8] text-[#0d1117] text-sm font-medium px-4 py-3 rounded-md hover:bg-[#0099bb] transition-colors text-center mt-2"
+              className="bg-cpi-navy text-white text-sm font-medium px-4 py-3 rounded-md hover:bg-cpi-teal transition-colors text-center mt-2"
             >
               Accéder à mon espace
             </Link>

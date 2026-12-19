@@ -4,16 +4,62 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { collection, getDocs, orderBy, query, limit } from "firebase/firestore";
+import {
+  IconArrowRight, IconUser, IconChevronRight,
+  IconDeviceDesktop, IconSettings, IconStack2,
+} from "@tabler/icons-react";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/AuthContext";
 
-const tagColors = {
-  'Actualité': 'text-[#00b4d8] bg-[#00b4d8]/10',
-  'Examens': 'text-[#00b4d8] bg-[#00b4d8]/10',
-  'Projet': 'text-[#e07b39] bg-[#e07b39]/10',
-  'Stage': 'text-[#9d95e8] bg-[#9d95e8]/10',
-  'Information': 'text-green-400 bg-green-400/10',
-};
+// 📁 Toutes les photos sont à déposer dans /public/images/accueil/
+const IMG = "/images/accueil";
+
+const atouts = [
+  {
+    icon: IconDeviceDesktop,
+    titre: "Conception mécanique",
+    texte: "Concevoir des solutions techniques robustes, fonctionnelles et adaptées à un besoin réel.",
+  },
+  {
+    icon: IconSettings,
+    titre: "Simulation numérique",
+    texte: "Valider les choix de conception par le calcul et la simulation (mécanique, cinématique, résistance, etc.).",
+  },
+  {
+    icon: IconStack2,
+    titre: "Prototypage",
+    texte: "Concrétiser et tester les solutions grâce à la fabrication additive et aux moyens d'usinage du lycée.",
+  },
+];
+
+const etapes = [
+  { src: `${IMG}/etape-croquis.png`, alt: "Croquis coté de la pièce" },
+  { src: `${IMG}/etape-3d.png`, alt: "Modèle 3D de la pièce" },
+  { src: `${IMG}/etape-prototype.png`, alt: "Pièce réelle usinée" },
+];
+
+const projets = [
+  {
+    src: `${IMG}/projet-treuil.png`,
+    titre: "Treuil motorisé de levage",
+    texte: "Conception, dimensionnement et réalisation d'un treuil compact pour une application de manutention.",
+  },
+  {
+    src: `${IMG}/projet-preenseur.png`,
+    titre: "Préhenseur automatisé",
+    texte: "Conception d'un système de préhension pour la manipulation de pièces, avec étude cinématique et validation par prototype.",
+  },
+  {
+    src: `${IMG}/projet-reducteur.png`,
+    titre: "Réducteur d'entraînement",
+    texte: "Étude, conception et réalisation d'un réducteur mécanique intégrant des exigences de performance et de fabrication.",
+  },
+];
+
+// Petit trait sous les titres de section
+function Souligne({ className = "" }) {
+  return <span className={`block w-14 h-1 rounded-full bg-cpi-teal ${className}`} />;
+}
 
 export default function HomePage() {
   const { user } = useAuth();
@@ -29,11 +75,7 @@ export default function HomePage() {
           limit(3)
         );
         const snapshot = await getDocs(q);
-        const data = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        setActualites(data);
+        setActualites(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
       } catch (err) {
         console.error(err);
       } finally {
@@ -44,153 +86,189 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="bg-[#0d1117] text-[#e6edf3]">
+    <div className="bg-cpi-bg text-cpi-ink">
 
-      {/* HERO */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      {/* ===== HERO ===== */}
+      <section className="relative min-h-[460px] md:min-h-[520px] flex items-center overflow-hidden">
+        <Image
+          src={`${IMG}/hero-accueil.png`}
+          alt="Étudiants du BTS CPI travaillant en CAO et en impression 3D"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        {/* Voile pour garder le texte lisible sur la photo (plus fort sur mobile) */}
+        <div className="absolute inset-0 bg-cpi-navy/75 md:bg-transparent md:bg-gradient-to-r md:from-cpi-navy/90 md:via-cpi-navy/55 md:to-transparent" />
 
-        {/* Texte */}
-        <div>
-          <div className="inline-flex items-center gap-2 bg-[#00b4d8]/10 border border-[#00b4d8]/30 rounded-full px-4 py-1.5 text-xs text-[#00b4d8] mb-6">
-            BTS Conception de Produits Industriels — Lycée Robert Doisneau
-          </div>
-          <h1 className="text-3xl md:text-4xl font-medium leading-tight mb-4">
-            La plateforme<br />
-            pédagogique du<br />
-            <span className="text-[#00b4d8]">BTS CPI</span>
+        <div className="relative w-full max-w-6xl mx-auto px-6 md:px-10 py-14">
+          <h1 className="font-display font-black text-white text-4xl sm:text-5xl md:text-6xl leading-[1.1]">
+            Imaginez.<br />Concevez.<br />Réalisez.
           </h1>
-          <p className="text-[#8b949e] text-sm md:text-base leading-relaxed mb-8">
-            Cours, TD, TP, examens et ressources pour les étudiants et
-            professeurs du lycée Robert Doisneau.
+          <Souligne className="my-6" />
+          <p className="font-display font-bold text-white text-lg md:text-2xl">
+            BTS Conception de Produits Industriels
           </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            {user ? (
-              <Link
-                href="/dashboard"
-                className="bg-[#00b4d8] text-[#0d1117] font-medium text-sm px-6 py-3 rounded-lg hover:bg-[#0099bb] transition-colors text-center"
-              >
-                Mon Dashboard →
-              </Link>
-            ) : (
-              <Link
-                href="/login"
-                className="bg-[#00b4d8] text-[#0d1117] font-medium text-sm px-6 py-3 rounded-lg hover:bg-[#0099bb] transition-colors text-center"
-              >
-                Accéder à mon espace
-              </Link>
-            )}
+          <p className="text-white/85 text-base md:text-lg mt-1">Lycée Robert Doisneau</p>
+
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <Link
               href="/formation"
-              className="border border-[#30363d] text-[#e6edf3] text-sm px-6 py-3 rounded-lg hover:border-[#8b949e] transition-colors text-center"
+              className="inline-flex items-center justify-center gap-2 bg-white text-cpi-navy font-semibold text-sm px-6 py-3 rounded-md hover:bg-cpi-bg transition-colors"
             >
-              Découvrir le BTS
+              Découvrir le BTS <IconArrowRight size={18} />
+            </Link>
+            <Link
+              href={user ? "/dashboard" : "/login"}
+              className="inline-flex items-center justify-center gap-2 border border-white/80 text-white font-semibold text-sm px-6 py-3 rounded-md hover:bg-white/10 transition-colors"
+            >
+              <IconUser size={18} /> {user ? "Mon dashboard" : "Accéder à mon espace"}
             </Link>
           </div>
         </div>
+      </section>
 
-        {/* Photo hero */}
-        <div className="hidden lg:block relative h-80 rounded-xl overflow-hidden border border-[#21262d]">
+      {/* ===== LA MÉCANIQUE PREND VIE ===== */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-0 items-center">
+        <div className="relative h-64 sm:h-80 lg:h-[360px] rounded-xl overflow-hidden shadow-md lg:mr-10">
           <Image
-            src="/hero.png"
-            alt="BTS CPI — Lycée Robert Doisneau"
+            src={`${IMG}/reducteur.png`}
+            alt="Réducteur à engrenages ouvert"
             fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
-            priority
           />
         </div>
 
+        <div className="lg:border-l lg:border-cpi-border lg:pl-10">
+          <h2 className="font-display font-black text-cpi-navy text-3xl md:text-4xl">
+            La mécanique prend vie
+          </h2>
+          <Souligne className="mt-4 mb-5" />
+          <p className="leading-relaxed mb-6">
+            Le BTS Conception de Produits Industriels (CPI) forme des techniciens supérieurs
+            capables de concevoir, dimensionner et industrialiser des produits mécaniques,
+            en s&apos;appuyant sur les outils numériques et sur une démarche de projet concrète.
+          </p>
+
+          <ul className="divide-y divide-cpi-border">
+            {atouts.map(({ icon: Icon, titre, texte }) => (
+              <li key={titre} className="flex gap-5 py-4">
+                <Icon size={40} stroke={1.4} className="text-cpi-teal shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-display font-bold text-cpi-navy text-lg">{titre}</h3>
+                  <p className="text-sm leading-relaxed">{texte}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <div className="border-t border-[#21262d] mx-6 md:mx-10" />
-
-      {/* ACTUALITES */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-14">
-
-        <div className="flex items-center justify-between mb-8">
+      {/* ===== DE L'IDÉE AU PROTOTYPE ===== */}
+      <section className="bg-cpi-band text-white">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-center">
           <div>
-            <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-2">Actualités</p>
-            <h2 className="text-xl md:text-2xl font-medium text-[#e6edf3] mb-1">
-              Dernières nouvelles du BTS CPI
-            </h2>
-            <p className="text-[#8b949e] text-sm">
-              Événements, informations pédagogiques et annonces importantes.
+            <h2 className="font-display font-black text-3xl md:text-4xl">De l&apos;idée au prototype</h2>
+            <span className="block w-14 h-1 rounded-full bg-white my-5" />
+            <p className="text-white/90 leading-relaxed">
+              Une démarche de conception complète, menée en mode projet, pour passer
+              d&apos;une idée à un prototype fonctionnel.
             </p>
           </div>
-          <Link
-            href="/actualites"
-            className="hidden sm:flex items-center gap-2 text-xs text-[#8b949e] hover:text-[#00b4d8] transition-colors border border-[#21262d] hover:border-[#00b4d8]/30 px-4 py-2 rounded-lg"
-          >
-            Voir toutes →
-          </Link>
-        </div>
 
-        {chargement ? (
-          <div className="flex justify-center py-12">
-            <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin"/>
-          </div>
-        ) : actualites.length === 0 ? (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-12 text-center">
-            <p className="text-[#8b949e] text-sm">Aucune actualité pour le moment.</p>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {actualites.map((actu) => (
-                <div
-                  key={actu.id}
-                  className="bg-[#161b22] border border-[#21262d] rounded-xl overflow-hidden hover:border-[#00b4d8]/30 transition-colors"
-                >
-                  {actu.image ? (
-                    <div className="relative h-40 w-full overflow-hidden">
-                      <Image
-                        src={actu.image}
-                        alt={actu.titre}
-                        fill
-                        className="object-cover hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  ) : (
-                    <div className="h-40 bg-[#0a2233] flex items-center justify-center">
-                      <span className="text-3xl">📰</span>
-                    </div>
-                  )}
-                  <div className="p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className={`text-xs px-2 py-0.5 rounded ${tagColors[actu.tag] || 'text-[#00b4d8] bg-[#00b4d8]/10'}`}>
-                        {actu.tag}
-                      </span>
-                      <span className="text-xs text-[#8b949e]">
-                        {actu.dateCreation?.toDate?.()?.toLocaleDateString('fr-FR') || '—'}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-medium text-[#e6edf3] leading-snug mb-2">
-                      {actu.titre}
-                    </h3>
-                    <p className="text-xs text-[#8b949e] leading-relaxed line-clamp-2">
-                      {actu.description}
-                    </p>
-                    <Link
-                      href={`/actualites/${actu.id}`}
-                      className="text-xs text-[#00b4d8] mt-3 hover:underline inline-block"
-                    >
-                      Lire la suite →
-                    </Link>
-                  </div>
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            {etapes.map((etape, i) => (
+              <div key={etape.src} className="contents">
+                <div className="relative w-full h-44 sm:h-36 md:h-40 rounded-lg overflow-hidden shadow-lg bg-white/10">
+                  <Image src={etape.src} alt={etape.alt} fill sizes="(min-width: 640px) 22vw, 100vw" className="object-cover" />
                 </div>
+                {i < etapes.length - 1 && (
+                  <IconChevronRight size={28} className="shrink-0 rotate-90 sm:rotate-0" aria-hidden="true" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== NOS PROJETS ÉTUDIANTS ===== */}
+      <section className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-16">
+        <h2 className="font-display font-black text-cpi-navy text-3xl md:text-4xl">Nos projets étudiants</h2>
+        <Souligne className="mt-4 mb-8" />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {projets.map((p) => (
+            <article key={p.titre} className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <div className="relative h-48">
+                <Image src={p.src} alt={p.titre} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-5">
+                <h3 className="font-display font-bold text-cpi-navy text-lg mb-1">{p.titre}</h3>
+                <p className="text-sm leading-relaxed">{p.texte}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== ACTUALITÉS (Firestore) ===== */}
+      <section className="bg-white/60 border-t border-cpi-border">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-14 md:py-16">
+          <div className="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="font-display font-black text-cpi-navy text-3xl md:text-4xl">Dernières nouvelles du BTS CPI</h2>
+              <Souligne className="mt-4" />
+            </div>
+            <Link
+              href="/actualites"
+              className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-cpi-navy hover:text-cpi-teal transition-colors shrink-0"
+            >
+              Voir toutes <IconArrowRight size={16} />
+            </Link>
+          </div>
+
+          {chargement ? (
+            <div className="flex justify-center py-12">
+              <div className="w-8 h-8 border-2 border-cpi-teal border-t-transparent rounded-full animate-spin" />
+            </div>
+          ) : actualites.length === 0 ? (
+            <div className="bg-white rounded-lg p-12 text-center text-sm">Aucune actualité pour le moment.</div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {actualites.map((actu) => (
+                <Link
+                  key={actu.id}
+                  href={`/actualites/${actu.id}`}
+                  className="group flex bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow min-h-[150px]"
+                >
+                  <div className="relative w-2/5 shrink-0 bg-cpi-bg">
+                    {actu.image ? (
+                      <Image src={actu.image} alt={actu.titre} fill sizes="(min-width: 1024px) 14vw, 40vw" className="object-cover" />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center text-3xl">📰</span>
+                    )}
+                  </div>
+                  <div className="flex flex-col p-4 min-w-0">
+                    <p className="text-xs text-cpi-teal font-semibold mb-1">
+                      {actu.tag}
+                      {actu.dateCreation?.toDate && ` · ${actu.dateCreation.toDate().toLocaleDateString('fr-FR')}`}
+                    </p>
+                    <h3 className="font-bold text-cpi-navy leading-snug mb-1">{actu.titre}</h3>
+                    <p className="text-xs leading-relaxed line-clamp-3">{actu.description}</p>
+                    <IconArrowRight size={20} className="text-cpi-teal mt-auto pt-2 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
               ))}
             </div>
+          )}
 
-            <div className="flex justify-center mt-8 sm:hidden">
-              <Link
-                href="/actualites"
-                className="text-sm text-[#8b949e] hover:text-[#00b4d8] transition-colors border border-[#21262d] hover:border-[#00b4d8]/30 px-6 py-2.5 rounded-lg"
-              >
-                Voir toutes les actualités →
-              </Link>
-            </div>
-          </>
-        )}
-
+          <div className="flex justify-center mt-8 sm:hidden">
+            <Link href="/actualites" className="inline-flex items-center gap-1 text-sm font-semibold text-cpi-navy">
+              Voir toutes les actualités <IconArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
       </section>
 
     </div>

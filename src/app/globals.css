@@ -1,6 +1,20 @@
 @import "tailwindcss";
 
 /* =============================================
+   CHARTE "CPI Doisneau" (nouveau style clair)
+   Utilisable partout : bg-cpi-navy, text-cpi-teal, font-display…
+   ============================================= */
+@theme {
+  --color-cpi-navy:   #0f2c4c;  /* titres, boutons principaux */
+  --color-cpi-teal:   #1b7f95;  /* soulignés, icônes, accents */
+  --color-cpi-band:   #4d7593;  /* bandeaux bleu-gris */
+  --color-cpi-bg:     #e8eef4;  /* fond de page */
+  --color-cpi-ink:    #34475a;  /* texte courant */
+  --color-cpi-border: #d3dce5;  /* bordures */
+  --font-display: var(--font-merriweather), Georgia, serif;
+}
+
+/* =============================================
    DARK MODE (défaut)
    ============================================= */
 :root {
