@@ -1,291 +1,157 @@
-// /projet/page.js
-"use client";
-
 import Link from "next/link";
+import Image from "next/image";
+import {
+  IconCalendar, IconUsers, IconStack2, IconSum, IconArrowRight, IconMail, IconBook, IconList,
+} from "@tabler/icons-react";
 
-const epreuves = [
+// Page sans interactivité : rendue côté serveur (plus rapide, pas de "use client")
+// 📁 Photos à déposer dans /public/images/projet/
+const IMG = "/images/projet";
+const conteneur = "max-w-[96rem] mx-auto px-6 md:px-10";
+
+const chiffres = [
+  { icon: IconCalendar, valeur: "1", label: "épreuve écrite" },
+  { icon: IconUsers, valeur: "5", label: "épreuves orales" },
+  { icon: IconStack2, valeur: "3", label: "grandes épreuves" },
+  { icon: IconSum, valeur: "28", label: "points de coefficient" },
+];
+
+const grandesEpreuves = [
   {
-    code: "E4",
-    titre: "Étude préliminaire des produits",
-    color: "from-red-500/20 to-red-500/5",
-    border: "border-red-500/30",
-    textColor: "text-red-400",
-    icon: "🔴",
+    code: "E4", titre: "Étude préliminaire des produits", img: "e4.webp",
     unites: [
-      {
-        code: "U41",
-        titre: "Expression du besoin & Cahier des Charges Fonctionnel",
-        coef: 2,
-        forme: "Oral",
-        duree: "20 min (10+10)",
-        heures: "20h",
-        details: [
-          "Rapport numérique de 15 pages MAX hors annexes",
-          "Soutenance de 10 min enrichie d'un diaporama",
-          "Questionnement de 10 minutes",
-          "20 heures d'étude en classe",
-        ],
-      },
-      {
-        code: "U42",
-        titre: "Conception préliminaire",
-        coef: 6,
-        forme: "Écrit",
-        duree: "6h",
-        heures: null,
-        details: [
-          "Épreuve écrite de 6 heures",
-          "Analyse d'un système mécanique complet",
-          "Proposition de solutions techniques innovantes",
-          "Épreuve à fort coefficient — priorité absolue",
-        ],
-      },
+      { code: "U41", titre: "Expression du besoin & Cahier des Charges Fonctionnel", coef: 2,
+        points: ["Oral 20 min (10 + 10)", "20h en classe", "Rapport numérique 15 pages max hors annexes + soutenance."] },
+      { code: "U42", titre: "Conception préliminaire", coef: 6,
+        points: ["Écrit 6h", "Analyse système mécanique et solutions techniques."] },
     ],
   },
   {
-    code: "E5",
-    titre: "Projet industriel",
-    color: "from-blue-500/20 to-blue-500/5",
-    border: "border-blue-500/30",
-    textColor: "text-blue-400",
-    icon: "🔵",
+    code: "E5", titre: "Projet industriel", img: "e5.webp",
     unites: [
-      {
-        code: "U51",
-        titre: "Conception détaillée",
-        coef: 5,
-        forme: "Oral",
-        duree: "40 min (20+20)",
-        heures: "100h",
-        details: [
-          "Rapport numérique de 15 pages hors annexes",
-          "Soutenance de 20 min + questionnement 20 min",
-          "Présentation collaborative possible",
-          "100 heures d'étude en classe",
-        ],
-      },
-      {
-        code: "U52",
-        titre: "Soutenance rapport de stage",
-        coef: 1,
-        forme: "Oral",
-        duree: "20 min (10+10)",
-        heures: null,
-        details: [
-          "Rapport numérique de 30 pages hors annexes",
-          "Soutenance de 10 min + questionnement 10 min",
-          "Visé par l'entreprise avant remise",
-          "3 documents en anglais dans les annexes",
-        ],
-      },
+      { code: "U51", titre: "Conception détaillée", coef: 5,
+        points: ["Oral 40 min (20 + 20)", "100h en classe", "Rapport 15 pages, présentation collaborative possible."] },
+      { code: "U52", titre: "Soutenance rapport de stage", coef: 1,
+        points: ["Oral 20 min (10 + 10)", "Rapport 30 pages hors annexes, visé par entreprise.", "3 documents en anglais."] },
     ],
   },
   {
-    code: "E6",
-    titre: "Prototypage et industrialisation des produits",
-    color: "from-green-500/20 to-green-500/5",
-    border: "border-green-500/30",
-    textColor: "text-green-400",
-    icon: "🟢",
+    code: "E6", titre: "Prototypage et industrialisation des produits", img: "e6.webp",
     unites: [
-      {
-        code: "U61",
-        titre: "Projet de Prototypage",
-        coef: 2,
-        forme: "CCF — Oral",
-        duree: "40 min (30+10)",
-        heures: "20h",
-        details: [
-          "Présentation individuelle 10 min + questions 10 min",
-          "OU présentation collective 30 min MAX + questions 10 min",
-          "Diaporama enrichi obligatoire",
-          "20 heures d'étude en classe",
-        ],
-      },
-      {
-        code: "U62",
-        titre: "Projet Collaboratif d'Optimisation",
-        coef: 3,
-        forme: "CCF — Oral",
-        duree: "40 min (30+10)",
-        heures: "20h",
-        details: [
-          "Soutenance orale collective de 30 min MAX",
-          "Questionnement individuel de 10 minutes",
-          "Projet mené avec les étudiants CPRP",
-          "20 heures d'étude en classe",
-        ],
-      },
+      { code: "U61", titre: "Projet de prototypage", coef: 2,
+        points: ["CCF oral 40 min (30 + 10)", "20h en classe", "Individuel 10 + 10 ou collectif 30 + 10.", "Diaporama enrichi obligatoire."] },
+      { code: "U62", titre: "Projet collaboratif d'optimisation", coef: 3,
+        points: ["CCF oral 40 min (30 + 10)", "20h en classe", "Projet avec étudiants CPRP.", "Soutenance collective et questions individuelles."] },
     ],
   },
 ];
 
-const structure = [
-  {
-    icon: "✍️",
-    label: "1 épreuve écrite",
-    desc: "U42 — Conception préliminaire (6h)",
-    color: "text-[#00b4d8]",
-  },
-  {
-    icon: "🎤",
-    label: "5 épreuves orales",
-    desc: "U41, U51, U52, U61, U62 — rapport + soutenance",
-    color: "text-[#9d95e8]",
-  },
-  {
-    icon: "📋",
-    label: "3 grandes épreuves",
-    desc: "E4 Étude préliminaire, E5 Projet industriel, E6 Prototypage",
-    color: "text-[#e07b39]",
-  },
-  {
-    icon: "⚖️",
-    label: "28 points de coefficient",
-    desc: "Répartis sur toutes les unités",
-    color: "text-green-400",
-  },
+const deroulement = [
+  { annee: "Première année", etapes: [
+    { titre: "U61 – Projet de prototypage", detail: "(20h)" },
+    { titre: "Stage", detail: "(8 semaines en bureau d'études, mai/juillet)" },
+  ] },
+  { annee: "Deuxième année", etapes: [
+    { titre: "U52 – Rapport de stage" },
+    { titre: "U41 – Expression du besoin", detail: "(15 pages)" },
+    { titre: "U51 – Conception détaillée", detail: "(100h)" },
+    { titre: "U62 – Projet collaboratif", detail: "(20h)" },
+    { titre: "U42 – Conception préliminaire", detail: "(6h, juin)" },
+  ] },
 ];
+
+const conseils = [
+  { img: "conseil-jalons.webp", titre: "Anticipez les jalons", desc: "Planifiez les étapes clés (analyses, conception, prototype, rapport) pour respecter les échéances." },
+  { img: "conseil-documenter.webp", titre: "Documentez tout", desc: "Conservez vos analyses, choix techniques, versions et justifications tout au long du projet." },
+  { img: "conseil-equipe.webp", titre: "Communiquez en équipe", desc: "Répartissez les tâches, échangez régulièrement et validez ensemble les choix techniques." },
+  { img: "conseil-diaporamas.webp", titre: "Soignez vos diaporamas", desc: "Rendez votre présentation claire, structurée et visuelle (schémas, CAO, prototype, résultats)." },
+  { img: "conseil-rapports.webp", titre: "Relisez vos rapports", desc: "Vérifiez la clarté, la cohérence technique et la qualité de la rédaction avant la remise." },
+  { img: "conseil-oraux.webp", titre: "Pratiquez vos oraux", desc: "Entraînez-vous à présenter et à répondre aux questions techniques et méthodologiques." },
+];
+
+function Titre({ children, sousTitre }) {
+  return (
+    <div className="mb-6">
+      <h2 className="font-display font-black text-cpi-navy text-3xl md:text-[2.25rem] leading-tight">{children}</h2>
+      {sousTitre && <p className="text-cpi-navy mt-1">{sousTitre}</p>}
+    </div>
+  );
+}
+
+const Puce = () => <span className="w-2 h-2 bg-cpi-navy shrink-0 mt-[0.45rem]" aria-hidden="true" />;
 
 export default function ProjetPage() {
   return (
-    <div className="bg-[#0d1117] text-[#e6edf3] min-h-screen">
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-transparent to-blue-500/10 pointer-events-none" />
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28 relative">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-1.5 text-xs text-green-400 mb-6">
-              🏗️ Épreuves E4, E5 & E6 — BTS CPI
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-              Les <span className="text-green-400">projets</span>
-              <br />
-              du BTS <span className="text-[#00b4d8]">CPI</span>
+    <div className="bg-cpi-bg text-cpi-ink">
+
+      {/* ===== HERO : photo en carte, texte sur dégradé clair à gauche ===== */}
+      <div className={`${conteneur} pt-6 md:pt-8`}>
+        <section className="relative min-h-[26rem] md:min-h-[30rem] flex items-center overflow-hidden rounded-2xl shadow-xl">
+          <Image src={`${IMG}/hero-projet.webp`} alt="Étudiant du BTS CPI assemblant un réducteur prototype" fill priority sizes="100vw" className="object-cover object-right" />
+          <div className="absolute inset-0 bg-cpi-bg/80 md:bg-transparent md:bg-gradient-to-r md:from-cpi-bg/95 md:from-25% md:via-cpi-bg/50 md:via-45% md:to-transparent md:to-65%" />
+          <div className="relative px-6 md:px-10 py-12 max-w-xl">
+            <p className="font-display font-bold italic text-cpi-teal mb-2">/ Projet — BTS CPI</p>
+            <h1 className="font-display font-black text-cpi-navy text-4xl md:text-5xl xl:text-[3.4rem] leading-[1.1]">
+              Les projets<br />du BTS CPI
             </h1>
-            <p className="text-[#8b949e] text-base leading-relaxed mb-8 max-w-2xl">
-              La formation technique est organisée autour de 6 épreuves
-              réparties en 3 grandes phases : étude préliminaire, projet
-              industriel et prototypage. Chaque épreuve implique un rapport et
-              une soutenance orale.
+            <p className="text-cpi-navy md:text-lg mt-5 leading-relaxed">
+              De l&apos;étude préliminaire au prototype, la formation s&apos;articule autour de six unités
+              d&apos;évaluation : rapport, soutenance et épreuve écrite.
             </p>
-
-            {/* Structure rapide */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {structure.map((s, i) => (
-                <div
-                  key={i}
-                  className="bg-[#161b22] border border-[#21262d] rounded-xl p-4 text-center"
-                >
-                  <div className="text-2xl mb-2">{s.icon}</div>
-                  <p className={`text-sm font-bold ${s.color} mb-1`}>
-                    {s.label}
-                  </p>
-                  <p className="text-[10px] text-[#8b949e] leading-tight">
-                    {s.desc}
-                  </p>
-                </div>
-              ))}
+            <div className="flex flex-col sm:flex-row gap-3 mt-7">
+              <Link href="/epreuves" className="inline-flex items-center justify-center gap-2 bg-cpi-navy text-white font-semibold px-6 py-3 rounded-md hover:bg-cpi-teal transition-colors">
+                Découvrir les épreuves <IconArrowRight size={18} />
+              </Link>
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 border-2 border-cpi-navy text-cpi-navy bg-cpi-bg/60 font-semibold px-6 py-2.5 rounded-md hover:bg-cpi-navy hover:text-white transition-colors">
+                <IconMail size={18} /> Contacter l&apos;équipe
+              </Link>
             </div>
           </div>
+        </section>
+      </div>
+
+      {/* ===== CHIFFRES CLÉS ===== */}
+      <section className="bg-cpi-navy text-white mt-8">
+        <div className={`${conteneur} grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-white/40 gap-y-4 py-5`}>
+          {chiffres.map(({ icon: Icon, valeur, label }) => (
+            <div key={label} className="flex items-center justify-center gap-3 px-2">
+              <Icon size={30} stroke={1.4} className="shrink-0" />
+              <p className="font-display font-bold text-base sm:text-lg xl:text-2xl whitespace-nowrap">
+                <span className="text-xl md:text-3xl">{valeur}</span> {label}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* ÉPREUVES */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">
-            Référentiel
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
-            Les 3 grandes épreuves
-          </h2>
-          <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-            Chaque épreuve regroupe plusieurs unités avec leurs coefficients et
-            modalités d'évaluation.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-8">
-          {epreuves.map((epreuve, i) => (
-            <div
-              key={i}
-              className={`bg-gradient-to-br ${epreuve.color} border ${epreuve.border} rounded-2xl p-6`}
-            >
-              {/* Header épreuve */}
-              <div className="flex items-center gap-3 mb-6">
-                <div
-                  className={`text-xs font-mono font-bold bg-[#0d1117] px-3 py-1.5 rounded-lg ${epreuve.textColor}`}
-                >
-                  {epreuve.code}
+      {/* ===== LES 3 GRANDES ÉPREUVES ===== */}
+      <section className={`${conteneur} pt-10`}>
+        <Titre sousTitre="Les projets du BTS CPI sont structurés en trois grandes épreuves (E4, E5 et E6), chacune composée de deux unités d'évaluation.">
+          Les 3 grandes épreuves
+        </Titre>
+        <div className="space-y-5">
+          {grandesEpreuves.map((e) => (
+            <div key={e.code} className="grid grid-cols-1 lg:grid-cols-[62%_38%] gap-4">
+              <div className="relative min-h-[14rem] md:min-h-[16rem] rounded-2xl overflow-hidden shadow-xl">
+                <Image src={`${IMG}/${e.img}`} alt={e.titre} fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-r from-cpi-navy/80 via-cpi-navy/30 to-transparent" />
+                <div className="relative p-6 md:p-8 max-w-sm">
+                  <span className="inline-block bg-cpi-band text-white font-display font-black text-2xl rounded-md px-3 py-1">{e.code}</span>
+                  <h3 className="font-display font-black text-white text-2xl md:text-3xl leading-tight mt-3">{e.titre}</h3>
                 </div>
-                <h3 className="text-lg font-bold text-[#e6edf3]">
-                  {epreuve.titre}
-                </h3>
               </div>
-
-              {/* Unités */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {epreuve.unites.map((unite, j) => (
-                  <div
-                    key={j}
-                    className="bg-[#161b22] border border-[#21262d] rounded-xl p-5"
-                  >
-                    {/* Header unité */}
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <span
-                            className={`text-xs font-mono font-bold bg-[#0d1117] px-2 py-0.5 rounded ${epreuve.textColor}`}
-                          >
-                            {unite.code}
-                          </span>
-                          {unite.heures && (
-                            <span className="text-xs bg-red-500/10 text-red-400 border border-red-500/30 px-2 py-0.5 rounded-full">
-                              ⏰ {unite.heures} en classe
-                            </span>
-                          )}
-                        </div>
-                        <h4 className="text-sm font-semibold text-[#e6edf3]">
-                          {unite.titre}
-                        </h4>
-                      </div>
-                      <div className="flex-shrink-0 text-center">
-                        <div className="w-12 h-12 rounded-xl bg-[#0d1117] border border-[#21262d] flex flex-col items-center justify-center">
-                          <span
-                            className={`text-lg font-bold ${epreuve.textColor}`}
-                          >
-                            {unite.coef}
-                          </span>
-                          <span className="text-[9px] text-[#8b949e]">
-                            coef
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Badges */}
-                    <div className="flex gap-2 flex-wrap mb-4">
-                      <span className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] px-2 py-1 rounded-full">
-                        🎤 {unite.forme}
-                      </span>
-                      <span className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] px-2 py-1 rounded-full">
-                        ⏱️ {unite.duree}
-                      </span>
-                    </div>
-
-                    {/* Détails */}
-                    <div className="flex flex-col gap-2">
-                      {unite.details.map((detail, k) => (
-                        <div key={k} className="flex items-start gap-2">
-                          <span className="text-[#00b4d8] text-xs mt-0.5 flex-shrink-0">
-                            •
-                          </span>
-                          <span className="text-xs text-[#8b949e] leading-relaxed">
-                            {detail}
-                          </span>
-                        </div>
-                      ))}
+              <div className="grid grid-cols-1 gap-4">
+                {e.unites.map((u) => (
+                  <div key={u.code} className="bg-cpi-card rounded-xl shadow-md p-4 flex gap-4">
+                    <span className="bg-cpi-band text-white font-bold rounded-md px-2.5 py-1 h-fit shrink-0">{u.code}</span>
+                    <div>
+                      <h4 className="font-display font-bold text-cpi-navy text-lg leading-snug">{u.titre}</h4>
+                      <ul className="mt-2 space-y-0.5 text-sm text-cpi-navy">
+                        <li className="flex gap-2.5"><Puce /><span>Coef. <strong>{u.coef}</strong></span></li>
+                        {u.points.map((p) => (
+                          <li key={p} className="flex gap-2.5"><Puce />{p}</li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 ))}
@@ -295,208 +161,81 @@ export default function ProjetPage() {
         </div>
       </section>
 
-      {/* CALENDRIER */}
-      <section className="bg-[#161b22]/30 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <div className="text-center mb-12">
-            <p className="text-xs text-[#9d95e8] uppercase tracking-widest mb-3">
-              Organisation
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              Déroulement sur 2 ans
-            </h2>
-            <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-              Les projets s'étalent sur les deux années de formation avec des
-              jalons précis.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* 1ère année */}
-            <div className="bg-[#161b22] border border-[#21262d] rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-8 h-8 bg-[#00b4d8]/10 border border-[#00b4d8]/30 rounded-lg flex items-center justify-center">
-                  <span className="text-xs font-bold text-[#00b4d8]">1A</span>
-                </div>
-                <h3 className="text-base font-semibold text-[#e6edf3]">
-                  Première année
-                </h3>
-              </div>
-              <div className="flex flex-col gap-3">
-                {[
-                  {
-                    icon: "🖥️",
-                    titre: "U61 — Projet de prototypage",
-                    desc: "Début du projet de prototypage en équipe — 20h",
-                  },
-                  {
-                    icon: "🏢",
-                    titre: "Stage",
-                    desc: "8 semaines en Bureau d'Études — Mai/Juillet",
-                  },
-                ].map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-3 bg-[#0d1117] rounded-lg px-4 py-3"
-                  >
-                    <span className="text-lg">{item.icon}</span>
-                    <div>
-                      <p className="text-xs font-semibold text-[#e6edf3]">
-                        {item.titre}
-                      </p>
-                      <p className="text-xs text-[#8b949e]">{item.desc}</p>
-                    </div>
-                  </div>
+      {/* ===== DÉROULEMENT SUR 2 ANS ===== */}
+      <section className={`${conteneur} pt-10`}>
+        <Titre sousTitre="Une organisation progressive des unités d'évaluation pour mener à bien vos projets, de la conception au prototype.">
+          Déroulement sur 2 ans
+        </Titre>
+        <div className="space-y-6">
+          {deroulement.map((ligne) => (
+            <div key={ligne.annee} className="flex flex-col md:flex-row md:items-center gap-4">
+              {/* Étiquette en forme de flèche */}
+              <p
+                className="bg-cpi-band text-white font-bold leading-tight pl-4 pr-8 py-2 w-40 shrink-0"
+                style={{ clipPath: "polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%)" }}
+              >
+                {ligne.annee}
+              </p>
+              <ol className="relative flex-1 flex flex-col md:flex-row md:justify-around gap-3 md:gap-2 md:pt-2 border-l-2 md:border-l-0 border-cpi-navy/60 pl-5 md:pl-0">
+                {/* Ligne horizontale avec flèche (ordinateur) */}
+                <span className="hidden md:block absolute left-0 right-3 top-[1.15rem] h-0.5 bg-cpi-navy/70" aria-hidden="true" />
+                <span className="hidden md:block absolute right-0 top-[0.8rem] border-y-[7px] border-y-transparent border-l-[12px] border-l-cpi-navy/70" aria-hidden="true" />
+                {ligne.etapes.map((et) => (
+                  <li key={et.titre} className="relative md:flex-1 md:text-center">
+                    <span className="absolute -left-[1.85rem] top-1 md:static md:mx-auto md:mb-2 block w-4 h-4 rounded-full bg-cpi-bg border-2 border-cpi-navy" aria-hidden="true" />
+                    <p className="font-bold text-cpi-navy text-sm leading-tight">{et.titre}</p>
+                    {et.detail && <p className="text-sm text-cpi-navy/85 leading-tight">{et.detail}</p>}
+                  </li>
                 ))}
-              </div>
-            </div>
-
-            {/* 2ème année */}
-            <div className="bg-[#161b22] border border-[#21262d] rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-8 h-8 bg-[#9d95e8]/10 border border-[#9d95e8]/30 rounded-lg flex items-center justify-center">
-                  <span className="text-xs font-bold text-[#9d95e8]">2A</span>
-                </div>
-                <h3 className="text-base font-semibold text-[#e6edf3]">
-                  Deuxième année
-                </h3>
-              </div>
-              <div className="flex flex-col gap-3">
-                {[
-                  {
-                    icon: "📝",
-                    titre: "U52 — Rapport de stage",
-                    desc: "Soutenance du rapport de stage devant jury",
-                  },
-                  {
-                    icon: "📋",
-                    titre: "U41 — Expression du besoin",
-                    desc: "Rédaction du cahier des charges fonctionnel — 15 pages",
-                  },
-                  {
-                    icon: "⚙️",
-                    titre: "U51 — Conception détaillée",
-                    desc: "Projet industriel complet — 100h en classe",
-                  },
-                  {
-                    icon: "👥",
-                    titre: "U62 — Projet collaboratif",
-                    desc: "Optimisation avec les étudiants CPRP — 20h",
-                  },
-                  {
-                    icon: "✍️",
-                    titre: "U42 — Conception préliminaire",
-                    desc: "Épreuve écrite finale de 6 heures — Juin",
-                  },
-                ].map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-3 bg-[#0d1117] rounded-lg px-4 py-3"
-                  >
-                    <span className="text-lg">{item.icon}</span>
-                    <div>
-                      <p className="text-xs font-semibold text-[#e6edf3]">
-                        {item.titre}
-                      </p>
-                      <p className="text-xs text-[#8b949e]">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONSEILS */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <p className="text-xs text-green-400 uppercase tracking-widest mb-3">
-            Réussite
-          </p>
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
-            Conseils pour vos projets
-          </h2>
-          <p className="text-[#8b949e] text-sm max-w-xl mx-auto">
-            Les clés pour réussir vos projets et décrocher votre BTS CPI.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[
-            {
-              icon: "📅",
-              titre: "Anticipez les jalons",
-              desc: "Les dates de remise des rapports sont fixes et non négociables — commencez tôt !",
-            },
-            {
-              icon: "📸",
-              titre: "Documentez tout",
-              desc: "Prenez des photos, des notes, des captures d'écran tout au long du projet.",
-            },
-            {
-              icon: "🤝",
-              titre: "Communiquez en équipe",
-              desc: "U62 est collaboratif — organisez des réunions régulières et partagez les tâches.",
-            },
-            {
-              icon: "🎨",
-              titre: "Soignez vos diaporamas",
-              desc: "Un beau diaporama bien structuré fait la différence lors des soutenances.",
-            },
-            {
-              icon: "🔍",
-              titre: "Relisez vos rapports",
-              desc: "Faites relire par un camarade avant de remettre — les fautes pénalisent.",
-            },
-            {
-              icon: "💪",
-              titre: "Pratiquez vos oraux",
-              desc: "Entraînez-vous à chronométrer vos soutenances — 10 ou 20 min c'est vite passé !",
-            },
-          ].map((c, i) => (
-            <div
-              key={i}
-              className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 hover:border-green-500/30 transition-colors group"
-            >
-              <div className="text-3xl mb-3">{c.icon}</div>
-              <h3 className="text-sm font-semibold text-[#e6edf3] mb-2 group-hover:text-green-400 transition-colors">
-                {c.titre}
-              </h3>
-              <p className="text-xs text-[#8b949e] leading-relaxed">{c.desc}</p>
+              </ol>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20 text-center">
-        <div className="bg-gradient-to-br from-green-500/10 via-[#161b22] to-[#00b4d8]/10 border border-[#21262d] rounded-3xl p-12">
-          <h2 className="text-3xl font-bold mb-4">
-            Accédez aux <span className="text-green-400">ressources</span>
-            <br />
-            pour préparer vos projets
+      {/* ===== CONSEILS ===== */}
+      <section className={`${conteneur} py-10`}>
+        <Titre sousTitre="Nos conseils pour organiser, réaliser et valoriser vos projets tout au long du BTS CPI.">
+          Conseils pour vos projets
+        </Titre>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+          {conseils.map((c) => (
+            <article key={c.titre} className="bg-cpi-card rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+              <div className="relative aspect-[4/3]">
+                <Image src={`${IMG}/${c.img}`} alt={c.titre} fill sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 50vw" className="object-cover" />
+              </div>
+              <div className="p-3">
+                <h3 className="font-bold text-cpi-navy text-sm leading-snug">{c.titre}</h3>
+                <p className="text-xs text-cpi-navy/85 leading-snug mt-1">{c.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== RESSOURCES ===== */}
+      <section className="max-w-[96rem] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center pb-10">
+        <div className="relative h-56 sm:h-72 mx-6 md:mx-10 lg:mr-0 rounded-2xl overflow-hidden shadow-xl">
+          <Image src={`${IMG}/ressources.webp`} alt="Modèle CAO et prototype de réducteur" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="px-6 md:px-10 pt-8 lg:pt-0">
+          <h2 className="font-display font-black text-cpi-navy text-3xl md:text-[2.25rem] leading-tight">
+            <span className="text-cpi-teal">/</span> Accédez aux ressources pour préparer vos projets
           </h2>
-          <p className="text-[#8b949e] text-sm max-w-lg mx-auto mb-8">
-            Cours, TD, TP, anciens projets et sujets d'examens disponibles sur
-            la plateforme.
+          <p className="text-cpi-navy mt-3 leading-relaxed">
+            Cours, TD, TP, anciens projets et sujets d&apos;examens disponibles sur la plateforme.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/login"
-              className="bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-8 py-3.5 rounded-xl hover:bg-[#0099bb] transition-colors"
-            >
-              Accéder aux ressources
+          <div className="flex flex-col sm:flex-row gap-3 mt-6">
+            <Link href="/dashboard/ressources" className="inline-flex items-center justify-center gap-2 bg-cpi-navy text-white font-semibold px-6 py-3 rounded-md hover:bg-cpi-teal transition-colors">
+              <IconBook size={18} /> Accéder aux ressources <IconArrowRight size={18} />
             </Link>
-            <Link
-              href="/epreuves"
-              className="border border-[#21262d] text-[#e6edf3] text-sm px-8 py-3.5 rounded-xl hover:border-[#00b4d8] transition-colors"
-            >
-              Voir les épreuves
+            <Link href="/epreuves" className="inline-flex items-center justify-center gap-2 border-2 border-cpi-navy text-cpi-navy font-semibold px-6 py-2.5 rounded-md hover:bg-cpi-navy hover:text-white transition-colors">
+              <IconList size={18} /> Voir les épreuves
             </Link>
           </div>
         </div>
       </section>
+
     </div>
   );
 }
