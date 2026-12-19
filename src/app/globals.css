@@ -10,6 +10,8 @@
   --color-cpi-band:   #4d7593;  /* bandeaux bleu-gris */
   --color-cpi-bg:     #e8eef4;  /* fond de page */
   --color-cpi-nav:    #d3dfeb;  /* fond du menu (un ton plus soutenu que la page) */
+  --color-cpi-card:   #dbe5ef;  /* fond des cartes */
+  --color-cpi-card-strong: #c8d8e7;  /* cartes mises en avant, badges */
   --color-cpi-ink:    #34475a;  /* texte courant */
   --color-cpi-border: #d3dce5;  /* bordures */
   --font-display: var(--font-merriweather), Georgia, serif;

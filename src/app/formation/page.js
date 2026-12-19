@@ -154,7 +154,7 @@ export default function FormationPage() {
           <Titre className="mb-6">Les matières enseignées</Titre>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-5 sm:gap-5">
             {matieres.map((m) => (
-              <article key={m.titre} className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition">
+              <article key={m.titre} className="bg-cpi-card rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition">
                 <div className="relative aspect-[2/1] bg-white">
                   <Image src={`${IMG}/${m.img}`} alt={m.titre} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                 </div>
@@ -166,7 +166,7 @@ export default function FormationPage() {
             ))}
           </div>
 
-          <div className="mt-6 bg-white shadow-md rounded-xl px-5 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-0">
+          <div className="mt-6 bg-cpi-card shadow-md rounded-xl px-5 py-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-0">
             <p className="font-bold text-cpi-navy md:pr-6 md:mr-6 md:border-r md:border-cpi-navy/50 shrink-0">Enseignements généraux</p>
             <ul className="flex flex-wrap md:flex-nowrap md:justify-between md:flex-1 gap-x-8 gap-y-2">
               {generaux.map((g) => (
