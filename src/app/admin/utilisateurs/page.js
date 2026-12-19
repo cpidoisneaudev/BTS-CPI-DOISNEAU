@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { collection, onSnapshot, doc, updateDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { db, auth } from '@/lib/firebase';
 import { useAuth } from '@/lib/AuthContext';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -50,9 +50,13 @@ export default function UtilisateursPage() {
   const supprimerUtilisateur = async (uid) => {
     if (!confirm('Supprimer cet utilisateur ? Cette action est irréversible.')) return;
     try {
+      const token = await auth.currentUser?.getIdToken();
       const res = await fetch('/api/admin/supprimer-utilisateur', {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({ uid }),
       });
       if (!res.ok) {
