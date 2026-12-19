@@ -88,8 +88,9 @@ export default function HomePage() {
   return (
     <div className="bg-cpi-bg text-cpi-ink">
 
-      {/* ===== HERO ===== */}
-      <section className="relative min-h-[30rem] md:min-h-[38rem] flex items-center overflow-hidden">
+      {/* ===== HERO (photo en carte arrondie) ===== */}
+      <div className="max-w-[96rem] mx-auto px-6 md:px-10 pt-6 md:pt-8">
+      <section className="relative min-h-[30rem] md:min-h-[38rem] flex items-center overflow-hidden rounded-2xl shadow-xl">
         <Image
           src={`${IMG}/hero-accueil.png`}
           alt="Étudiants du BTS CPI travaillant en CAO et en impression 3D"
@@ -127,10 +128,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
 
       {/* ===== LA MÉCANIQUE PREND VIE ===== */}
       <section className="max-w-[96rem] mx-auto px-6 md:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-0 items-center">
-        <div className="relative h-64 sm:h-80 lg:h-[26rem] rounded-xl overflow-hidden shadow-md lg:mr-10">
+        <div className="relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden shadow-xl lg:mr-10">
           <Image
             src={`${IMG}/reducteur.png`}
             alt="Réducteur à engrenages ouvert"
@@ -140,7 +142,7 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="lg:border-l lg:border-cpi-border lg:pl-10">
+        <div className="lg:border-l lg:border-cpi-navy/50 lg:pl-10">
           <h2 className="font-display font-black text-cpi-navy text-3xl md:text-4xl">
             La mécanique prend vie
           </h2>
@@ -151,7 +153,7 @@ export default function HomePage() {
             en s&apos;appuyant sur les outils numériques et sur une démarche de projet concrète.
           </p>
 
-          <ul className="divide-y divide-cpi-border">
+          <ul className="divide-y divide-cpi-navy/25">
             {atouts.map(({ icon: Icon, titre, texte }) => (
               <li key={titre} className="flex gap-5 py-4">
                 <Icon size={40} stroke={1.4} className="text-cpi-teal shrink-0 mt-1" />
@@ -180,7 +182,7 @@ export default function HomePage() {
           <div className="flex items-center gap-1 sm:gap-2">
             {etapes.map((etape, i) => (
               <div key={etape.src} className="contents">
-                <div className="relative flex-1 aspect-[4/3] rounded-lg overflow-hidden shadow-lg bg-white/10">
+                <div className="relative flex-1 aspect-[4/3] rounded-xl overflow-hidden shadow-xl bg-white/10">
                   <Image src={etape.src} alt={etape.alt} fill sizes="(min-width: 1024px) 22vw, 33vw" className="object-cover" />
                 </div>
                 {i < etapes.length - 1 && (
@@ -199,7 +201,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {projets.map((p) => (
-            <article key={p.titre} className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <article key={p.titre} className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition">
               <div className="relative h-48">
                 <Image src={p.src} alt={p.titre} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
@@ -240,7 +242,7 @@ export default function HomePage() {
                 <Link
                   key={actu.id}
                   href={`/actualites/${actu.id}`}
-                  className="group flex bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow min-h-[9.375rem]"
+                  className="group flex bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition min-h-[9.375rem]"
                 >
                   <div className="relative w-2/5 shrink-0 bg-cpi-bg">
                     {actu.image ? (

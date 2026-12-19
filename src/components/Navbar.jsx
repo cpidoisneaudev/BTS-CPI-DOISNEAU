@@ -78,7 +78,7 @@ const Avatar = ({ size = 32 }) => {
   const links = mounted && user ? privateLinks : publicLinks;
 
   return (
-    <nav className="bg-cpi-bg/95 backdrop-blur border-b border-cpi-border shadow-sm sticky top-0 z-50" suppressHydrationWarning>
+    <nav className="bg-cpi-nav/95 backdrop-blur border-b-2 border-cpi-teal/40 shadow-md sticky top-0 z-50" suppressHydrationWarning>
 
       <div className="max-w-[96rem] mx-auto flex items-center justify-between gap-6 px-6 md:px-10 py-3">
 
@@ -201,7 +201,7 @@ const Avatar = ({ size = 32 }) => {
 
       {/* Menu mobile */}
       {isOpen && (
-        <div className="lg:hidden border-t border-cpi-border bg-cpi-bg px-6 py-4 flex flex-col gap-4">
+        <div className="lg:hidden border-t border-cpi-navy/15 bg-cpi-nav px-6 py-4 flex flex-col gap-4">
           {links.map((link) => (
             <Link
               key={link.href}
