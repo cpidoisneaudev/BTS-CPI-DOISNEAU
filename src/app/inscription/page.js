@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useAuth } from "@/lib/AuthContext";
 import {
   createUserWithEmailAndPassword,
   signInWithPopup,
@@ -23,6 +24,12 @@ const MATIERES_OPTIONS = [
 
 export default function InscriptionPage() {
   const router = useRouter();
+
+  // Déjà connecté avec un compte validé : pas besoin de s'inscrire
+  const { userData, loading: authLoading } = useAuth();
+  useEffect(() => {
+    if (!authLoading && userData) router.replace("/dashboard");
+  }, [authLoading, userData, router]);
 
   const [etape, setEtape] = useState(1);
   const [form, setForm] = useState({
