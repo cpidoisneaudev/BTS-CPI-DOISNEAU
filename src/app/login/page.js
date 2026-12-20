@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/lib/AuthContext';
 import Link from 'next/link';
 import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
@@ -14,6 +15,12 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [error, setError] = useState('');
+
+  // Déjà connecté avec un compte validé (ex. : compte qui vient d'être validé par l'admin) → dashboard
+  const { userData, loading: authLoading } = useAuth();
+  useEffect(() => {
+    if (!authLoading && userData) window.location.replace('/dashboard');
+  }, [authLoading, userData]);
 
   const createSession = async (user) => {
     const token = await user.getIdToken();
