@@ -95,7 +95,6 @@ export default function InscriptionPage() {
     try {
       const result = await createUserWithEmailAndPassword(auth, form.email, form.password);
       await sendEmailVerification(result.user);
-      await createSession(result.user);
       setUserTemp(result.user);
       setEtape(2);
     } catch (err) {
@@ -125,11 +124,11 @@ export default function InscriptionPage() {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       const result = await signInWithPopup(auth, provider);
-      await createSession(result.user);
 
       const userSnap = await getDoc(doc(db, "users", result.user.uid));
       if (userSnap.exists()) {
-        router.push("/dashboard");
+        await createSession(result.user);
+        window.location.href = "/dashboard";
         return;
       }
 
@@ -168,7 +167,7 @@ export default function InscriptionPage() {
     try {
       await saveUserToFirestore(userTemp, form);
       if (userTemp.emailVerified) {
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       } else {
         setEtape(3);
       }

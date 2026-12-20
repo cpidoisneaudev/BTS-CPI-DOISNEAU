@@ -68,8 +68,11 @@ export function AuthProvider({ children }) {
           const userSnap = await getDoc(userRef);
 
           if (!userSnap.exists()) {
-            setUser(firebaseUser);
+            // Compte Firebase sans profil (inscription non terminée) : PAS connecté à la plateforme.
+            setUser(null);
             setUserData(null);
+            setStatutBloque(null);
+            document.cookie = "session=; path=/; max-age=0";
           } else {
             const data = userSnap.data();
 
