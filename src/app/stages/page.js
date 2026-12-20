@@ -160,7 +160,7 @@ export default function StagesPage() {
           </div>
         </div>
         <div className="relative h-64 sm:h-80 lg:h-auto lg:min-h-[26rem] mx-6 md:mx-10 mb-8 lg:my-10 lg:ml-0 rounded-2xl overflow-hidden shadow-xl">
-          <Image src={`${IMG}/hero-stage.webp`} alt="Étudiant en stage dans un bureau d'études avec son tuteur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <Image src={`${IMG}/hero-stage1.webp`} alt="Étudiant en stage dans un bureau d'études avec son tuteur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
         </div>
       </section>
 

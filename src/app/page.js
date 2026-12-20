@@ -134,7 +134,7 @@ export default function HomePage() {
       <section className="max-w-[96rem] mx-auto px-6 md:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-0 items-center">
         <div className="relative h-64 sm:h-80 lg:h-[26rem] rounded-2xl overflow-hidden shadow-xl lg:mr-10">
           <Image
-            src={`${IMG}/reducteur.webp`}
+            src={`${IMG}/reducteur1.webp`}
             alt="Réducteur à engrenages ouvert"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

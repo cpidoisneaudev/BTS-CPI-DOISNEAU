@@ -28,7 +28,7 @@ const matieres = [
   { img: "matiere-comportement.png", titre: "Comportement mécanique", desc: "Étude des efforts, résistances et déformations (RDM, simulations)." },
   { img: "matiere-construction.png", titre: "Construction mécanique", desc: "Définition des liaisons, cotation, tolérances et choix des solutions techniques." },
   { img: "matiere-conception.png", titre: "Conception mécanique", desc: "Conception de produits complexes, assemblages et choix de solutions." },
-  { img: "matiere-industrialisation.png", titre: "Industrialisation", desc: "Préparation de la fabrication, choix de procédés et réalisation de prototypes." },
+  { img: "matiere-industrialisation.webp", titre: "Industrialisation", desc: "Préparation de la fabrication, choix de procédés et réalisation de prototypes." },
 ];
 
 const generaux = ["Culture générale et expression", "Anglais", "Mathématiques", "Physique-Chimie"];
@@ -111,7 +111,7 @@ export default function FormationPage() {
           </div>
         </div>
         <div className="relative h-64 sm:h-80 lg:h-auto lg:min-h-[26rem] mx-6 md:mx-10 mb-8 lg:my-10 lg:ml-0 rounded-2xl overflow-hidden shadow-xl">
-          <Image src={`${IMG}/hero-formation.png`} alt="Étudiants du BTS CPI en conception assistée par ordinateur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <Image src={`${IMG}/hero-formation.webp`} alt="Étudiants du BTS CPI en conception assistée par ordinateur" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
         </div>
       </section>
 

@@ -87,7 +87,7 @@ export default function ProjetPage() {
       {/* ===== HERO : photo en carte, texte sur dégradé clair à gauche ===== */}
       <div className={`${conteneur} pt-6 md:pt-8`}>
         <section className="relative min-h-[26rem] md:min-h-[30rem] flex items-center overflow-hidden rounded-2xl shadow-xl">
-          <Image src={`${IMG}/hero-projet.webp`} alt="Étudiant du BTS CPI assemblant un réducteur prototype" fill priority sizes="100vw" className="object-cover object-right" />
+          <Image src={`${IMG}/hero-projet1.webp`} alt="Étudiant du BTS CPI assemblant un réducteur prototype" fill priority sizes="100vw" className="object-cover object-right" />
           <div className="absolute inset-0 bg-cpi-bg/80 md:bg-transparent md:bg-gradient-to-r md:from-cpi-bg/95 md:from-25% md:via-cpi-bg/50 md:via-45% md:to-transparent md:to-65%" />
           <div className="relative px-6 md:px-10 py-12 max-w-xl">
             <p className="font-display font-bold italic text-cpi-teal mb-2">/ Projet — BTS CPI</p>
@@ -114,10 +114,11 @@ export default function ProjetPage() {
       <section className="bg-cpi-navy text-white mt-8">
         <div className={`${conteneur} grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-white/40 gap-y-4 py-5`}>
           {chiffres.map(({ icon: Icon, valeur, label }) => (
-            <div key={label} className="flex items-center justify-center gap-3 px-2">
-              <Icon size={30} stroke={1.4} className="shrink-0" />
-              <p className="font-display font-bold text-base sm:text-lg xl:text-2xl whitespace-nowrap">
-                <span className="text-xl md:text-3xl">{valeur}</span> {label}
+            <div key={label} className="flex flex-col xl:flex-row items-center justify-center gap-1 xl:gap-3 px-2 text-center xl:text-left">
+              <Icon stroke={1.4} className="shrink-0 w-6 h-6 xl:w-8 xl:h-8" />
+              <p className="font-display font-bold leading-tight">
+                <span className="block xl:inline text-2xl xl:text-3xl">{valeur}</span>{" "}
+                <span className="text-sm sm:text-base lg:text-lg xl:text-xl 2xl:text-2xl xl:whitespace-nowrap">{label}</span>
               </p>
             </div>
           ))}
