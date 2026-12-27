@@ -131,7 +131,7 @@ export default function FormationPage() {
       </section>
 
       {/* ===== CHIFFRES CLÉS ===== */}
-      <section className="bg-cpi-band text-white">
+      <section className="bg-cpi-navy text-white">
         <div className={`${conteneur} grid grid-cols-3 divide-x divide-white/40 py-5`}>
           {chiffres.map((c) => (
             <div key={c.valeur} className="text-center px-2">

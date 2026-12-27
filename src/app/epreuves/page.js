@@ -97,7 +97,7 @@ export default function EpreuvesPage() {
       </section>
 
       {/* ===== CHIFFRES CLÉS ===== */}
-      <section className="bg-cpi-band text-white">
+      <section className="bg-cpi-navy text-white">
         <div className={`${conteneur} grid grid-cols-2 md:grid-cols-4 md:divide-x divide-white/40 gap-y-4 py-5`}>
           {[
             { valeur: obligatoires.length, label: "épreuves obligatoires" },

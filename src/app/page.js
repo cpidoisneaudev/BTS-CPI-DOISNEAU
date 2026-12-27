@@ -168,7 +168,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== DE L'IDÉE AU PROTOTYPE ===== */}
-      <section className="bg-cpi-band text-white">
+      <section className="bg-cpi-navy text-white">
         <div className="max-w-[96rem] mx-auto px-6 md:px-10 py-12 grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-8 items-center">
           <div>
             <h2 className="font-display font-black text-3xl md:text-4xl">De l&apos;idée au prototype</h2>
