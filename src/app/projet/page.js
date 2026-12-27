@@ -132,7 +132,7 @@ export default function ProjetPage() {
         </Titre>
         <div className="space-y-5">
           {grandesEpreuves.map((e) => (
-            <div key={e.code} className="grid grid-cols-1 lg:grid-cols-[62%_38%] gap-4">
+            <div key={e.code} className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-4">
               <div className="relative min-h-[14rem] md:min-h-[16rem] rounded-2xl overflow-hidden shadow-xl">
                 <Image src={`${IMG}/${e.img}`} alt={e.titre} fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-cpi-navy/80 via-cpi-navy/30 to-transparent" />
@@ -143,8 +143,8 @@ export default function ProjetPage() {
               </div>
               <div className="grid grid-cols-1 gap-4">
                 {e.unites.map((u) => (
-                  <div key={u.code} className="bg-cpi-card rounded-xl shadow-md p-4 flex gap-4">
-                    <span className="bg-cpi-band text-white font-bold rounded-md px-2.5 py-1 h-fit shrink-0">{u.code}</span>
+                  <div key={u.code} className="group bg-cpi-card rounded-xl shadow-md p-4 flex gap-4 transition duration-200 hover:bg-cpi-card-strong hover:shadow-xl hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                    <span className="bg-cpi-band text-white font-bold rounded-md px-2.5 py-1 h-fit shrink-0 transition-colors group-hover:bg-cpi-navy">{u.code}</span>
                     <div>
                       <h4 className="font-display font-bold text-cpi-navy text-lg leading-snug">{u.titre}</h4>
                       <ul className="mt-2 space-y-0.5 text-sm text-cpi-navy">
