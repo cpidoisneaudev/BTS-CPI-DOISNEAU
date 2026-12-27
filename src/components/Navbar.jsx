@@ -169,9 +169,10 @@ const Avatar = ({ size = 32 }) => {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 bg-cpi-navy text-white text-[0.9375rem] font-semibold px-5 py-3 rounded-lg shadow-sm hover:bg-cpi-teal transition-colors"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-cpi-navy text-white text-[0.9375rem] font-semibold px-5 py-3 rounded-lg shadow-sm hover:bg-cpi-teal transition-colors"
             >
-              <IconUser size={20} /> Accéder à mon espace
+              {/* Libellé court sur écran moyen, pour rester sur une seule ligne */}
+              <IconUser size={20} /> <span className="xl:hidden">Mon espace</span><span className="hidden xl:inline">Accéder à mon espace</span>
             </Link>
           )}
         </div>
