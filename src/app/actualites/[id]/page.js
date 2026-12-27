@@ -6,14 +6,7 @@ import { db } from '@/lib/firebase';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-
-const tagColors = {
-  'Actualité': 'text-[#00b4d8] bg-[#00b4d8]/10',
-  'Examens': 'text-[#00b4d8] bg-[#00b4d8]/10',
-  'Projet': 'text-[#e07b39] bg-[#e07b39]/10',
-  'Stage': 'text-[#9d95e8] bg-[#9d95e8]/10',
-  'Information': 'text-green-400 bg-green-400/10',
-};
+import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 
 export default function ActualiteDetailPage() {
   const { id } = useParams();
@@ -24,8 +17,7 @@ export default function ActualiteDetailPage() {
   useEffect(() => {
     const fetchActualite = async () => {
       try {
-        const docRef = doc(db, 'actualites', id);
-        const docSnap = await getDoc(docRef);
+        const docSnap = await getDoc(doc(db, 'actualites', id));
         if (docSnap.exists()) {
           setActu({ id: docSnap.id, ...docSnap.data() });
         } else {
@@ -43,87 +35,57 @@ export default function ActualiteDetailPage() {
 
   if (chargement) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin"/>
+      <div className="min-h-screen bg-cpi-bg flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-cpi-teal border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!actu) return null;
 
-  return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
-      <div className="max-w-3xl mx-auto px-6 md:px-10 py-12">
+  const date = actu.dateCreation?.toDate?.()?.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
-        {/* Retour */}
-        <Link
-          href="/actualites"
-          className="text-[#8b949e] hover:text-[#e6edf3] transition-colors text-sm mb-8 inline-block"
-        >
-          ← Retour aux actualités
+  return (
+    <div className="bg-cpi-bg text-cpi-ink min-h-screen">
+      <article className="max-w-[60rem] mx-auto px-6 md:px-10 pt-8 md:pt-12 pb-14">
+
+        <Link href="/actualites" className="inline-flex items-center gap-2 text-sm font-semibold text-cpi-navy hover:text-cpi-teal transition-colors">
+          <IconArrowLeft size={16} /> Toutes les actualités
         </Link>
 
-        {/* Image */}
+        {/* En-tête */}
+        <p className="font-display font-bold italic text-cpi-teal mt-8">
+          / {actu.tag || 'Actualité'}
+          {date && <span className="not-italic font-sans font-normal text-cpi-ink"> · {date}</span>}
+          {actu.auteur && <span className="not-italic font-sans font-normal text-cpi-ink"> · {actu.auteur}</span>}
+        </p>
+        <h1 className="font-display font-black text-cpi-navy text-3xl md:text-[2.75rem] leading-[1.15] mt-3">
+          {actu.titre}
+        </h1>
+        <div className="w-16 h-1 bg-cpi-teal rounded-full mt-5" aria-hidden="true" />
+
+        {/* Photo */}
         {actu.image && (
-          <div className="relative h-64 md:h-80 w-full rounded-xl overflow-hidden border border-[#21262d] mb-8">
-            <Image
-              src={actu.image}
-              alt={actu.titre}
-              fill
-              className="object-cover"
-              priority
-            />
+          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-xl mt-8">
+            <Image src={actu.image} alt={actu.titre} fill priority sizes="(min-width: 960px) 60rem, 100vw" className="object-cover" />
           </div>
         )}
 
-        {/* Meta */}
-        <div className="flex items-center gap-3 mb-4 flex-wrap">
-          <span className={`text-xs px-3 py-1 rounded-full ${tagColors[actu.tag] || 'text-[#00b4d8] bg-[#00b4d8]/10'}`}>
-            {actu.tag}
-          </span>
-          <span className="text-xs text-[#8b949e]">
-            📅 {actu.dateCreation?.toDate?.()?.toLocaleDateString('fr-FR', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
-            }) || '—'}
-          </span>
-          {actu.auteur && (
-            <span className="text-xs text-[#8b949e]">
-              ✍️ {actu.auteur}
-            </span>
-          )}
-        </div>
-
-        {/* Titre */}
-        <h1 className="text-2xl md:text-3xl font-medium text-[#e6edf3] leading-tight mb-6">
-          {actu.titre}
-        </h1>
-
-        {/* Contenu */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-6 md:p-8">
-          <p className="text-[#8b949e] text-sm leading-relaxed whitespace-pre-wrap">
-            {actu.description}
-          </p>
+        {/* Texte */}
+        <div className="bg-cpi-card rounded-2xl p-6 md:p-10 mt-8">
+          <p className="text-cpi-ink md:text-lg leading-relaxed whitespace-pre-wrap">{actu.description}</p>
         </div>
 
         {/* Navigation bas */}
-        <div className="flex justify-between items-center mt-8 pt-6 border-t border-[#21262d]">
-          <Link
-            href="/actualites"
-            className="text-sm text-[#8b949e] hover:text-[#e6edf3] transition-colors"
-          >
-            ← Toutes les actualités
+        <div className="flex justify-between items-center gap-4 mt-10 pt-6 border-t-2 border-cpi-navy/15">
+          <Link href="/actualites" className="inline-flex items-center gap-2 font-semibold text-cpi-navy hover:text-cpi-teal transition-colors">
+            <IconArrowLeft size={18} /> Toutes les actualités
           </Link>
-          <Link
-            href="/"
-            className="text-sm text-[#8b949e] hover:text-[#e6edf3] transition-colors"
-          >
-            Accueil →
+          <Link href="/" className="inline-flex items-center gap-2 font-semibold text-cpi-navy hover:text-cpi-teal transition-colors">
+            Accueil <IconArrowRight size={18} />
           </Link>
         </div>
-
-      </div>
+      </article>
     </div>
   );
 }
