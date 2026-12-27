@@ -72,7 +72,8 @@
    BASE
    ============================================= */
 body {
-  background-color: var(--bg-primary);
+  /* Fond clair du nouveau style (visible au défilement rapide, sous les pages) */
+  background-color: var(--color-cpi-bg);
   color: var(--text-primary);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -82,8 +83,8 @@ body {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
 }
 
-/* Scrollbar dark */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
-::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+/* Barre de défilement claire, aux couleurs de la charte */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cpi-bg); }
+::-webkit-scrollbar-thumb { background: #9fb3c8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-cpi-band); }
