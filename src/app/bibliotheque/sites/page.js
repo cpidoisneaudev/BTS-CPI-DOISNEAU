@@ -20,11 +20,11 @@ function useMediaQuery(q) {
 }
 
 const TAG_COLORS = {
-  CAO:        { bg: "rgba(31,107,235,0.12)", text: "#58a6ff" },
-  Officiel:   { bg: "rgba(63,185,80,0.12)",  text: "#3fb950" },
-  Composants: { bg: "rgba(224,123,57,0.12)", text: "#e07b39" },
-  Norme:      { bg: "rgba(157,149,232,0.12)",text: "#9d95e8" },
-  Autre:      { bg: "rgba(139,148,158,0.12)",text: "#8b949e" },
+  CAO:        { bg: "rgba(27,127,149,0.12)", text: "#1b7f95" },
+  Officiel:   { bg: "rgba(63,185,80,0.12)",  text: "#1a7f37" },
+  Composants: { bg: "rgba(224,123,57,0.12)", text: "#c8621e" },
+  Norme:      { bg: "rgba(157,149,232,0.12)",text: "#6f63d0" },
+  Autre:      { bg: "rgba(139,148,158,0.12)",text: "#4b5d70" },
 };
 const TAGS_SITES = ["CAO", "Officiel", "Composants", "Norme", "Autre"];
 const inputSt = { width: "100%", padding: "9px 12px", borderRadius: 8, background: "var(--bg-primary)", border: "1px solid var(--border-hover)", color: "var(--text-primary)", fontSize: 13, outline: "none", boxSizing: "border-box" };
@@ -96,7 +96,7 @@ function ModalEdit({ site, onClose }) {
         <div style={{ padding: "12px 22px", borderTop: "1px solid var(--border)", display: "flex", gap: 10, justifyContent: "flex-end" }}>
           <button onClick={onClose} style={{ padding: "8px 16px", borderRadius: 8, background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", fontSize: 13, cursor: "pointer" }}>Annuler</button>
           <button onClick={handleSubmit} disabled={saving}
-            style={{ padding: "8px 20px", borderRadius: 8, background: saving ? "var(--border)" : "#1f6feb", border: "none", color: "#fff", fontSize: 13, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer" }}>
+            style={{ padding: "8px 20px", borderRadius: 8, background: saving ? "var(--border)" : "#1b7f95", border: "none", color: "#fff", fontSize: 13, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer" }}>
             {saving ? "Enregistrement..." : "Enregistrer"}
           </button>
         </div>
@@ -167,12 +167,12 @@ export default function SitesTousPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
               <button onClick={() => router.push("/bibliotheque")}
                 style={{ background: "none", border: "none", color: "var(--text-tertiary)", fontSize: 12, cursor: "pointer", padding: 0 }}
-                onMouseEnter={e => e.currentTarget.style.color = "#1f6feb"}
+                onMouseEnter={e => e.currentTarget.style.color = "#1b7f95"}
                 onMouseLeave={e => e.currentTarget.style.color = "var(--text-tertiary)"}>
                 ← Bibliothèques
               </button>
               <span style={{ color: "var(--border)", fontSize: 12 }}>/</span>
-              <span style={{ color: "#1f6feb", fontSize: 12, fontWeight: 600 }}>Tous les sites</span>
+              <span style={{ color: "#1b7f95", fontSize: 12, fontWeight: 600 }}>Tous les sites</span>
             </div>
             <h1 style={{ fontSize: isMobile ? 22 : 30, fontWeight: 800, color: "var(--text-primary)", margin: "0 0 6px", lineHeight: 1.2 }}>Sites recommandés</h1>
             <p style={{ fontSize: 13, color: "var(--text-secondary)", margin: 0 }}>
@@ -187,7 +187,7 @@ export default function SitesTousPage() {
             <div style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--text-tertiary)", pointerEvents: "none" }}><IconSearch /></div>
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un site..."
               style={{ width: "100%", padding: "8px 12px 8px 32px", background: "var(--bg-primary)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--text-primary)", fontSize: 12, outline: "none", boxSizing: "border-box" }}
-              onFocus={e => e.target.style.borderColor = "#1f6feb"}
+              onFocus={e => e.target.style.borderColor = "#1b7f95"}
               onBlur={e => e.target.style.borderColor = "var(--border)"} />
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -199,7 +199,7 @@ export default function SitesTousPage() {
           </div>
           {(search || filtreTag !== "Tous") && (
             <button onClick={() => { setSearch(""); setFiltreTag("Tous"); }}
-              style={{ display: "flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 8, background: "rgba(88,166,255,0.08)", border: "1px solid rgba(88,166,255,0.3)", color: "#58a6ff", fontSize: 12, cursor: "pointer" }}>
+              style={{ display: "flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 8, background: "rgba(27,127,149,0.08)", border: "1px solid rgba(27,127,149,0.3)", color: "#1b7f95", fontSize: 12, cursor: "pointer" }}>
               <IconReset /> Réinitialiser
             </button>
           )}
@@ -232,14 +232,14 @@ export default function SitesTousPage() {
               if (isMobile) {
                 return (
                   <div key={site.id} style={{ padding: "14px 16px", borderBottom: isLast ? "none" : "1px solid var(--border)", display: "flex", alignItems: "center", gap: 12 }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,rgba(31,107,235,0.2),rgba(8,145,178,0.1))", border: "1px solid rgba(88,166,255,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#58a6ff", fontSize: 10, fontWeight: 900, flexShrink: 0 }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,rgba(27,127,149,0.2),rgba(8,145,178,0.1))", border: "1px solid rgba(27,127,149,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#1b7f95", fontSize: 10, fontWeight: 900, flexShrink: 0 }}>
                       {site.logo || (site.nom || "").slice(0, 2).toUpperCase()}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)", marginBottom: 2 }}>{site.nom}</div>
                       <div style={{ fontSize: 11, color: "var(--text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{site.url}</div>
                     </div>
-                    <a href={site.url} target="_blank" rel="noreferrer" style={{ color: "#58a6ff", display: "flex", alignItems: "center" }}><IconExternal /></a>
+                    <a href={site.url} target="_blank" rel="noreferrer" style={{ color: "#1b7f95", display: "flex", alignItems: "center" }}><IconExternal /></a>
                   </div>
                 );
               }
@@ -249,7 +249,7 @@ export default function SitesTousPage() {
                   onMouseEnter={e => e.currentTarget.style.background = "var(--bg-hover)"}
                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                   {/* Logo */}
-                  <div style={{ width: 32, height: 32, borderRadius: 7, background: "linear-gradient(135deg,rgba(31,107,235,0.2),rgba(8,145,178,0.1))", border: "1px solid rgba(88,166,255,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#58a6ff", fontSize: 9, fontWeight: 900 }}>
+                  <div style={{ width: 32, height: 32, borderRadius: 7, background: "linear-gradient(135deg,rgba(27,127,149,0.2),rgba(8,145,178,0.1))", border: "1px solid rgba(27,127,149,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#1b7f95", fontSize: 9, fontWeight: 900 }}>
                     {site.logo || (site.nom || "").slice(0, 2).toUpperCase()}
                   </div>
                   {/* Nom + description */}
@@ -260,7 +260,7 @@ export default function SitesTousPage() {
                   {/* URL */}
                   <div style={{ paddingRight: 12 }}>
                     <a href={site.url} target="_blank" rel="noreferrer"
-                      style={{ fontSize: 11, color: "#58a6ff", textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "block" }}
+                      style={{ fontSize: 11, color: "#1b7f95", textDecoration: "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "block" }}
                       onMouseEnter={e => e.currentTarget.style.textDecoration = "underline"}
                       onMouseLeave={e => e.currentTarget.style.textDecoration = "none"}>
                       {site.url}
@@ -275,14 +275,14 @@ export default function SitesTousPage() {
                   {/* Actions */}
                   <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "flex-end" }}>
                     <a href={site.url} target="_blank" rel="noreferrer"
-                      style={{ width: 28, height: 28, borderRadius: 7, background: "rgba(31,107,235,0.1)", border: "1px solid rgba(88,166,255,0.3)", color: "#58a6ff", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
+                      style={{ width: 28, height: 28, borderRadius: 7, background: "rgba(27,127,149,0.1)", border: "1px solid rgba(27,127,149,0.3)", color: "#1b7f95", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
                       <IconExternal />
                     </a>
                     {isProf && (
                       <>
                         <button onClick={() => setEditSite(site)}
                           style={{ width: 28, height: 28, borderRadius: 7, background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
-                          onMouseEnter={e => { e.currentTarget.style.borderColor = "#1f6feb"; e.currentTarget.style.color = "#58a6ff"; }}
+                          onMouseEnter={e => { e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.color = "#1b7f95"; }}
                           onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--text-secondary)"; }}>
                           <IconEdit />
                         </button>
@@ -312,7 +312,7 @@ export default function SitesTousPage() {
                 style={{ width: 30, height: 30, borderRadius: 6, background: "transparent", border: "1px solid var(--border)", color: page===1 ? "var(--text-tertiary)" : "var(--text-secondary)", cursor: page===1 ? "not-allowed" : "pointer", fontSize: 14 }}>‹</button>
               {Array.from({ length: totalPages }, (_, i) => i+1).map(p => (
                 <button key={p} onClick={() => setPage(p)}
-                  style={{ width: 30, height: 30, borderRadius: 6, background: page===p ? "#1f6feb" : "transparent", border: `1px solid ${page===p ? "#1f6feb" : "var(--border)"}`, color: page===p ? "#fff" : "var(--text-secondary)", fontSize: 12, fontWeight: page===p ? 700 : 400, cursor: "pointer" }}>
+                  style={{ width: 30, height: 30, borderRadius: 6, background: page===p ? "#1b7f95" : "transparent", border: `1px solid ${page===p ? "#1b7f95" : "var(--border)"}`, color: page===p ? "#fff" : "var(--text-secondary)", fontSize: 12, fontWeight: page===p ? 700 : 400, cursor: "pointer" }}>
                   {p}
                 </button>
               ))}

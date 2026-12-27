@@ -83,12 +83,12 @@ export default function LivresTousPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 12 }}>
               <button onClick={() => router.push("/bibliotheque")}
                 style={{ background: "none", border: "none", color: "var(--text-tertiary)", fontSize: 12, cursor: "pointer", padding: 0 }}
-                onMouseEnter={e => e.currentTarget.style.color = "#1f6feb"}
+                onMouseEnter={e => e.currentTarget.style.color = "#1b7f95"}
                 onMouseLeave={e => e.currentTarget.style.color = "var(--text-tertiary)"}>
                 ← Bibliothèques
               </button>
               <span style={{ color: "var(--border)", fontSize: 12 }}>/</span>
-              <span style={{ color: "#1f6feb", fontSize: 12, fontWeight: 600 }}>Tous les livres</span>
+              <span style={{ color: "#1b7f95", fontSize: 12, fontWeight: 600 }}>Tous les livres</span>
             </div>
             <h1 style={{ fontSize: isMobile ? 22 : 30, fontWeight: 800, color: "var(--text-primary)", margin: "0 0 6px" }}>Livres et documents PDF</h1>
             <p style={{ fontSize: 13, color: "var(--text-secondary)", margin: 0 }}>
@@ -103,12 +103,12 @@ export default function LivresTousPage() {
             <div style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--text-tertiary)", pointerEvents: "none" }}><IconSearch /></div>
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Rechercher un document..."
               style={{ width: "100%", padding: "8px 12px 8px 32px", background: "var(--bg-primary)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--text-primary)", fontSize: 12, outline: "none", boxSizing: "border-box" }}
-              onFocus={e => e.target.style.borderColor = "#1f6feb"}
+              onFocus={e => e.target.style.borderColor = "#1b7f95"}
               onBlur={e => e.target.style.borderColor = "var(--border)"} />
           </div>
           {search && (
             <button onClick={() => setSearch("")}
-              style={{ display: "flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 8, background: "rgba(88,166,255,0.08)", border: "1px solid rgba(88,166,255,0.3)", color: "#58a6ff", fontSize: 12, cursor: "pointer" }}>
+              style={{ display: "flex", alignItems: "center", gap: 5, padding: "7px 12px", borderRadius: 8, background: "rgba(27,127,149,0.08)", border: "1px solid rgba(27,127,149,0.3)", color: "#1b7f95", fontSize: 12, cursor: "pointer" }}>
               <IconReset /> Réinitialiser
             </button>
           )}
@@ -141,7 +141,7 @@ export default function LivresTousPage() {
                 return (
                   <div key={livre.id} style={{ padding: "14px 16px", borderBottom: isLast ? "none" : "1px solid var(--border)", display: "flex", alignItems: "center", gap: 12 }}>
                     {/* Mini couverture */}
-                    <div style={{ width: 40, height: 54, borderRadius: 4, background: livre.coverBg || "linear-gradient(160deg,#1e3a5f,#2d6a9f)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ width: 40, height: 54, borderRadius: 4, background: livre.coverBg || "linear-gradient(160deg,#dbe8f5,#2d6a9f)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <span style={{ fontSize: 7, color: "#fff", fontWeight: 900, textAlign: "center", padding: "0 4px" }}>PDF</span>
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -149,7 +149,7 @@ export default function LivresTousPage() {
                       <div style={{ fontSize: 11, color: "var(--text-secondary)" }}>{livre.pages ? `${livre.pages} p.` : ""}{livre.pages && livre.size ? " · " : ""}{livre.size || ""}</div>
                     </div>
                     {livre.fileUrl && (
-                      <a href={livre.fileUrl} target="_blank" rel="noreferrer" style={{ color: "#58a6ff", display: "flex", alignItems: "center" }}><IconDownload /></a>
+                      <a href={livre.fileUrl} target="_blank" rel="noreferrer" style={{ color: "#1b7f95", display: "flex", alignItems: "center" }}><IconDownload /></a>
                     )}
                   </div>
                 );
@@ -160,7 +160,7 @@ export default function LivresTousPage() {
                   onMouseEnter={e => e.currentTarget.style.background = "var(--bg-hover)"}
                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                   {/* Mini couverture */}
-                  <div style={{ width: 36, height: 50, borderRadius: "2px 5px 5px 2px", background: livre.coverBg || "linear-gradient(160deg,#1e3a5f,#2d6a9f)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "2px 3px 8px rgba(0,0,0,0.3)" }}>
+                  <div style={{ width: 36, height: 50, borderRadius: "2px 5px 5px 2px", background: livre.coverBg || "linear-gradient(160deg,#dbe8f5,#2d6a9f)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "2px 3px 8px rgba(0,0,0,0.3)" }}>
                     <span style={{ fontSize: 6, color: "#fff", fontWeight: 900 }}>PDF</span>
                   </div>
                   {/* Titre */}
@@ -183,7 +183,7 @@ export default function LivresTousPage() {
                   <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "flex-end" }}>
                     {livre.fileUrl ? (
                       <a href={livre.fileUrl} target="_blank" rel="noreferrer"
-                        style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 7, background: "rgba(31,107,235,0.1)", border: "1px solid rgba(88,166,255,0.3)", color: "#58a6ff", fontSize: 11, fontWeight: 600, textDecoration: "none" }}>
+                        style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 7, background: "rgba(27,127,149,0.1)", border: "1px solid rgba(27,127,149,0.3)", color: "#1b7f95", fontSize: 11, fontWeight: 600, textDecoration: "none" }}>
                         <IconDownload /> PDF
                       </a>
                     ) : (
@@ -215,7 +215,7 @@ export default function LivresTousPage() {
                 style={{ width: 30, height: 30, borderRadius: 6, background: "transparent", border: "1px solid var(--border)", color: page===1 ? "var(--text-tertiary)" : "var(--text-secondary)", cursor: page===1 ? "not-allowed" : "pointer", fontSize: 14 }}>‹</button>
               {Array.from({ length: totalPages }, (_, i) => i+1).map(p => (
                 <button key={p} onClick={() => setPage(p)}
-                  style={{ width: 30, height: 30, borderRadius: 6, background: page===p ? "#1f6feb" : "transparent", border: `1px solid ${page===p ? "#1f6feb" : "var(--border)"}`, color: page===p ? "#fff" : "var(--text-secondary)", fontSize: 12, fontWeight: page===p ? 700 : 400, cursor: "pointer" }}>
+                  style={{ width: 30, height: 30, borderRadius: 6, background: page===p ? "#1b7f95" : "transparent", border: `1px solid ${page===p ? "#1b7f95" : "var(--border)"}`, color: page===p ? "#fff" : "var(--text-secondary)", fontSize: 12, fontWeight: page===p ? 700 : 400, cursor: "pointer" }}>
                   {p}
                 </button>
               ))}

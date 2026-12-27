@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import Image from 'next/image';
-import { IconUser } from '@tabler/icons-react';
+import { IconUser, IconChevronDown, IconLayoutDashboard, IconShieldLock, IconUserCircle, IconLogout } from '@tabler/icons-react';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
@@ -16,6 +16,22 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [comptesEnAttente, setComptesEnAttente] = useState(0);
+  const [compteOuvert, setCompteOuvert] = useState(false);
+  const compteRef = useRef(null);
+
+  // Ferme le menu compte au clic à l'extérieur ou avec Échap
+  useEffect(() => {
+    if (!compteOuvert) return;
+    const fermer = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !compteRef.current?.contains(e.target)) setCompteOuvert(false);
+    };
+    document.addEventListener('mousedown', fermer);
+    document.addEventListener('keydown', fermer);
+    return () => {
+      document.removeEventListener('mousedown', fermer);
+      document.removeEventListener('keydown', fermer);
+    };
+  }, [compteOuvert]);
 
   useEffect(() => {
     setMounted(true);
@@ -54,6 +70,7 @@ const privateLinks = [
 ];
 
   const handleLogout = async () => {
+    setCompteOuvert(false);
     await logout();
     router.push('/');
   };
@@ -98,7 +115,7 @@ const Avatar = ({ size = 32 }) => {
         </Link>
 
         {/* Liens desktop */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className={`hidden lg:flex items-center ${mounted && user ? 'gap-5 xl:gap-7' : 'gap-8'}`}>
           {links.map((link) => (
             <Link
               key={link.href}
@@ -127,44 +144,52 @@ const Avatar = ({ size = 32 }) => {
             </Link>
           )}
 
-          {/* Si connecté */}
+          {/* Si connecté : un seul bouton « compte » qui ouvre un petit menu */}
           {mounted && user ? (
-            <div className="flex items-center gap-4">
-              <Link
-                href="/dashboard"
-                className={`text-sm transition-colors ${
-                  pathname === '/dashboard'
-                    ? 'text-cpi-navy'
-                    : 'text-cpi-ink hover:text-cpi-teal'
-                }`}
+            <div ref={compteRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setCompteOuvert((o) => !o)}
+                aria-haspopup="menu"
+                aria-expanded={compteOuvert}
+                className="flex items-center gap-2 pl-4 border-l border-cpi-navy/20 text-cpi-navy hover:text-cpi-teal transition-colors"
               >
-                Dashboard
-              </Link>
+                <Avatar size={34} />
+                <span className="text-sm font-semibold max-w-[8rem] truncate">{prenom}</span>
+                <IconChevronDown size={16} className={`transition-transform ${compteOuvert ? 'rotate-180' : ''}`} />
+              </button>
 
-              {userData?.role === 'ADMIN' && (
-                <Link
-                  href="/admin/utilisateurs"
-                  className={`text-sm transition-colors ${
-                    pathname.startsWith('/admin')
-                      ? 'text-cpi-navy'
-                      : 'text-cpi-ink hover:text-cpi-teal'
-                  }`}
-                >
-                  Admin
-                </Link>
+              {compteOuvert && (
+                <div role="menu" className="absolute right-0 top-full mt-3 w-64 bg-white border border-cpi-border rounded-xl shadow-lg overflow-hidden">
+                  <div className="px-4 py-3 bg-cpi-bg border-b border-cpi-border">
+                    <p className="text-sm font-semibold text-cpi-navy truncate">{userData?.prenom} {userData?.nom}</p>
+                    <p className="text-xs text-cpi-ink truncate">{user?.email}</p>
+                  </div>
+                  {[
+                    { href: '/dashboard', label: 'Tableau de bord', icon: IconLayoutDashboard },
+                    ...(userData?.role === 'ADMIN' ? [{ href: '/admin/utilisateurs', label: 'Administration', icon: IconShieldLock }] : []),
+                    { href: '/dashboard/profil', label: 'Mon profil', icon: IconUserCircle },
+                  ].map(({ href, label, icon: Icon }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      role="menuitem"
+                      onClick={() => setCompteOuvert(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-cpi-navy hover:bg-cpi-bg hover:text-cpi-teal transition-colors"
+                    >
+                      <Icon size={18} /> {label}
+                    </Link>
+                  ))}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-700 hover:bg-red-50 border-t border-cpi-border transition-colors"
+                  >
+                    <IconLogout size={18} /> Se déconnecter
+                  </button>
+                </div>
               )}
-
-              {/* Avatar + prénom + logout */}
-              <div className="flex items-center gap-3 pl-4 border-l border-cpi-border">
-                <Avatar size={32} />
-                <span className="text-sm text-cpi-navy">{prenom}</span>
-                <button
-                  onClick={handleLogout}
-                  className="text-xs text-cpi-ink hover:text-red-400 transition-colors"
-                >
-                  Se déconnecter
-                </button>
-              </div>
             </div>
           ) : (
             <Link
@@ -222,7 +247,7 @@ const Avatar = ({ size = 32 }) => {
             <Link
               href="/admin/validation"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 text-sm py-2 border-b border-cpi-border text-red-400"
+              className="flex items-center gap-2 text-sm py-2 border-b border-cpi-border text-red-700"
             >
               🔔 {comptesEnAttente} compte{comptesEnAttente > 1 ? 's' : ''} en attente
             </Link>
@@ -252,7 +277,7 @@ const Avatar = ({ size = 32 }) => {
               </div>
               <button
                 onClick={handleLogout}
-                className="text-sm text-red-400 hover:text-red-300 transition-colors text-left py-2"
+                className="text-sm text-red-700 hover:text-red-800 transition-colors text-left py-2"
               >
                 Se déconnecter
               </button>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
-  IconCalendar, IconUsers, IconStack2, IconSum, IconArrowRight, IconMail, IconBook, IconList,
+  IconArrowRight, IconMail, IconBook, IconList,
 } from "@tabler/icons-react";
 
 // Page sans interactivité : rendue côté serveur (plus rapide, pas de "use client")
@@ -10,10 +10,10 @@ const IMG = "/images/projet";
 const conteneur = "max-w-[96rem] mx-auto px-6 md:px-10";
 
 const chiffres = [
-  { icon: IconCalendar, valeur: "1", label: "épreuve écrite" },
-  { icon: IconUsers, valeur: "5", label: "épreuves orales" },
-  { icon: IconStack2, valeur: "3", label: "grandes épreuves" },
-  { icon: IconSum, valeur: "28", label: "points de coefficient" },
+  { valeur: "1", label: "épreuve écrite" },
+  { valeur: "5", label: "épreuves orales" },
+  { valeur: "3", label: "grandes épreuves" },
+  { valeur: "28", label: "points de coefficient" },
 ];
 
 const grandesEpreuves = [
@@ -120,13 +120,11 @@ export default function ProjetPage() {
       {/* ===== CHIFFRES CLÉS ===== */}
       <section className="bg-cpi-navy text-white mt-8">
         <div className={`${conteneur} grid grid-cols-2 lg:grid-cols-4 lg:divide-x divide-white/40 gap-y-4 py-5`}>
-          {chiffres.map(({ icon: Icon, valeur, label }) => (
-            <div key={label} className="flex flex-col xl:flex-row items-center justify-center gap-1 xl:gap-3 px-2 text-center xl:text-left">
-              <Icon stroke={1.4} className="shrink-0 w-6 h-6 xl:w-8 xl:h-8" />
-              <p className="font-display font-bold leading-tight">
-                <span className="block xl:inline text-2xl xl:text-3xl">{valeur}</span>{" "}
-                <span className="text-sm sm:text-base lg:text-lg xl:text-xl 2xl:text-2xl xl:whitespace-nowrap">{label}</span>
-              </p>
+          {chiffres.map(({ valeur, label }) => (
+            // Même typographie que les bandeaux de Formation et Épreuves : chiffre en Merriweather, libellé en texte courant
+            <div key={label} className="flex flex-col items-center text-center px-2">
+              <p className="font-display font-bold text-2xl md:text-4xl leading-tight">{valeur}</p>
+              <p className="text-sm md:text-lg text-white/90">{label}</p>
             </div>
           ))}
         </div>

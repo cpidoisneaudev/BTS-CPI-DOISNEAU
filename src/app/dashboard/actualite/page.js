@@ -57,36 +57,36 @@ export default function GestionActualitesPage() {
 
   if (loading || chargement) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin"/>
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin"/>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-4xl mx-auto px-6 md:px-10 py-12">
 
         {/* Header */}
         <button
           onClick={() => router.push('/dashboard')}
-          className="text-[#8b949e] hover:text-[#e6edf3] transition-colors text-sm mb-4"
+          className="text-[#4b5d70] hover:text-[#0f2c4c] transition-colors text-sm mb-4"
         >
           ← Retour
         </button>
 
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-medium text-[#e6edf3] mb-1">
+            <h1 className="text-2xl font-medium text-[#0f2c4c] mb-1">
               Gestion des actualités
             </h1>
-            <p className="text-[#8b949e] text-sm">
+            <p className="text-[#4b5d70] text-sm">
               {actualites.length} actualité{actualites.length > 1 ? 's' : ''} publiée{actualites.length > 1 ? 's' : ''}
             </p>
           </div>
           <Link
             href="/dashboard/actualite/ajouter"
-            className="bg-[#00b4d8] text-[#0d1117] text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#0099bb] transition-colors"
+            className="bg-[#1b7f95] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#15697b] transition-colors"
           >
             + Ajouter
           </Link>
@@ -94,12 +94,12 @@ export default function GestionActualitesPage() {
 
         {/* Liste vide */}
         {actualites.length === 0 ? (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-12 text-center">
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-12 text-center">
             <div className="text-4xl mb-4">📰</div>
-            <p className="text-[#8b949e] text-sm mb-4">Aucune actualité publiée.</p>
+            <p className="text-[#4b5d70] text-sm mb-4">Aucune actualité publiée.</p>
             <Link
               href="/dashboard/actualite/ajouter"
-              className="bg-[#00b4d8] text-[#0d1117] text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#0099bb] transition-colors"
+              className="bg-[#1b7f95] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#15697b] transition-colors"
             >
               Publier une actualité
             </Link>
@@ -109,11 +109,11 @@ export default function GestionActualitesPage() {
             {actualites.map((actu) => (
               <div
                 key={actu.id}
-                className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 flex items-center gap-4 flex-wrap"
+                className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 flex items-center gap-4 flex-wrap"
               >
                 {/* Image miniature */}
                 {actu.image ? (
-                  <div className="relative w-20 h-16 rounded-lg overflow-hidden border border-[#21262d] flex-shrink-0">
+                  <div className="relative w-20 h-16 rounded-lg overflow-hidden border border-[#d3dce5] flex-shrink-0">
                     <Image
                       src={actu.image}
                       alt={actu.titre}
@@ -130,17 +130,17 @@ export default function GestionActualitesPage() {
                 {/* Infos */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs text-[#00b4d8] bg-[#00b4d8]/10 px-2 py-0.5 rounded">
+                    <span className="text-xs text-[#1b7f95] bg-[#1b7f95]/10 px-2 py-0.5 rounded">
                       {actu.tag}
                     </span>
-                    <span className="text-xs text-[#8b949e]">
+                    <span className="text-xs text-[#4b5d70]">
                       {actu.dateCreation?.toDate?.()?.toLocaleDateString('fr-FR') || '—'}
                     </span>
                   </div>
-                  <h3 className="text-sm font-medium text-[#e6edf3] truncate">
+                  <h3 className="text-sm font-medium text-[#0f2c4c] truncate">
                     {actu.titre}
                   </h3>
-                  <p className="text-xs text-[#8b949e] truncate mt-1">
+                  <p className="text-xs text-[#4b5d70] truncate mt-1">
                     {actu.description}
                   </p>
                 </div>
@@ -149,14 +149,14 @@ export default function GestionActualitesPage() {
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <Link
                     href={`/actualites/${actu.id}`}
-                    className="text-xs text-[#8b949e] hover:text-[#e6edf3] border border-[#21262d] px-3 py-2 rounded-lg transition-colors"
+                    className="text-xs text-[#4b5d70] hover:text-[#0f2c4c] border border-[#d3dce5] px-3 py-2 rounded-lg transition-colors"
                     target="_blank"
                   >
                     👁️ Voir
                   </Link>
                   <Link
                     href={`/dashboard/actualite/modifier/${actu.id}`}
-                    className="text-xs text-[#00b4d8] border border-[#00b4d8]/30 px-3 py-2 rounded-lg hover:bg-[#00b4d8]/10 transition-colors"
+                    className="text-xs text-[#1b7f95] border border-[#1b7f95]/30 px-3 py-2 rounded-lg hover:bg-[#1b7f95]/10 transition-colors"
                   >
                     ✏️ Modifier
                   </Link>

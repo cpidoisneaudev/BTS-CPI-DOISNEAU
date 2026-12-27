@@ -152,14 +152,14 @@ export default function CarteEntreprisesStage() {
 
       const popupHtml = `
         <div style="min-width:220px;font-family:inherit">
-          <div style="font-weight:600;font-size:14px;margin-bottom:4px;color:#0d1117">${escapeHtml(e.nom)}</div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;color:#e8eef4">${escapeHtml(e.nom)}</div>
           <div style="font-size:12px;color:#57606a;margin-bottom:6px">${escapeHtml(e.secteur || '')}</div>
-          <div style="font-size:12px;color:#24292f;margin-bottom:4px">📍 ${escapeHtml(e.adresse || '')}</div>
-          ${e.tuteur ? `<div style="font-size:12px;color:#24292f;margin-bottom:4px">👤 Tuteur : ${escapeHtml(e.tuteur)}</div>` : ''}
-          ${e.contact ? `<div style="font-size:12px;color:#24292f;margin-bottom:4px">🙋 Contact : ${escapeHtml(e.contact)}</div>` : ''}
-          ${e.telephone ? `<div style="font-size:12px;color:#24292f;margin-bottom:4px">📞 ${escapeHtml(e.telephone)}</div>` : ''}
-          ${e.email ? `<div style="font-size:12px;color:#24292f;margin-bottom:4px">✉️ ${escapeHtml(e.email)}</div>` : ''}
-          ${e.siteWeb ? `<div style="font-size:12px;margin-bottom:4px"><a href="${escapeHtml(e.siteWeb)}" target="_blank" rel="noopener noreferrer" style="color:#00b4d8">🔗 Site web</a></div>` : ''}
+          <div style="font-size:12px;color:#e8eef4;margin-bottom:4px">📍 ${escapeHtml(e.adresse || '')}</div>
+          ${e.tuteur ? `<div style="font-size:12px;color:#e8eef4;margin-bottom:4px">👤 Tuteur : ${escapeHtml(e.tuteur)}</div>` : ''}
+          ${e.contact ? `<div style="font-size:12px;color:#e8eef4;margin-bottom:4px">🙋 Contact : ${escapeHtml(e.contact)}</div>` : ''}
+          ${e.telephone ? `<div style="font-size:12px;color:#e8eef4;margin-bottom:4px">📞 ${escapeHtml(e.telephone)}</div>` : ''}
+          ${e.email ? `<div style="font-size:12px;color:#e8eef4;margin-bottom:4px">✉️ ${escapeHtml(e.email)}</div>` : ''}
+          ${e.siteWeb ? `<div style="font-size:12px;margin-bottom:4px"><a href="${escapeHtml(e.siteWeb)}" target="_blank" rel="noopener noreferrer" style="color:#1b7f95">🔗 Site web</a></div>` : ''}
           ${e.commentaires ? `<div style="font-size:12px;color:#57606a;margin-top:6px;font-style:italic">${escapeHtml(e.commentaires)}</div>` : ''}
         </div>
       `;
@@ -338,9 +338,9 @@ export default function CarteEntreprisesStage() {
     <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
       <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
         <div>
-          <p className="text-xs text-[#00b4d8] uppercase tracking-widest mb-3">Réseau partenaire</p>
+          <p className="text-xs text-[#1b7f95] uppercase tracking-widest mb-3">Réseau partenaire</p>
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Carte des entreprises de stage</h2>
-          <p className="text-[#8b949e] text-sm max-w-xl">
+          <p className="text-[#4b5d70] text-sm max-w-xl">
             Découvrez les entreprises ayant déjà accueilli des étudiants du BTS CPI Doisneau.
           </p>
         </div>
@@ -348,13 +348,13 @@ export default function CarteEntreprisesStage() {
           <div className="flex gap-3 flex-wrap">
             <button
               onClick={() => setModalGestionOuvert(true)}
-              className="bg-[#0d1117] border border-[#21262d] text-[#e6edf3] font-medium text-sm px-5 py-2.5 rounded-lg hover:border-[#00b4d8]/40 transition-colors whitespace-nowrap"
+              className="bg-[#e8eef4] border border-[#d3dce5] text-[#0f2c4c] font-medium text-sm px-5 py-2.5 rounded-lg hover:border-[#1b7f95]/40 transition-colors whitespace-nowrap"
             >
               ⚙️ Gérer les entreprises
             </button>
             <button
               onClick={ouvrirAjout}
-              className="bg-[#00b4d8] text-[#0d1117] font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-[#0099bb] transition-colors whitespace-nowrap"
+              className="bg-[#1b7f95] text-white font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-[#15697b] transition-colors whitespace-nowrap"
             >
               + Ajouter une entreprise
             </button>
@@ -362,11 +362,11 @@ export default function CarteEntreprisesStage() {
         )}
       </div>
 
-      <div className="bg-[#161b22] border border-[#21262d] rounded-2xl overflow-hidden">
+      <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl overflow-hidden">
         <div ref={mapRef} className="w-full h-[420px] md:h-[520px]" />
       </div>
 
-      <div className="flex items-center justify-between mt-4 text-xs text-[#8b949e]">
+      <div className="flex items-center justify-between mt-4 text-xs text-[#4b5d70]">
         <span>
           {chargement
             ? 'Chargement...'
@@ -378,12 +378,12 @@ export default function CarteEntreprisesStage() {
       {/* ══════════ MODAL GESTION — PROF/ADMIN ══════════ */}
       {modalGestionOuvert && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d] sticky top-0 bg-[#161b22] z-10">
-              <h3 className="text-base font-semibold text-[#e6edf3]">Gérer les entreprises</h3>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3dce5] sticky top-0 bg-[#ffffff] z-10">
+              <h3 className="text-base font-semibold text-[#0f2c4c]">Gérer les entreprises</h3>
               <button
                 onClick={() => setModalGestionOuvert(false)}
-                className="text-[#8b949e] hover:text-[#e6edf3] text-xl leading-none"
+                className="text-[#4b5d70] hover:text-[#0f2c4c] text-xl leading-none"
               >
                 ×
               </button>
@@ -395,12 +395,12 @@ export default function CarteEntreprisesStage() {
                   value={rechercheGestion}
                   onChange={(e) => setRechercheGestion(e.target.value)}
                   placeholder="Rechercher par nom, adresse, tuteur..."
-                  className="flex-1 bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2.5 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="flex-1 bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2.5 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 />
                 <select
                   value={filtreSecteurGestion}
                   onChange={(e) => setFiltreSecteurGestion(e.target.value)}
-                  className="bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2.5 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8] sm:w-56"
+                  className="bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2.5 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] sm:w-56"
                 >
                   <option value="Tous">Tous les secteurs</option>
                   {SECTEURS_OPTIONS.map((s) => (
@@ -409,14 +409,14 @@ export default function CarteEntreprisesStage() {
                 </select>
               </div>
 
-              <p className="text-xs text-[#8b949e] mb-3">
+              <p className="text-xs text-[#4b5d70] mb-3">
                 {entreprisesFiltrees.length} résultat{entreprisesFiltrees.length > 1 ? 's' : ''}
               </p>
 
-              <div className="overflow-x-auto border border-[#21262d] rounded-xl">
+              <div className="overflow-x-auto border border-[#d3dce5] rounded-xl">
                 <table className="w-full text-sm min-w-[640px]">
                   <thead>
-                    <tr className="bg-[#0d1117] text-[#8b949e] text-xs uppercase tracking-wide">
+                    <tr className="bg-[#e8eef4] text-[#4b5d70] text-xs uppercase tracking-wide">
                       <th className="text-left px-4 py-3 font-medium">Nom</th>
                       <th className="text-left px-4 py-3 font-medium">Secteur</th>
                       <th className="text-left px-4 py-3 font-medium">Adresse</th>
@@ -427,19 +427,19 @@ export default function CarteEntreprisesStage() {
                   <tbody>
                     {entreprisesFiltrees.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="text-center py-10 text-[#8b949e] text-sm">
+                        <td colSpan={5} className="text-center py-10 text-[#4b5d70] text-sm">
                           Aucune entreprise ne correspond à votre recherche.
                         </td>
                       </tr>
                     ) : (
                       entreprisesFiltrees.map((e) => (
-                        <tr key={e.id} className="border-t border-[#21262d] hover:bg-[#0d1117]/50 transition-colors">
-                          <td className="px-4 py-3 text-[#e6edf3] font-medium">{e.nom}</td>
-                          <td className="px-4 py-3 text-[#8b949e]">{e.secteur}</td>
-                          <td className="px-4 py-3 text-[#8b949e] max-w-[200px] truncate" title={e.adresse}>
+                        <tr key={e.id} className="border-t border-[#d3dce5] hover:bg-[#e8eef4]/50 transition-colors">
+                          <td className="px-4 py-3 text-[#0f2c4c] font-medium">{e.nom}</td>
+                          <td className="px-4 py-3 text-[#4b5d70]">{e.secteur}</td>
+                          <td className="px-4 py-3 text-[#4b5d70] max-w-[200px] truncate" title={e.adresse}>
                             {e.adresse}
                           </td>
-                          <td className="px-4 py-3 text-[#8b949e]">{e.tuteur || '—'}</td>
+                          <td className="px-4 py-3 text-[#4b5d70]">{e.tuteur || '—'}</td>
                           <td className="px-4 py-3">
                             {confirmSuppressionId === e.id ? (
                               <div className="flex items-center justify-end gap-2">
@@ -453,7 +453,7 @@ export default function CarteEntreprisesStage() {
                                 </button>
                                 <button
                                   onClick={() => setConfirmSuppressionId(null)}
-                                  className="text-xs border border-[#21262d] text-[#8b949e] px-2.5 py-1 rounded-md hover:border-[#8b949e] transition-colors"
+                                  className="text-xs border border-[#d3dce5] text-[#4b5d70] px-2.5 py-1 rounded-md hover:border-[#4b5d70] transition-colors"
                                 >
                                   Non
                                 </button>
@@ -462,14 +462,14 @@ export default function CarteEntreprisesStage() {
                               <div className="flex items-center justify-end gap-2">
                                 <button
                                   onClick={() => ouvrirEdition(e)}
-                                  className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-[#00b4d8] hover:border-[#00b4d8]/40 px-2.5 py-1.5 rounded-md transition-colors"
+                                  className="text-xs bg-[#e8eef4] border border-[#d3dce5] text-[#4b5d70] hover:text-[#1b7f95] hover:border-[#1b7f95]/40 px-2.5 py-1.5 rounded-md transition-colors"
                                   title="Modifier"
                                 >
                                   ✏️
                                 </button>
                                 <button
                                   onClick={() => setConfirmSuppressionId(e.id)}
-                                  className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1.5 rounded-md transition-colors"
+                                  className="text-xs bg-[#e8eef4] border border-[#d3dce5] text-[#4b5d70] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1.5 rounded-md transition-colors"
                                   title="Supprimer"
                                 >
                                   🗑️
@@ -491,14 +491,14 @@ export default function CarteEntreprisesStage() {
       {/* ══════════ MODAL AJOUT / ÉDITION — PROF/ADMIN ══════════ */}
       {modalFormOuvert && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d] sticky top-0 bg-[#161b22] z-10">
-              <h3 className="text-base font-semibold text-[#e6edf3]">
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3dce5] sticky top-0 bg-[#ffffff] z-10">
+              <h3 className="text-base font-semibold text-[#0f2c4c]">
                 {entrepriseEnEdition ? "Modifier l'entreprise" : 'Ajouter une entreprise'}
               </h3>
               <button
                 onClick={fermerModalForm}
-                className="text-[#8b949e] hover:text-[#e6edf3] text-xl leading-none"
+                className="text-[#4b5d70] hover:text-[#0f2c4c] text-xl leading-none"
               >
                 ×
               </button>
@@ -506,18 +506,18 @@ export default function CarteEntreprisesStage() {
 
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Nom de l'entreprise *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Nom de l'entreprise *</label>
                 <input
                   required
                   value={form.nom}
                   onChange={(e) => updateForm('nom', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="Ex : Dassault Systèmes"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Adresse complète *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Adresse complète *</label>
                 <div className="flex gap-2">
                   <input
                     required
@@ -527,14 +527,14 @@ export default function CarteEntreprisesStage() {
                       updateForm('lat', null);
                       updateForm('lng', null);
                     }}
-                    className="flex-1 bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="flex-1 bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                     placeholder="10 rue de Paris, 91100 Corbeil-Essonnes"
                   />
                   <button
                     type="button"
                     onClick={geocoderAdresse}
                     disabled={geocodage || !form.adresse.trim()}
-                    className="bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-[#00b4d8] hover:border-[#00b4d8]/40 text-xs px-3 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap"
+                    className="bg-[#e8eef4] border border-[#d3dce5] text-[#4b5d70] hover:text-[#1b7f95] hover:border-[#1b7f95]/40 text-xs px-3 rounded-lg transition-colors disabled:opacity-40 whitespace-nowrap"
                   >
                     {geocodage ? '...' : '📍 Localiser'}
                   </button>
@@ -546,11 +546,11 @@ export default function CarteEntreprisesStage() {
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Secteur d'activité</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Secteur d'activité</label>
                 <select
                   value={form.secteur}
                   onChange={(e) => updateForm('secteur', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 >
                   {SECTEURS_OPTIONS.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -562,7 +562,7 @@ export default function CarteEntreprisesStage() {
                     value={form.secteurAutre}
                     onChange={(e) => updateForm('secteurAutre', e.target.value)}
                     placeholder="Précisez le domaine d'activité (ex : Impression 3D, Cybersécurité...)"
-                    className="w-full mt-2 bg-[#0d1117] border border-[#00b4d8]/40 rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full mt-2 bg-[#e8eef4] border border-[#1b7f95]/40 rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                     autoFocus
                   />
                 )}
@@ -570,60 +570,60 @@ export default function CarteEntreprisesStage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Nom du tuteur</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Nom du tuteur</label>
                   <input
                     value={form.tuteur}
                     onChange={(e) => updateForm('tuteur', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Contact</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Contact</label>
                   <input
                     value={form.contact}
                     onChange={(e) => updateForm('contact', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Téléphone</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Téléphone</label>
                   <input
                     value={form.telephone}
                     onChange={(e) => updateForm('telephone', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Email</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Email</label>
                   <input
                     type="email"
                     value={form.email}
                     onChange={(e) => updateForm('email', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Site web</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Site web</label>
                 <input
                   value={form.siteWeb}
                   onChange={(e) => updateForm('siteWeb', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="https://..."
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Commentaires</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Commentaires</label>
                 <textarea
                   value={form.commentaires}
                   onChange={(e) => updateForm('commentaires', e.target.value)}
                   rows={3}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8] resize-none"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] resize-none"
                   placeholder="Ambiance, conseils, points de vigilance..."
                 />
               </div>
@@ -632,14 +632,14 @@ export default function CarteEntreprisesStage() {
                 <button
                   type="button"
                   onClick={fermerModalForm}
-                  className="flex-1 border border-[#21262d] text-[#8b949e] text-sm py-2.5 rounded-lg hover:border-[#8b949e] transition-colors"
+                  className="flex-1 border border-[#d3dce5] text-[#4b5d70] text-sm py-2.5 rounded-lg hover:border-[#4b5d70] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={envoi}
-                  className="flex-1 bg-[#00b4d8] text-[#0d1117] font-semibold text-sm py-2.5 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50"
+                  className="flex-1 bg-[#1b7f95] text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50"
                 >
                   {envoi ? 'Enregistrement...' : entrepriseEnEdition ? 'Mettre à jour' : 'Enregistrer'}
                 </button>

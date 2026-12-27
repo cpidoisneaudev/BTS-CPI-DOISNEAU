@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuth } from '@/lib/AuthContext';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, useMemo } from 'react';
 import { collection, query, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
@@ -26,7 +26,9 @@ export default function RessourcesPage() {
   const router = useRouter();
   const [cours, setCours] = useState([]);
   const [chargement, setChargement] = useState(true);
-  const [matiere, setMatiere] = useState('comportement');
+  const searchParams = useSearchParams();
+  // Matière ouverte depuis un lien (ex. carte du dashboard : ?matiere=conception)
+  const [matiere, setMatiere] = useState(() => MATIERES[searchParams.get('matiere')] ? searchParams.get('matiere') : 'comportement');
   const [chapitresOuverts, setChapitresOuverts] = useState({});
   const [selected, setSelected] = useState(null);
   const [recherche, setRecherche] = useState('');

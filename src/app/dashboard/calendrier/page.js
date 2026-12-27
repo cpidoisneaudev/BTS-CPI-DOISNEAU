@@ -20,9 +20,9 @@ function useMediaQuery(q) {
 const CATEGORY_STYLES = {
   cours: {
     label: "Cours / TP",
-    color: "#1f6feb",
-    bg: "rgba(31,107,235,0.22)",
-    border: "rgba(31,107,235,0.45)",
+    color: "#1b7f95",
+    bg: "rgba(27,127,149,0.22)",
+    border: "rgba(27,127,149,0.45)",
     icon: "📘",
   },
   echeance: {
@@ -41,14 +41,14 @@ const CATEGORY_STYLES = {
   },
   reunion: {
     label: "Réunions",
-    color: "#3fb950",
+    color: "#1a7f37",
     bg: "rgba(63,185,80,0.20)",
     border: "rgba(63,185,80,0.42)",
     icon: "👥",
   },
   stage: {
     label: "Stages",
-    color: "#f85149",
+    color: "#cf222e",
     bg: "rgba(248,81,73,0.20)",
     border: "rgba(248,81,73,0.42)",
     icon: "🏭",
@@ -110,8 +110,8 @@ function getMonthDays(year, month) {
 function CardStat({ icon, title, value, subtitle, color }) {
   return (
     <div style={{
-      background: "linear-gradient(145deg, rgba(22,27,34,0.95), rgba(13,17,23,0.9))",
-      border: "1px solid #21262d",
+      background: "linear-gradient(145deg, rgba(22,27,34,0.95), rgba(255,255,255,0.9))",
+      border: "1px solid #d3dce5",
       borderRadius: 14,
       padding: 18,
       display: "flex",
@@ -135,9 +135,9 @@ function CardStat({ icon, title, value, subtitle, color }) {
         {icon}
       </div>
       <div>
-        <div style={{ fontSize: 26, fontWeight: 900, color: "#e6edf3", lineHeight: 1 }}>{value}</div>
-        <div style={{ fontSize: 13, color: "#e6edf3", marginTop: 5 }}>{title}</div>
-        <div style={{ fontSize: 11, color: "#8b949e", marginTop: 2 }}>{subtitle}</div>
+        <div style={{ fontSize: 26, fontWeight: 900, color: "#0f2c4c", lineHeight: 1 }}>{value}</div>
+        <div style={{ fontSize: 13, color: "#0f2c4c", marginTop: 5 }}>{title}</div>
+        <div style={{ fontSize: 11, color: "#4b5d70", marginTop: 2 }}>{subtitle}</div>
       </div>
     </div>
   );
@@ -156,7 +156,7 @@ function EventPill({ event, compact = false }) {
         background: st.bg,
         border: `1px solid ${st.border}`,
         borderLeft: `3px solid ${st.color}`,
-        color: "#e6edf3",
+        color: "#0f2c4c",
         borderRadius: 6,
         padding: compact ? "4px 6px" : "5px 8px",
         fontSize: compact ? 10 : 11,
@@ -166,7 +166,7 @@ function EventPill({ event, compact = false }) {
       }}
     >
       <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{event.title}</span>
-      {!compact && <span style={{ color: "#c9d1d9", opacity: 0.9, flexShrink: 0 }}>{event.start}</span>}
+      {!compact && <span style={{ color: "#34475a", opacity: 0.9, flexShrink: 0 }}>{event.start}</span>}
     </div>
   );
 }
@@ -179,15 +179,15 @@ function MiniCalendar({ currentDate, selectedDate, setSelectedDate }) {
   const selectedKey = selectedDate ? formatDateKey(selectedDate) : null;
 
   return (
-    <div style={{ background: "#0d1117", border: "1px solid #30363d", borderRadius: 14, padding: 16 }}>
+    <div style={{ background: "#e8eef4", border: "1px solid #c5d2df", borderRadius: 14, padding: 16 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
         <button style={miniBtn}>‹</button>
-        <div style={{ fontSize: 13, color: "#e6edf3", fontWeight: 800, textTransform: "capitalize" }}>{monthName}</div>
+        <div style={{ fontSize: 13, color: "#0f2c4c", fontWeight: 800, textTransform: "capitalize" }}>{monthName}</div>
         <button style={miniBtn}>›</button>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 6, marginBottom: 8 }}>
         {["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map(d => (
-          <div key={d} style={{ textAlign: "center", fontSize: 10, color: "#8b949e", fontWeight: 700 }}>{d}</div>
+          <div key={d} style={{ textAlign: "center", fontSize: 10, color: "#4b5d70", fontWeight: 700 }}>{d}</div>
         ))}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 6 }}>
@@ -200,9 +200,9 @@ function MiniCalendar({ currentDate, selectedDate, setSelectedDate }) {
             <button key={key} onClick={() => setSelectedDate(d)} style={{
               height: 28,
               borderRadius: "50%",
-              border: isSelected ? "1px solid #1f6feb" : "1px solid transparent",
-              background: isSelected || isToday ? "#1f6feb" : "transparent",
-              color: isSelected || isToday ? "#fff" : isCurrentMonth ? "#c9d1d9" : "#484f58",
+              border: isSelected ? "1px solid #1b7f95" : "1px solid transparent",
+              background: isSelected || isToday ? "#1b7f95" : "transparent",
+              color: isSelected || isToday ? "#fff" : isCurrentMonth ? "#34475a" : "#8a99a8",
               fontSize: 11,
               cursor: "pointer",
               fontWeight: isSelected || isToday ? 800 : 500,
@@ -218,9 +218,9 @@ const miniBtn = {
   width: 28,
   height: 28,
   borderRadius: 8,
-  border: "1px solid #30363d",
-  background: "#161b22",
-  color: "#8b949e",
+  border: "1px solid #c5d2df",
+  background: "#ffffff",
+  color: "#4b5d70",
   cursor: "pointer",
 };
 
@@ -285,55 +285,55 @@ export default function CalendrierPage() {
   if (!user || !userData) return null;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0d1117", color: "#e6edf3", fontFamily: "sans-serif", overflowX: "hidden" }}>
+    <div style={{ minHeight: "100vh", background: "#e8eef4", color: "#0f2c4c", fontFamily: "sans-serif", overflowX: "hidden" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: isMobile ? "18px 12px" : "28px 24px", boxSizing: "border-box" }}>
 
         <div style={{ display: "flex", alignItems: isMobile ? "flex-start" : "center", justifyContent: "space-between", gap: 16, marginBottom: 22, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 52, height: 52, borderRadius: 12, background: "rgba(31,107,235,0.18)", border: "1px solid rgba(31,107,235,0.45)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>
+            <div style={{ width: 52, height: 52, borderRadius: 12, background: "rgba(27,127,149,0.18)", border: "1px solid rgba(27,127,149,0.45)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26 }}>
               📅
             </div>
             <div>
-              <h1 style={{ margin: 0, fontSize: isMobile ? 24 : 30, fontWeight: 900, color: "#e6edf3" }}>Calendrier</h1>
-              <p style={{ margin: "5px 0 0", color: "#8b949e", fontSize: 13 }}>Vue d’ensemble des événements, échéances et activités BTS CPI</p>
+              <h1 style={{ margin: 0, fontSize: isMobile ? 24 : 30, fontWeight: 900, color: "#0f2c4c" }}>Calendrier</h1>
+              <p style={{ margin: "5px 0 0", color: "#4b5d70", fontSize: 13 }}>Vue d’ensemble des événements, échéances et activités BTS CPI</p>
             </div>
           </div>
 
           <button style={{
             padding: "11px 18px",
             borderRadius: 10,
-            background: "#1f6feb",
+            background: "#1b7f95",
             border: "none",
             color: "#fff",
             fontSize: 13,
             fontWeight: 800,
             cursor: "pointer",
-            boxShadow: "0 10px 30px rgba(31,107,235,0.28)",
+            boxShadow: "0 10px 30px rgba(27,127,149,0.28)",
           }}>
             + Ajouter un événement
           </button>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4,1fr)", gap: 14, marginBottom: 18 }}>
-          <CardStat icon="📅" title="Événements à venir" value={stats.events} subtitle="Cette semaine" color="#1f6feb" />
+          <CardStat icon="📅" title="Événements à venir" value={stats.events} subtitle="Cette semaine" color="#1b7f95" />
           <CardStat icon="🔐" title="Échéances projets" value={stats.deadlines} subtitle="Dans les 30 jours" color="#f0883e" />
-          <CardStat icon="✅" title="Évaluations" value={stats.evals} subtitle="À venir" color="#3fb950" />
+          <CardStat icon="✅" title="Évaluations" value={stats.evals} subtitle="À venir" color="#1a7f37" />
           <CardStat icon="👥" title="Réunions équipe" value={stats.meetings} subtitle="Cette semaine" color="#a371f7" />
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 270px", gap: 18, alignItems: "start" }}>
           <main style={{ minWidth: 0 }}>
-            <section style={{ background: "#0d1117", border: "1px solid #30363d", borderRadius: 16, overflow: "hidden", boxShadow: "0 18px 55px rgba(0,0,0,0.25)" }}>
-              <div style={{ padding: "14px 16px", borderBottom: "1px solid #21262d", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", background: "linear-gradient(180deg, rgba(22,27,34,0.95), rgba(13,17,23,0.95))" }}>
+            <section style={{ background: "#e8eef4", border: "1px solid #c5d2df", borderRadius: 16, overflow: "hidden", boxShadow: "0 18px 55px rgba(0,0,0,0.25)" }}>
+              <div style={{ padding: "14px 16px", borderBottom: "1px solid #d3dce5", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", background: "linear-gradient(180deg, rgba(22,27,34,0.95), rgba(255,255,255,0.95))" }}>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button onClick={goPrevMonth} style={navBtn}>‹</button>
                   <button onClick={goNextMonth} style={navBtn}>›</button>
                   <button onClick={goToday} style={{ ...navBtn, width: "auto", padding: "0 14px", fontSize: 12 }}>Aujourd’hui</button>
                 </div>
 
-                <h2 style={{ margin: 0, fontSize: 20, fontWeight: 900, textTransform: "capitalize", color: "#e6edf3" }}>{monthLabel}</h2>
+                <h2 style={{ margin: 0, fontSize: 20, fontWeight: 900, textTransform: "capitalize", color: "#0f2c4c" }}>{monthLabel}</h2>
 
-                <div style={{ display: "flex", gap: 6, background: "#161b22", border: "1px solid #21262d", borderRadius: 9, padding: 4 }}>
+                <div style={{ display: "flex", gap: 6, background: "#ffffff", border: "1px solid #d3dce5", borderRadius: 9, padding: 4 }}>
                   {[
                     ["mois", "Mois"],
                     ["semaine", "Semaine"],
@@ -343,8 +343,8 @@ export default function CalendrierPage() {
                       padding: "7px 14px",
                       borderRadius: 7,
                       border: "none",
-                      background: view === id ? "#1f6feb" : "transparent",
-                      color: view === id ? "#fff" : "#c9d1d9",
+                      background: view === id ? "#1b7f95" : "transparent",
+                      color: view === id ? "#fff" : "#34475a",
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: "pointer",
@@ -353,9 +353,9 @@ export default function CalendrierPage() {
                 </div>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", borderBottom: "1px solid #30363d" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", borderBottom: "1px solid #c5d2df" }}>
                 {["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map(day => (
-                  <div key={day} style={{ padding: "11px 10px", textAlign: "center", color: "#c9d1d9", fontSize: 12, fontWeight: 800, borderRight: day !== "Dim" ? "1px solid #30363d" : "none" }}>{day}</div>
+                  <div key={day} style={{ padding: "11px 10px", textAlign: "center", color: "#34475a", fontSize: 12, fontWeight: 800, borderRight: day !== "Dim" ? "1px solid #c5d2df" : "none" }}>{day}</div>
                 ))}
               </div>
 
@@ -368,10 +368,10 @@ export default function CalendrierPage() {
                   return (
                     <div key={key + idx} onClick={() => setSelectedDate(day)} style={{
                       minHeight: isMobile ? 90 : 112,
-                      borderRight: (idx + 1) % 7 !== 0 ? "1px solid #21262d" : "none",
-                      borderBottom: idx < 35 ? "1px solid #21262d" : "none",
+                      borderRight: (idx + 1) % 7 !== 0 ? "1px solid #d3dce5" : "none",
+                      borderBottom: idx < 35 ? "1px solid #d3dce5" : "none",
                       padding: 9,
-                      background: isSelected ? "rgba(31,107,235,0.08)" : "rgba(13,17,23,0.72)",
+                      background: isSelected ? "rgba(27,127,149,0.08)" : "rgba(255,255,255,0.72)",
                       cursor: "pointer",
                       boxSizing: "border-box",
                     }}>
@@ -383,12 +383,12 @@ export default function CalendrierPage() {
                           alignItems: "center",
                           justifyContent: "center",
                           borderRadius: "50%",
-                          background: key === "2025-05-28" ? "#1f6feb" : "transparent",
-                          color: key === "2025-05-28" ? "#fff" : isCurrentMonth ? "#e6edf3" : "#484f58",
+                          background: key === "2025-05-28" ? "#1b7f95" : "transparent",
+                          color: key === "2025-05-28" ? "#fff" : isCurrentMonth ? "#0f2c4c" : "#8a99a8",
                           fontWeight: 800,
                           fontSize: 12,
                         }}>{day.getDate()}</span>
-                        {dayEvents.length > 2 && <span style={{ fontSize: 10, color: "#8b949e" }}>+{dayEvents.length - 2}</span>}
+                        {dayEvents.length > 2 && <span style={{ fontSize: 10, color: "#4b5d70" }}>+{dayEvents.length - 2}</span>}
                       </div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                         {dayEvents.slice(0, isMobile ? 1 : 2).map(event => <EventPill key={event.id} event={event} compact={isMobile} />)}
@@ -406,10 +406,10 @@ export default function CalendrierPage() {
                   {deadlines.map((e, i) => {
                     const st = CATEGORY_STYLES[e.category];
                     return (
-                      <div key={e.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: 12, background: "#161b22", border: "1px solid #21262d", borderRadius: 10 }}>
+                      <div key={e.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: 12, background: "#ffffff", border: "1px solid #d3dce5", borderRadius: 10 }}>
                         <div>
-                          <div style={{ color: "#e6edf3", fontWeight: 700, fontSize: 12 }}>{st.icon} {e.title}</div>
-                          <div style={{ color: "#8b949e", fontSize: 11, marginTop: 4 }}>{new Date(e.date).toLocaleDateString("fr-FR")} · {e.start}</div>
+                          <div style={{ color: "#0f2c4c", fontWeight: 700, fontSize: 12 }}>{st.icon} {e.title}</div>
+                          <div style={{ color: "#4b5d70", fontSize: 11, marginTop: 4 }}>{new Date(e.date).toLocaleDateString("fr-FR")} · {e.start}</div>
                         </div>
                         <div style={{ border: `1px solid ${st.border}`, color: st.color, background: st.bg, borderRadius: 8, padding: "6px 8px", fontSize: 12, fontWeight: 900 }}>J-{i + 3}</div>
                       </div>
@@ -421,17 +421,17 @@ export default function CalendrierPage() {
               <section style={panelStyle}>
                 <h3 style={panelTitle}>Statistiques du mois</h3>
                 <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-                  <div style={{ width: 86, height: 86, borderRadius: "50%", background: "conic-gradient(#1f6feb 0 40%, #f0883e 40% 67%, #a371f7 67% 84%, #3fb950 84% 94%, #f85149 94% 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <div style={{ width: 58, height: 58, borderRadius: "50%", background: "#0d1117", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
-                      <b style={{ color: "#e6edf3", fontSize: 20 }}>{SAMPLE_EVENTS.length}</b>
-                      <span style={{ color: "#8b949e", fontSize: 9 }}>Événements</span>
+                  <div style={{ width: 86, height: 86, borderRadius: "50%", background: "conic-gradient(#1b7f95 0 40%, #f0883e 40% 67%, #a371f7 67% 84%, #1a7f37 84% 94%, #cf222e 94% 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ width: 58, height: 58, borderRadius: "50%", background: "#e8eef4", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
+                      <b style={{ color: "#0f2c4c", fontSize: 20 }}>{SAMPLE_EVENTS.length}</b>
+                      <span style={{ color: "#4b5d70", fontSize: 9 }}>Événements</span>
                     </div>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
                     {Object.entries(CATEGORY_STYLES).map(([key, st]) => {
                       const n = SAMPLE_EVENTS.filter(e => e.category === key).length;
                       return (
-                        <div key={key} style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#c9d1d9" }}>
+                        <div key={key} style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#34475a" }}>
                           <span><span style={{ color: st.color }}>●</span> {st.label}</span>
                           <span>{n}</span>
                         </div>
@@ -450,14 +450,14 @@ export default function CalendrierPage() {
               <h3 style={panelTitle}>Filtres</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {Object.entries(CATEGORY_STYLES).map(([key, st]) => (
-                  <label key={key} style={{ display: "flex", alignItems: "center", gap: 10, color: "#c9d1d9", fontSize: 13, cursor: "pointer" }}>
+                  <label key={key} style={{ display: "flex", alignItems: "center", gap: 10, color: "#34475a", fontSize: 13, cursor: "pointer" }}>
                     <input type="checkbox" checked={activeCats[key]} onChange={() => setActiveCats(p => ({ ...p, [key]: !p[key] }))} />
                     <span style={{ color: st.color }}>●</span>
                     {st.label}
                   </label>
                 ))}
               </div>
-              <button onClick={() => setActiveCats({ cours: true, echeance: true, evaluation: true, reunion: true, stage: true })} style={{ marginTop: 16, width: "100%", padding: "9px", borderRadius: 8, border: "1px solid #30363d", background: "transparent", color: "#58a6ff", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>Tout afficher</button>
+              <button onClick={() => setActiveCats({ cours: true, echeance: true, evaluation: true, reunion: true, stage: true })} style={{ marginTop: 16, width: "100%", padding: "9px", borderRadius: 8, border: "1px solid #c5d2df", background: "transparent", color: "#1b7f95", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>Tout afficher</button>
             </section>
 
             <section style={panelStyle}>
@@ -469,15 +469,15 @@ export default function CalendrierPage() {
                     <div key={e.id} style={{ display: "flex", gap: 10 }}>
                       <div style={{ width: 3, borderRadius: 3, background: st.color }} />
                       <div>
-                        <div style={{ color: "#e6edf3", fontSize: 13, fontWeight: 800 }}>{e.title}</div>
-                        <div style={{ color: "#c9d1d9", fontSize: 11, marginTop: 4 }}>{new Date(e.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} · {e.start}</div>
-                        <div style={{ color: "#8b949e", fontSize: 11, marginTop: 2 }}>{e.location}</div>
+                        <div style={{ color: "#0f2c4c", fontSize: 13, fontWeight: 800 }}>{e.title}</div>
+                        <div style={{ color: "#34475a", fontSize: 11, marginTop: 4 }}>{new Date(e.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })} · {e.start}</div>
+                        <div style={{ color: "#4b5d70", fontSize: 11, marginTop: 2 }}>{e.location}</div>
                       </div>
                     </div>
                   );
                 })}
               </div>
-              <button style={{ marginTop: 18, background: "none", border: "none", color: "#58a6ff", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>Voir tous les événements →</button>
+              <button style={{ marginTop: 18, background: "none", border: "none", color: "#1b7f95", fontSize: 12, fontWeight: 800, cursor: "pointer" }}>Voir tous les événements →</button>
             </section>
           </aside>
         </div>
@@ -490,23 +490,23 @@ const navBtn = {
   width: 38,
   height: 34,
   borderRadius: 8,
-  border: "1px solid #30363d",
-  background: "#161b22",
-  color: "#c9d1d9",
+  border: "1px solid #c5d2df",
+  background: "#ffffff",
+  color: "#34475a",
   fontSize: 16,
   cursor: "pointer",
 };
 
 const panelStyle = {
-  background: "#0d1117",
-  border: "1px solid #30363d",
+  background: "#e8eef4",
+  border: "1px solid #c5d2df",
   borderRadius: 14,
   padding: 16,
 };
 
 const panelTitle = {
   margin: "0 0 14px",
-  color: "#e6edf3",
+  color: "#0f2c4c",
   fontSize: 16,
   fontWeight: 900,
 };

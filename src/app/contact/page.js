@@ -52,11 +52,11 @@ const sujets = [
 ];
 
 const faq = [
-  { q: 'Comment candidater au BTS CPI ?', r: 'Les candidatures se font exclusivement via Parcoursup entre janvier et mars. Recherchez BTS CPI Doisneau Corbeil-Essonnes sur parcoursup.gouv.fr' },
-  { q: 'Quels baccalauréats sont acceptés ?', r: 'Tous les bacs sont acceptés : Bac général (spécialités scientifiques recommandées), Bac STI2D, Bac Pro EDPI, MP3D, TRPM.' },
-  { q: 'Y a-t-il une formation en alternance ?', r: "Le BTS CPI est proposé en formation initiale. Contactez directement l'établissement pour connaître les disponibilités en alternance." },
-  { q: 'Quand se déroule le stage obligatoire ?', r: "Pour la promotion 2025/2026, le stage se déroule du 11 Mai au 03 Juillet 2026. Durée de 8 semaines en bureau d'études industriel." },
-  { q: 'Comment accéder aux ressources de la plateforme ?', r: "Créez votre compte avec votre email lycée, puis attendez la validation par l'administration. Les ressources sont réservées aux inscrits." },
+  { q: 'Comment candidater au BTS CPI\u00a0?', r: 'Les candidatures se font exclusivement via Parcoursup entre janvier et mars. Recherchez BTS CPI Doisneau Corbeil-Essonnes sur parcoursup.gouv.fr' },
+  { q: 'Quels baccalauréats sont acceptés\u00a0?', r: 'Tous les bacs sont acceptés : Bac général (spécialités scientifiques recommandées), Bac STI2D, Bac Pro EDPI, MP3D, TRPM.' },
+  { q: 'Y a-t-il une formation en alternance\u00a0?', r: "Le BTS CPI est proposé en formation initiale. Contactez directement l'établissement pour connaître les disponibilités en alternance." },
+  { q: 'Quand se déroule le stage obligatoire\u00a0?', r: "Pour la promotion 2025/2026, le stage se déroule du 11 Mai au 03 Juillet 2026. Durée de 8 semaines en bureau d'études industriel." },
+  { q: 'Comment accéder aux ressources de la plateforme\u00a0?', r: "Créez votre compte avec votre email lycée, puis attendez la validation par l'administration. Les ressources sont réservées aux inscrits." },
 ];
 
 function Titre({ children, className = '' }) {
@@ -208,7 +208,9 @@ export default function ContactPage() {
           <ul className="mt-3 space-y-1.5">
             {liens.map((li) => {
               const cls = 'inline-flex items-center gap-3 text-cpi-teal font-semibold underline underline-offset-4 hover:text-cpi-navy';
-              const contenu = <><IconExternalLink size={20} className="text-cpi-navy" />{li.label}</>;
+              // Icône « lien externe » seulement pour les sites extérieurs ; flèche pour les pages du site
+              const Icone = li.externe ? IconExternalLink : IconArrowRight;
+              const contenu = <><Icone size={20} className="text-cpi-navy" />{li.label}</>;
               return (
                 <li key={li.label}>
                   {li.externe

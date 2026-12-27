@@ -34,7 +34,7 @@ export default function AppShell({ children }) {
 
   if (!showSidebar) {
     return (
-      <div style={{ minHeight: "100vh", backgroundColor: "var(--bg-primary)" }}>
+      <div style={{ minHeight: "100vh", backgroundColor: "var(--color-cpi-bg)" }}>
         <Navbar />
         <main>{children}</main>
         <Footer />
@@ -48,7 +48,7 @@ export default function AppShell({ children }) {
       flexDirection: "column",
       minHeight: "100vh",
       overflowX: "hidden",
-      backgroundColor: "var(--bg-primary)",
+      backgroundColor: "var(--color-cpi-bg)",
     }}>
       <div style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50 }}>
         <Navbar />

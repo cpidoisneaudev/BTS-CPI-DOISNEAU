@@ -18,46 +18,26 @@
 }
 
 /* =============================================
-   DARK MODE (défaut)
+   VARIABLES DE L'ESPACE CONNECTÉ (style clair, charte CPI)
+   Utilisées par les pages privées via var(--…)
    ============================================= */
 :root {
-  --bg-primary:     #0d1117;
-  --bg-card:        #161b22;
-  --bg-hover:       #1c2128;
-  --border:         #21262d;
-  --border-hover:   #30363d;
-  --text-primary:   #e6edf3;
-  --text-secondary: #8b949e;
-  --text-tertiary:  #7d8590;
-  --accent:         #1f6feb;
-  --accent-light:   #58a6ff;
-  --success:        #3fb950;
-  --danger:         #f85149;
-  --cyan:           #00b4d8;
-  --cyan-hover:     #0099bb;
-
-  --background: var(--bg-primary);
-  --foreground: var(--text-primary);
-}
-
-/* =============================================
-   LIGHT MODE
-   ============================================= */
-[data-theme="light"] {
-  --bg-primary:     #ffffff;
-  --bg-card:        #f6f8fa;
-  --bg-hover:       #eaeef2;
-  --border:         #d0d7de;
-  --border-hover:   #b1bac4;
-  --text-primary:   #1f2328;
-  --text-secondary: #636c76;
-  --text-tertiary:  #848d97;
-  --accent:         #0969da;
-  --accent-light:   #218bff;
+  --bg-primary:     #e8eef4;  /* = cpi-bg */
+  --bg-card:        #ffffff;
+  --bg-hover:       #eef3f8;
+  --border:         #d3dce5;  /* = cpi-border */
+  --border-hover:   #c5d2df;
+  --text-primary:   #0f2c4c;  /* = cpi-navy */
+  --text-secondary: #4b5d70;
+  --text-tertiary:  #6a7b8d;
+  --accent:         #1b7f95;  /* = cpi-teal */
+  --accent-light:   #1b7f95;
   --success:        #1a7f37;
   --danger:         #cf222e;
-  --cyan:           #0284c7;
-  --cyan-hover:     #0369a1;
+  --cyan:           #1b7f95;
+  --cyan-hover:     #15697b;
+  --shadow:         0 1px 3px rgba(15, 44, 76, 0.08);
+  --shadow-hover:   0 6px 18px rgba(15, 44, 76, 0.12);
 
   --background: var(--bg-primary);
   --foreground: var(--text-primary);

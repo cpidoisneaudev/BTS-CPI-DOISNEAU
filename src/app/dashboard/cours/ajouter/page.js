@@ -169,15 +169,15 @@ export default function AjouterCoursPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-2xl mx-auto px-6 md:px-10 py-12">
 
-        <button onClick={() => router.push('/dashboard/cours')} className="text-[#8b949e] hover:text-[#e6edf3] text-sm mb-6">
+        <button onClick={() => router.push('/dashboard/cours')} className="text-[#4b5d70] hover:text-[#0f2c4c] text-sm mb-6">
           ← Retour
         </button>
 
-        <h1 className="text-2xl font-medium text-[#e6edf3] mb-2">Ajouter une ressource</h1>
-        <p className="text-[#8b949e] text-sm mb-8">Publiez une ressource pour vos étudiants</p>
+        <h1 className="text-2xl font-medium text-[#0f2c4c] mb-2">Ajouter une ressource</h1>
+        <p className="text-[#4b5d70] text-sm mb-8">Publiez une ressource pour vos étudiants</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
@@ -189,12 +189,12 @@ export default function AjouterCoursPage() {
 
           {/* Matière — en premier pour charger les chapitres */}
           <div>
-            <label className="text-xs text-[#8b949e] mb-1.5 block">Matière *</label>
+            <label className="text-xs text-[#4b5d70] mb-1.5 block">Matière *</label>
             <select
               value={form.matiere}
               onChange={(e) => setForm({ ...form, matiere: e.target.value })}
               required
-              className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8] transition-colors"
+              className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] transition-colors"
             >
               <option value="">Sélectionner une matière</option>
               {MATIERES.map(m => (
@@ -206,13 +206,13 @@ export default function AjouterCoursPage() {
           {/* Chapitre — dynamique selon la matière */}
           {form.matiere && (
             <div>
-              <label className="text-xs text-[#8b949e] mb-1.5 block">
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">
                 Chapitre <span className="font-normal">(regroupe les TD/TP/Éval sous un même cours)</span>
               </label>
 
               {loadingChapitres ? (
-                <div className="flex items-center gap-2 text-xs text-[#8b949e] py-2">
-                  <div className="w-3 h-3 border border-[#00b4d8] border-t-transparent rounded-full animate-spin" />
+                <div className="flex items-center gap-2 text-xs text-[#4b5d70] py-2">
+                  <div className="w-3 h-3 border border-[#1b7f95] border-t-transparent rounded-full animate-spin" />
                   Chargement des chapitres...
                 </div>
               ) : !nouveauChapitre ? (
@@ -220,7 +220,7 @@ export default function AjouterCoursPage() {
                   {/* Chapitres existants */}
                   {chapitresExistants.length > 0 && (
                     <div className="flex flex-col gap-1.5">
-                      <p className="text-[10px] text-[#8b949e] uppercase tracking-wide">Chapitres existants</p>
+                      <p className="text-[10px] text-[#4b5d70] uppercase tracking-wide">Chapitres existants</p>
                       <div className="flex flex-wrap gap-2">
                         {chapitresExistants.map((ch) => (
                           <button
@@ -229,8 +229,8 @@ export default function AjouterCoursPage() {
                             onClick={() => setForm({ ...form, chapitre: ch })}
                             className={`text-xs px-3 py-2 rounded-lg border transition-colors ${
                               form.chapitre === ch
-                                ? 'bg-[#00b4d8] text-[#0d1117] border-[#00b4d8]'
-                                : 'bg-[#161b22] text-[#8b949e] border-[#21262d] hover:border-[#00b4d8] hover:text-[#e6edf3]'
+                                ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
+                                : 'bg-[#ffffff] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95] hover:text-[#0f2c4c]'
                             }`}
                           >
                             {ch}
@@ -244,13 +244,13 @@ export default function AjouterCoursPage() {
                   <button
                     type="button"
                     onClick={() => { setNouveauChapitre(true); setForm(prev => ({ ...prev, chapitre: '' })); }}
-                    className="text-xs text-[#00b4d8] hover:underline text-left mt-1"
+                    className="text-xs text-[#1b7f95] hover:underline text-left mt-1"
                   >
                     + Créer un nouveau chapitre
                   </button>
 
                   {chapitresExistants.length === 0 && (
-                    <p className="text-xs text-[#8b949e]">Aucun chapitre existant pour cette matière — créez-en un.</p>
+                    <p className="text-xs text-[#4b5d70]">Aucun chapitre existant pour cette matière — créez-en un.</p>
                   )}
                 </div>
               ) : (
@@ -261,13 +261,13 @@ export default function AjouterCoursPage() {
                     onChange={(e) => setForm({ ...form, chapitre: e.target.value })}
                     placeholder="Ex: Schéma cinématique"
                     autoFocus
-                    className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors"
+                    className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
                   />
                   {chapitresExistants.length > 0 && (
                     <button
                       type="button"
                       onClick={() => { setNouveauChapitre(false); setForm(prev => ({ ...prev, chapitre: '' })); }}
-                      className="text-xs text-[#8b949e] hover:text-[#e6edf3] text-left"
+                      className="text-xs text-[#4b5d70] hover:text-[#0f2c4c] text-left"
                     >
                       ← Choisir un chapitre existant
                     </button>
@@ -279,20 +279,20 @@ export default function AjouterCoursPage() {
 
           {/* Titre */}
           <div>
-            <label className="text-xs text-[#8b949e] mb-1.5 block">Titre *</label>
+            <label className="text-xs text-[#4b5d70] mb-1.5 block">Titre *</label>
             <input
               type="text"
               value={form.titre}
               onChange={(e) => setForm({ ...form, titre: e.target.value })}
               placeholder="Ex: TD — Analyse cinématique"
               required
-              className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors"
+              className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
             />
           </div>
 
           {/* Type */}
           <div>
-            <label className="text-xs text-[#8b949e] mb-1.5 block">Type *</label>
+            <label className="text-xs text-[#4b5d70] mb-1.5 block">Type *</label>
             <div className="flex flex-wrap gap-2">
               {TYPES.map(t => (
                 <button
@@ -301,8 +301,8 @@ export default function AjouterCoursPage() {
                   onClick={() => setForm({ ...form, type: t.value })}
                   className={`text-xs px-4 py-2 rounded-lg border transition-colors ${
                     form.type === t.value
-                      ? 'bg-[#00b4d8] text-[#0d1117] border-[#00b4d8]'
-                      : 'bg-[#161b22] text-[#8b949e] border-[#21262d] hover:border-[#00b4d8]'
+                      ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
+                      : 'bg-[#ffffff] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95]'
                   }`}
                 >
                   {t.label}
@@ -313,27 +313,27 @@ export default function AjouterCoursPage() {
 
           {/* Description */}
           <div>
-            <label className="text-xs text-[#8b949e] mb-1.5 block">Description</label>
+            <label className="text-xs text-[#4b5d70] mb-1.5 block">Description</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Décrivez le contenu de cette ressource..."
               rows={2}
-              className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors resize-none"
+              className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors resize-none"
             />
           </div>
 
           {/* Source */}
           <div>
-            <label className="text-xs text-[#8b949e] mb-1.5 block">Type de ressource *</label>
+            <label className="text-xs text-[#4b5d70] mb-1.5 block">Type de ressource *</label>
             <div className="flex gap-2 mb-4">
               <button
                 type="button"
                 onClick={() => setSourceType('fichier')}
                 className={`flex-1 text-xs py-2.5 rounded-lg border transition-colors ${
                   sourceType === 'fichier'
-                    ? 'bg-[#00b4d8] text-[#0d1117] border-[#00b4d8]'
-                    : 'bg-[#161b22] text-[#8b949e] border-[#21262d] hover:border-[#00b4d8]'
+                    ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
+                    : 'bg-[#ffffff] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95]'
                 }`}
               >
                 📁 Fichier (PDF, CAD, Word...)
@@ -343,8 +343,8 @@ export default function AjouterCoursPage() {
                 onClick={() => setSourceType('youtube')}
                 className={`flex-1 text-xs py-2.5 rounded-lg border transition-colors ${
                   sourceType === 'youtube'
-                    ? 'bg-[#00b4d8] text-[#0d1117] border-[#00b4d8]'
-                    : 'bg-[#161b22] text-[#8b949e] border-[#21262d] hover:border-[#00b4d8]'
+                    ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
+                    : 'bg-[#ffffff] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95]'
                 }`}
               >
                 ▶️ Vidéo YouTube
@@ -353,7 +353,7 @@ export default function AjouterCoursPage() {
 
             {sourceType === 'fichier' && (
               <div
-                className="border-2 border-dashed border-[#21262d] rounded-xl p-8 text-center hover:border-[#00b4d8]/50 transition-colors cursor-pointer"
+                className="border-2 border-dashed border-[#d3dce5] rounded-xl p-8 text-center hover:border-[#1b7f95]/50 transition-colors cursor-pointer"
                 onClick={() => document.getElementById('fileInput').click()}
               >
                 <input
@@ -365,14 +365,14 @@ export default function AjouterCoursPage() {
                 />
                 {fichier ? (
                   <div>
-                    <p className="text-sm text-[#00b4d8] font-medium">✅ {fichier.name}</p>
-                    <p className="text-xs text-[#8b949e] mt-1">{(fichier.size / 1024 / 1024).toFixed(2)} MB</p>
+                    <p className="text-sm text-[#1b7f95] font-medium">✅ {fichier.name}</p>
+                    <p className="text-xs text-[#4b5d70] mt-1">{(fichier.size / 1024 / 1024).toFixed(2)} MB</p>
                   </div>
                 ) : (
                   <div>
                     <p className="text-3xl mb-3">📁</p>
-                    <p className="text-sm text-[#e6edf3] mb-1">Cliquez pour sélectionner un fichier</p>
-                    <p className="text-xs text-[#8b949e]">PDF, Word, PowerPoint, Excel, CAD, ZIP (max 100MB)</p>
+                    <p className="text-sm text-[#0f2c4c] mb-1">Cliquez pour sélectionner un fichier</p>
+                    <p className="text-xs text-[#4b5d70]">PDF, Word, PowerPoint, Excel, CAD, ZIP (max 100MB)</p>
                   </div>
                 )}
               </div>
@@ -385,10 +385,10 @@ export default function AjouterCoursPage() {
                   value={form.youtubeUrl}
                   onChange={(e) => setForm({ ...form, youtubeUrl: e.target.value })}
                   placeholder="https://www.youtube.com/watch?v=..."
-                  className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors"
+                  className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
                 />
                 {form.youtubeUrl && getYoutubeId(form.youtubeUrl) && (
-                  <div className="mt-3 rounded-xl overflow-hidden border border-[#21262d]">
+                  <div className="mt-3 rounded-xl overflow-hidden border border-[#d3dce5]">
                     <iframe
                       src={`https://www.youtube.com/embed/${getYoutubeId(form.youtubeUrl)}`}
                       className="w-full aspect-video"
@@ -401,13 +401,13 @@ export default function AjouterCoursPage() {
           </div>
 
           {uploading && (
-            <div className="bg-[#161b22] border border-[#21262d] rounded-lg p-4">
-              <div className="flex justify-between text-xs text-[#8b949e] mb-2">
+            <div className="bg-[#ffffff] border border-[#d3dce5] rounded-lg p-4">
+              <div className="flex justify-between text-xs text-[#4b5d70] mb-2">
                 <span>Upload en cours...</span>
                 <span>{progress}%</span>
               </div>
-              <div className="w-full bg-[#21262d] rounded-full h-1.5">
-                <div className="bg-[#00b4d8] h-1.5 rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
+              <div className="w-full bg-[#d3dce5] rounded-full h-1.5">
+                <div className="bg-[#1b7f95] h-1.5 rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
               </div>
             </div>
           )}
@@ -416,11 +416,11 @@ export default function AjouterCoursPage() {
             <button
               type="submit"
               disabled={uploading}
-              className="flex-1 bg-[#00b4d8] text-[#0d1117] font-medium text-sm py-3 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 bg-[#1b7f95] text-white font-medium text-sm py-3 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {uploading ? (
                 <span className="flex items-center justify-center gap-2">
-                  <span className="w-4 h-4 border-2 border-[#0d1117] border-t-transparent rounded-full animate-spin" />
+                  <span className="w-4 h-4 border-2 border-[#e8eef4] border-t-transparent rounded-full animate-spin" />
                   Publication...
                 </span>
               ) : 'Publier la ressource'}
@@ -429,7 +429,7 @@ export default function AjouterCoursPage() {
               type="button"
               onClick={() => router.push('/dashboard/cours')}
               disabled={uploading}
-              className="flex-1 border border-[#21262d] text-[#8b949e] text-sm py-3 rounded-lg hover:border-[#8b949e] hover:text-[#e6edf3] transition-colors disabled:opacity-50"
+              className="flex-1 border border-[#d3dce5] text-[#4b5d70] text-sm py-3 rounded-lg hover:border-[#4b5d70] hover:text-[#0f2c4c] transition-colors disabled:opacity-50"
             >
               Annuler
             </button>

@@ -235,15 +235,15 @@ export default function CahierPage() {
 
   if (loading || loadingData) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!config) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center text-[#8b949e]">
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center text-[#4b5d70]">
         Matière inconnue
       </div>
     );
@@ -252,7 +252,7 @@ export default function CahierPage() {
   const currentSeqItems = items[form.sequenceId] || [];
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-8">
 
         {/* Onglets matières */}
@@ -263,12 +263,12 @@ export default function CahierPage() {
               onClick={() => router.push(`/dashboard/cahier/${m}`)}
               className={`flex items-center gap-2 text-xs px-4 py-2 rounded-full border transition-colors ${
                 m === matiereId
-                  ? 'border-[#00b4d8] text-[#00b4d8] bg-[#00b4d8]/08'
-                  : 'border-[#21262d] text-[#8b949e] hover:border-[#30363d]'
+                  ? 'border-[#1b7f95] text-[#1b7f95] bg-[#1b7f95]/08'
+                  : 'border-[#d3dce5] text-[#4b5d70] hover:border-[#c5d2df]'
               }`}
             >
               <span className="w-2 h-2 rounded-full flex-shrink-0"
-                style={{ background: MATIERES_CONFIG[m]?.color || '#8b949e' }} />
+                style={{ background: MATIERES_CONFIG[m]?.color || '#4b5d70' }} />
               {MATIERES_CONFIG[m]?.name || m}
             </button>
           ))}
@@ -279,16 +279,16 @@ export default function CahierPage() {
           <div>
             <button
               onClick={() => router.back()}
-              className="text-[#8b949e] hover:text-[#00b4d8] text-xs mb-3 flex items-center gap-1 transition-colors"
+              className="text-[#4b5d70] hover:text-[#1b7f95] text-xs mb-3 flex items-center gap-1 transition-colors"
             >
               ← Retour au dashboard
             </button>
             <h1 className="text-xl font-medium">Cahier de texte — {config.name}</h1>
-            <p className="text-xs text-[#8b949e] mt-1">{config.code} · Année 2025-2026</p>
+            <p className="text-xs text-[#4b5d70] mt-1">{config.code} · Année 2025-2026</p>
           </div>
           <button
             onClick={() => { setShowForm(true); setEditingId(null); setForm(EMPTY_FORM); }}
-            className="flex items-center gap-2 bg-[#00b4d8] text-[#0d1117] text-xs font-medium px-4 py-2 rounded-lg hover:bg-[#00c8f0] transition-colors"
+            className="flex items-center gap-2 bg-[#1b7f95] text-white text-xs font-medium px-4 py-2 rounded-lg hover:bg-[#00c8f0] transition-colors"
           >
             + Ajouter une séance
           </button>
@@ -296,36 +296,36 @@ export default function CahierPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-3">
-            <p className="text-xs text-[#8b949e] mb-1">Séances saisies</p>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-3">
+            <p className="text-xs text-[#4b5d70] mb-1">Séances saisies</p>
             <p className="text-xl font-medium text-green-400">{seances.length}</p>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-3">
-            <p className="text-xs text-[#8b949e] mb-1">Heures enseignées</p>
-            <p className="text-xl font-medium text-[#00b4d8]">{totalHeures}h</p>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-3">
+            <p className="text-xs text-[#4b5d70] mb-1">Heures enseignées</p>
+            <p className="text-xl font-medium text-[#1b7f95]">{totalHeures}h</p>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-3">
-            <p className="text-xs text-[#8b949e] mb-1">Couverture référentiel</p>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-3">
+            <p className="text-xs text-[#4b5d70] mb-1">Couverture référentiel</p>
             <div className="flex items-center gap-2 mt-1">
-              <div className="flex-1 h-1.5 bg-[#21262d] rounded-full overflow-hidden">
+              <div className="flex-1 h-1.5 bg-[#d3dce5] rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all"
                   style={{
                     width: `${coveragePct}%`,
-                    background: coveragePct >= 75 ? '#1d9e75' : coveragePct >= 40 ? '#EF9F27' : '#E24B4A'
+                    background: coveragePct >= 75 ? '#1d9e75' : coveragePct >= 40 ? '#b8731a' : '#E24B4A'
                   }}
                 />
               </div>
               <span className="text-xs font-medium" style={{
-                color: coveragePct >= 75 ? '#1d9e75' : coveragePct >= 40 ? '#EF9F27' : '#E24B4A'
+                color: coveragePct >= 75 ? '#1d9e75' : coveragePct >= 40 ? '#b8731a' : '#E24B4A'
               }}>
                 {coveragePct}%
               </span>
             </div>
           </div>
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-3">
-            <p className="text-xs text-[#8b949e] mb-1">Objectifs manquants</p>
-            <p className={`text-xl font-medium ${missingObjectif > 0 ? 'text-[#EF9F27]' : 'text-green-400'}`}>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-3">
+            <p className="text-xs text-[#4b5d70] mb-1">Objectifs manquants</p>
+            <p className={`text-xl font-medium ${missingObjectif > 0 ? 'text-[#b8731a]' : 'text-green-400'}`}>
               {missingObjectif}
             </p>
           </div>
@@ -333,14 +333,14 @@ export default function CahierPage() {
 
         {/* Formulaire */}
         {showForm && (
-          <div className="border border-[#00b4d8] rounded-xl bg-[#0a1520] p-5 mb-6">
+          <div className="border border-[#1b7f95] rounded-xl bg-[#0a1520] p-5 mb-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-medium text-[#00b4d8]">
+              <h2 className="text-sm font-medium text-[#1b7f95]">
                 {editingId ? 'Modifier la séance' : 'Nouvelle séance'}
               </h2>
-              <div className="flex items-center gap-3 text-xs text-[#8b949e]">
+              <div className="flex items-center gap-3 text-xs text-[#4b5d70]">
                 <span className="flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#00b4d8]/50 inline-block" />
+                  <span className="w-2 h-2 rounded-full bg-[#1b7f95]/50 inline-block" />
                   Auto depuis référentiel
                 </span>
                 <span className="flex items-center gap-1">
@@ -352,20 +352,20 @@ export default function CahierPage() {
 
             {/* Étape 1 */}
             <div className="flex gap-2 items-center mb-1">
-              <span className="w-5 h-5 rounded-full bg-[#00b4d8]/15 border border-[#00b4d8] text-[#00b4d8] text-xs flex items-center justify-center flex-shrink-0">1</span>
-              <p className="text-xs text-[#8b949e] uppercase tracking-wide font-medium">Date et durée *</p>
+              <span className="w-5 h-5 rounded-full bg-[#1b7f95]/15 border border-[#1b7f95] text-[#1b7f95] text-xs flex items-center justify-center flex-shrink-0">1</span>
+              <p className="text-xs text-[#4b5d70] uppercase tracking-wide font-medium">Date et durée *</p>
             </div>
             <div className="grid grid-cols-2 gap-3 mb-4 pl-7">
               <input
                 type="date"
                 value={form.date}
                 onChange={e => setForm(f => ({ ...f, date: e.target.value }))}
-                className="bg-[#161b22] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                className="bg-[#ffffff] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
               />
               <select
                 value={form.duree}
                 onChange={e => setForm(f => ({ ...f, duree: e.target.value }))}
-                className="bg-[#161b22] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                className="bg-[#ffffff] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
               >
                 {['1h','2h','3h','4h','5h','6h'].map(d => <option key={d}>{d}</option>)}
               </select>
@@ -373,8 +373,8 @@ export default function CahierPage() {
 
             {/* Étape 2 */}
             <div className="flex gap-2 items-center mb-1">
-              <span className="w-5 h-5 rounded-full bg-[#00b4d8]/15 border border-[#00b4d8] text-[#00b4d8] text-xs flex items-center justify-center flex-shrink-0">2</span>
-              <p className="text-xs text-[#8b949e] uppercase tracking-wide font-medium">
+              <span className="w-5 h-5 rounded-full bg-[#1b7f95]/15 border border-[#1b7f95] text-[#1b7f95] text-xs flex items-center justify-center flex-shrink-0">2</span>
+              <p className="text-xs text-[#4b5d70] uppercase tracking-wide font-medium">
                 Séquence du référentiel *
                 <span className="ml-2 text-xs text-green-400 font-normal normal-case tracking-normal">prérempli auto</span>
               </p>
@@ -383,7 +383,7 @@ export default function CahierPage() {
               <select
                 value={form.sequenceId}
                 onChange={e => handleSeqChange(e.target.value)}
-                className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
               >
                 <option value="">— Choisir une séquence —</option>
                 {sequences.map(s => (
@@ -394,8 +394,8 @@ export default function CahierPage() {
 
             {/* Étape 3 */}
             <div className="flex gap-2 items-center mb-1">
-              <span className="w-5 h-5 rounded-full bg-[#00b4d8]/15 border border-[#00b4d8] text-[#00b4d8] text-xs flex items-center justify-center flex-shrink-0">3</span>
-              <p className="text-xs text-[#8b949e] uppercase tracking-wide font-medium">Type de séance *</p>
+              <span className="w-5 h-5 rounded-full bg-[#1b7f95]/15 border border-[#1b7f95] text-[#1b7f95] text-xs flex items-center justify-center flex-shrink-0">3</span>
+              <p className="text-xs text-[#4b5d70] uppercase tracking-wide font-medium">Type de séance *</p>
             </div>
             <div className="pl-7 mb-4">
               <div className="grid grid-cols-4 gap-2">
@@ -411,7 +411,7 @@ export default function CahierPage() {
                     className={`py-2 rounded-lg border text-xs font-medium transition-colors ${
                       form.type === t.key
                         ? `${t.bg} ${t.text} ${t.border} border-2`
-                        : 'bg-transparent border-[#21262d] text-[#8b949e] hover:border-[#30363d]'
+                        : 'bg-transparent border-[#d3dce5] text-[#4b5d70] hover:border-[#c5d2df]'
                     }`}
                   >
                     {t.label}
@@ -424,8 +424,8 @@ export default function CahierPage() {
             {form.sequenceId && (
               <>
                 <div className="flex gap-2 items-center mb-1">
-                  <span className="w-5 h-5 rounded-full bg-[#00b4d8]/15 border border-[#00b4d8] text-[#00b4d8] text-xs flex items-center justify-center flex-shrink-0">4</span>
-                  <p className="text-xs text-[#8b949e] uppercase tracking-wide font-medium">
+                  <span className="w-5 h-5 rounded-full bg-[#1b7f95]/15 border border-[#1b7f95] text-[#1b7f95] text-xs flex items-center justify-center flex-shrink-0">4</span>
+                  <p className="text-xs text-[#4b5d70] uppercase tracking-wide font-medium">
                     Contenu traité cette séance *
                     <span className="ml-2 text-xs text-green-400 font-normal normal-case tracking-normal">
                       {form.selectedItems.length} sélectionné{form.selectedItems.length > 1 ? 's' : ''}
@@ -434,12 +434,12 @@ export default function CahierPage() {
                 </div>
                 <div className="pl-7 mb-4">
                   {currentSeqItems.length === 0 ? (
-                    <div className="border border-[#21262d] rounded-lg p-4 text-center text-xs text-[#8b949e]">
+                    <div className="border border-[#d3dce5] rounded-lg p-4 text-center text-xs text-[#4b5d70]">
                       Chargement des contenus...
                     </div>
                   ) : (
-                    <div className="border border-[#21262d] rounded-lg overflow-hidden">
-                      <div className="bg-[#0d1117] px-3 py-2 text-xs text-[#8b949e] border-b border-[#21262d]">
+                    <div className="border border-[#d3dce5] rounded-lg overflow-hidden">
+                      <div className="bg-[#e8eef4] px-3 py-2 text-xs text-[#4b5d70] border-b border-[#d3dce5]">
                         Cocher ce qui a été traité cette séance
                       </div>
                       {currentSeqItems.map(item => {
@@ -449,26 +449,26 @@ export default function CahierPage() {
                           <div
                             key={item.id}
                             onClick={() => toggleItem(item)}
-                            className={`flex gap-3 p-3 cursor-pointer border-b border-[#21262d] last:border-0 transition-colors ${
-                              selected ? 'bg-[#00b4d8]/05 border-l-2 border-l-[#00b4d8]' : 'hover:bg-[#1c2128]'
+                            className={`flex gap-3 p-3 cursor-pointer border-b border-[#d3dce5] last:border-0 transition-colors ${
+                              selected ? 'bg-[#1b7f95]/05 border-l-2 border-l-[#1b7f95]' : 'hover:bg-[#eef3f8]'
                             }`}
                           >
                             <div className={`w-4 h-4 rounded flex items-center justify-center flex-shrink-0 mt-0.5 border transition-colors ${
-                              selected ? 'bg-[#00b4d8] border-[#00b4d8]' : 'border-[#21262d]'
+                              selected ? 'bg-[#1b7f95] border-[#1b7f95]' : 'border-[#d3dce5]'
                             }`}>
-                              {selected && <span className="text-[#0d1117] text-xs">✓</span>}
+                              {selected && <span className="text-white text-xs">✓</span>}
                             </div>
                             <div className="flex-1">
-                              <p className="text-xs text-[#e6edf3] leading-relaxed mb-1">{item.contenu}</p>
+                              <p className="text-xs text-[#0f2c4c] leading-relaxed mb-1">{item.contenu}</p>
                               <div className="flex gap-2 flex-wrap">
                                 <span className={`text-xs px-2 py-0.5 rounded border ${tcfg.bg} ${tcfg.text} ${tcfg.border}`}>
                                   {tcfg.label}
                                 </span>
-                                <span className="text-xs text-[#8b949e] flex items-center gap-1">
+                                <span className="text-xs text-[#4b5d70] flex items-center gap-1">
                                   <span className={`w-1.5 h-1.5 rounded-full inline-block ${NIVEAU_COLORS[item.niveau]}`} />
                                   Niv. {item.niveau}
                                 </span>
-                                <span className="text-xs text-[#8b949e]">{item.competences?.join(', ')}</span>
+                                <span className="text-xs text-[#4b5d70]">{item.competences?.join(', ')}</span>
                               </div>
                             </div>
                           </div>
@@ -478,20 +478,20 @@ export default function CahierPage() {
                   )}
 
                   {form.selectedItems.length > 0 && (
-                    <div className="mt-2 bg-[#0d1117] border border-green-800/40 rounded-lg p-3">
+                    <div className="mt-2 bg-[#e8eef4] border border-green-800/40 rounded-lg p-3">
                       <p className="text-xs text-green-400 mb-2">✓ Champs auto-renseignés dans Firestore</p>
                       <div className="grid grid-cols-3 gap-3 text-xs">
                         <div>
-                          <p className="text-[#8b949e]">Type séance</p>
-                          <p className="text-[#e6edf3] font-medium capitalize">{form.type}</p>
+                          <p className="text-[#4b5d70]">Type séance</p>
+                          <p className="text-[#0f2c4c] font-medium capitalize">{form.type}</p>
                         </div>
                         <div>
-                          <p className="text-[#8b949e]">Niveaux</p>
-                          <p className="text-[#e6edf3] font-medium">{form.niveaux.join(', ')}</p>
+                          <p className="text-[#4b5d70]">Niveaux</p>
+                          <p className="text-[#0f2c4c] font-medium">{form.niveaux.join(', ')}</p>
                         </div>
                         <div>
-                          <p className="text-[#8b949e]">Compétences</p>
-                          <p className="text-[#e6edf3] font-medium">{form.competences.join(', ')}</p>
+                          <p className="text-[#4b5d70]">Compétences</p>
+                          <p className="text-[#0f2c4c] font-medium">{form.competences.join(', ')}</p>
                         </div>
                       </div>
                     </div>
@@ -502,15 +502,15 @@ export default function CahierPage() {
 
             {/* Étape 5 */}
             <div className="flex gap-2 items-center mb-1">
-              <span className="w-5 h-5 rounded-full bg-[#534AB7]/20 border border-[#534AB7] text-[#AFA9EC] text-xs flex items-center justify-center flex-shrink-0">5</span>
-              <p className="text-xs text-[#8b949e] uppercase tracking-wide font-medium">
+              <span className="w-5 h-5 rounded-full bg-[#534AB7]/20 border border-[#534AB7] text-[#5b4fc4] text-xs flex items-center justify-center flex-shrink-0">5</span>
+              <p className="text-xs text-[#4b5d70] uppercase tracking-wide font-medium">
                 Objectif de séance *
-                <span className="ml-2 text-xs text-[#AFA9EC] font-normal normal-case tracking-normal">à rédiger</span>
+                <span className="ml-2 text-xs text-[#5b4fc4] font-normal normal-case tracking-normal">à rédiger</span>
               </p>
             </div>
             <div className="pl-7 mb-4">
               <div className="border border-[#534AB7]/50 rounded-lg overflow-hidden">
-                <div className="bg-[#534AB7]/10 px-3 py-1.5 text-xs text-[#AFA9EC] border-b border-[#534AB7]/30">
+                <div className="bg-[#534AB7]/10 px-3 py-1.5 text-xs text-[#5b4fc4] border-b border-[#534AB7]/30">
                   Ce que le prof rédige — vérifié par l&apos;inspecteur
                 </div>
                 <textarea
@@ -518,24 +518,24 @@ export default function CahierPage() {
                   value={form.objectif}
                   onChange={e => setForm(f => ({ ...f, objectif: e.target.value }))}
                   placeholder="À l'issue de cette séance, l'étudiant sera capable de..."
-                  className="w-full bg-[#161b22] px-3 py-2 text-xs text-[#e6edf3] placeholder-[#8b949e] focus:outline-none resize-none border-l-2 border-[#534AB7]"
+                  className="w-full bg-[#ffffff] px-3 py-2 text-xs text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none resize-none border-l-2 border-[#534AB7]"
                 />
               </div>
-              <p className="text-xs text-[#8b949e] mt-1 italic">
+              <p className="text-xs text-[#4b5d70] mt-1 italic">
                 Formuler en termes de capacités observables — cohérent avec le niveau taxonomique sélectionné
               </p>
             </div>
 
             {/* Étape 6 */}
             <div className="flex gap-2 items-center mb-1">
-              <span className="w-5 h-5 rounded-full bg-[#21262d] border border-[#30363d] text-[#8b949e] text-xs flex items-center justify-center flex-shrink-0">6</span>
-              <p className="text-xs text-[#8b949e] uppercase tracking-wide font-medium">
+              <span className="w-5 h-5 rounded-full bg-[#d3dce5] border border-[#c5d2df] text-[#4b5d70] text-xs flex items-center justify-center flex-shrink-0">6</span>
+              <p className="text-xs text-[#4b5d70] uppercase tracking-wide font-medium">
                 Ressource associée
                 <span className="ml-2 text-xs font-normal normal-case tracking-normal">(optionnel)</span>
               </p>
             </div>
             <div className="pl-7 mb-4 flex flex-col gap-3">
-              <label className="flex items-center gap-3 border border-dashed border-[#30363d] rounded-lg p-3 cursor-pointer hover:border-[#00b4d8] transition-colors">
+              <label className="flex items-center gap-3 border border-dashed border-[#c5d2df] rounded-lg p-3 cursor-pointer hover:border-[#1b7f95] transition-colors">
                 <input
                   type="file"
                   accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.mp4,.zip,.sldprt,.sldasm,.CATPart,.CATProduct"
@@ -547,10 +547,10 @@ export default function CahierPage() {
                 />
                 <span className="text-lg">📎</span>
                 <div className="flex-1">
-                  <p className="text-xs text-[#8b949e]">
+                  <p className="text-xs text-[#4b5d70]">
                     {form.fichierNom || 'Cliquer pour uploader un fichier'}
                   </p>
-                  <p className="text-xs text-[#8b949e] opacity-60 mt-0.5">
+                  <p className="text-xs text-[#4b5d70] opacity-60 mt-0.5">
                     PDF, Word, PowerPoint, Excel, image, vidéo, SolidWorks, CATIA — max 50 Mo
                   </p>
                 </div>
@@ -566,26 +566,26 @@ export default function CahierPage() {
                 value={form.lienVideo}
                 onChange={e => setForm(f => ({ ...f, lienVideo: e.target.value }))}
                 placeholder="🎬 Lien YouTube ou vidéo (optionnel)"
-                className="w-full bg-[#161b22] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8]"
+                className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95]"
               />
             </div>
 
             {/* Actions formulaire */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#21262d]">
+            <div className="flex items-center justify-between pt-3 border-t border-[#d3dce5]">
               <p className="text-xs text-green-400">
                 ✓ Synchronisé automatiquement avec le tableau de bord admin
               </p>
               <div className="flex gap-2">
                 <button
                   onClick={() => { setShowForm(false); setEditingId(null); setForm(EMPTY_FORM); }}
-                  className="text-xs px-4 py-2 border border-[#21262d] text-[#8b949e] rounded-lg hover:border-[#30363d] transition-colors"
+                  className="text-xs px-4 py-2 border border-[#d3dce5] text-[#4b5d70] rounded-lg hover:border-[#c5d2df] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="text-xs px-4 py-2 bg-[#00b4d8] text-[#0d1117] font-medium rounded-lg hover:bg-[#00c8f0] transition-colors disabled:opacity-50"
+                  className="text-xs px-4 py-2 bg-[#1b7f95] text-white font-medium rounded-lg hover:bg-[#00c8f0] transition-colors disabled:opacity-50"
                 >
                   {saving ? 'Sauvegarde...' : (editingId ? 'Modifier' : 'Sauvegarder')}
                 </button>
@@ -596,48 +596,48 @@ export default function CahierPage() {
 
         {/* Liste des séances */}
         {seances.length === 0 && !showForm ? (
-          <div className="border border-dashed border-[#21262d] rounded-xl p-12 text-center">
-            <p className="text-[#8b949e] mb-3">Aucune séance enregistrée</p>
-            <button onClick={() => setShowForm(true)} className="text-xs text-[#00b4d8] hover:underline">
+          <div className="border border-dashed border-[#d3dce5] rounded-xl p-12 text-center">
+            <p className="text-[#4b5d70] mb-3">Aucune séance enregistrée</p>
+            <button onClick={() => setShowForm(true)} className="text-xs text-[#1b7f95] hover:underline">
               Ajouter la première séance →
             </button>
           </div>
         ) : (
-          <div className="border border-[#21262d] rounded-xl overflow-hidden">
+          <div className="border border-[#d3dce5] rounded-xl overflow-hidden">
             {/* Header liste */}
-            <div className="bg-[#161b22] px-4 py-3 flex items-center justify-between border-b border-[#21262d]">
+            <div className="bg-[#ffffff] px-4 py-3 flex items-center justify-between border-b border-[#d3dce5]">
               <div className="flex items-center gap-2 text-sm font-medium">
                 <span className="w-2 h-2 rounded-full bg-green-400" />
                 Séances enregistrées
               </div>
               {missingObjectif > 0 && (
-                <span className="text-xs text-[#EF9F27]">
+                <span className="text-xs text-[#b8731a]">
                   ⚠ {missingObjectif} objectif{missingObjectif > 1 ? 's' : ''} manquant{missingObjectif > 1 ? 's' : ''}
                 </span>
               )}
             </div>
 
             {/* ── MOBILE : cards ── */}
-            <div className="block md:hidden divide-y divide-[#21262d]">
+            <div className="block md:hidden divide-y divide-[#d3dce5]">
               {Object.entries(byMonth)
                 .sort(([a], [b]) => b.localeCompare(a))
                 .map(([month, monthSeances]) => (
                   <div key={month}>
-                    <div className="bg-[#0d1117] px-4 py-2">
-                      <span className="text-[10px] font-medium text-[#8b949e] uppercase tracking-widest">
+                    <div className="bg-[#e8eef4] px-4 py-2">
+                      <span className="text-[10px] font-medium text-[#4b5d70] uppercase tracking-widest">
                         {formatMonth(month)}
                       </span>
                     </div>
                     {monthSeances.map(seance => {
                       const tcfg = TYPE_STYLES[seance.type] || TYPE_STYLES.cours;
                       return (
-                        <div key={seance.id} className="px-4 py-3 bg-[#0d1117] hover:bg-[#161b22] transition-colors">
+                        <div key={seance.id} className="px-4 py-3 bg-[#e8eef4] hover:bg-[#ffffff] transition-colors">
                           {/* Ligne 1 : date + durée + type + actions */}
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-xs text-[#8b949e]">{seance.date}</span>
-                              <span className="text-xs text-[#8b949e]">·</span>
-                              <span className="text-xs text-[#00b4d8] font-medium">{seance.duree}</span>
+                              <span className="text-xs text-[#4b5d70]">{seance.date}</span>
+                              <span className="text-xs text-[#4b5d70]">·</span>
+                              <span className="text-xs text-[#1b7f95] font-medium">{seance.duree}</span>
                               <span className={`inline-flex px-2 py-0.5 rounded border font-medium text-[10px] ${tcfg.bg} ${tcfg.text} ${tcfg.border}`}>
                                 {tcfg.label}
                               </span>
@@ -645,34 +645,34 @@ export default function CahierPage() {
                             <div className="flex gap-1 flex-shrink-0">
                               <button
                                 onClick={() => handleEdit(seance)}
-                                className="border border-[#21262d] rounded px-2 py-1 text-[#8b949e] hover:border-[#00b4d8] hover:text-[#00b4d8] transition-colors text-xs"
+                                className="border border-[#d3dce5] rounded px-2 py-1 text-[#4b5d70] hover:border-[#1b7f95] hover:text-[#1b7f95] transition-colors text-xs"
                               >✏</button>
                               <button
                                 onClick={() => handleDelete(seance.id)}
-                                className="border border-[#21262d] rounded px-2 py-1 text-[#8b949e] hover:border-red-500 hover:text-red-400 transition-colors text-xs"
+                                className="border border-[#d3dce5] rounded px-2 py-1 text-[#4b5d70] hover:border-red-500 hover:text-red-400 transition-colors text-xs"
                               >✕</button>
                             </div>
                           </div>
                           {/* Séquence */}
-                          <p className="text-xs font-medium text-[#e6edf3] mb-1">{seance.sequenceName}</p>
+                          <p className="text-xs font-medium text-[#0f2c4c] mb-1">{seance.sequenceName}</p>
                           {/* Contenu */}
-                          <p className="text-xs text-[#8b949e] leading-relaxed mb-2 line-clamp-2">
+                          <p className="text-xs text-[#4b5d70] leading-relaxed mb-2 line-clamp-2">
                             {seance.contenuTextes?.join(' / ')}
                           </p>
                           {/* Objectif */}
                           {seance.objectif ? (
-                            <p className="text-xs text-[#AFA9EC] italic leading-relaxed line-clamp-2">
+                            <p className="text-xs text-[#5b4fc4] italic leading-relaxed line-clamp-2">
                               {seance.objectif}
                             </p>
                           ) : (
-                            <p className="text-xs text-[#EF9F27]">⚠ Objectif manquant</p>
+                            <p className="text-xs text-[#b8731a]">⚠ Objectif manquant</p>
                           )}
                           {/* Ressources */}
                           {(seance.fichierUrl || seance.lienVideo) && (
                             <div className="flex gap-3 mt-2">
                               {seance.fichierUrl && (
                                 <a href={seance.fichierUrl} target="_blank" rel="noreferrer"
-                                  className="text-[10px] text-[#00b4d8] hover:underline flex items-center gap-1">
+                                  className="text-[10px] text-[#1b7f95] hover:underline flex items-center gap-1">
                                   📎 {seance.fichierNom?.substring(0, 16) || 'Fichier'}
                                 </a>
                               )}
@@ -705,9 +705,9 @@ export default function CahierPage() {
                   <col style={{ width: '6%' }} />
                 </colgroup>
                 <thead>
-                  <tr className="bg-[#0d1117] border-b border-[#21262d]">
+                  <tr className="bg-[#e8eef4] border-b border-[#d3dce5]">
                     {['Date', 'Durée', 'Séquence', 'Contenu', 'Objectif (prof)', 'Type', 'Ressource', 'Act.'].map(h => (
-                      <th key={h} className="px-3 py-2 text-left text-[#8b949e] font-medium" style={{ fontSize: '10px' }}>
+                      <th key={h} className="px-3 py-2 text-left text-[#4b5d70] font-medium" style={{ fontSize: '10px' }}>
                         {h}
                       </th>
                     ))}
@@ -716,9 +716,9 @@ export default function CahierPage() {
                 <tbody>
                   {Object.entries(byMonth).sort(([a], [b]) => b.localeCompare(a)).map(([month, monthSeances]) => (
                     <>
-                      <tr key={`month-${month}`} className="bg-[#0d1117]">
+                      <tr key={`month-${month}`} className="bg-[#e8eef4]">
                         <td colSpan={8} className="px-3 py-2">
-                          <span className="text-[9px] font-medium text-[#8b949e] uppercase tracking-widest">
+                          <span className="text-[9px] font-medium text-[#4b5d70] uppercase tracking-widest">
                             {formatMonth(month)}
                           </span>
                         </td>
@@ -726,16 +726,16 @@ export default function CahierPage() {
                       {monthSeances.map(seance => {
                         const tcfg = TYPE_STYLES[seance.type] || TYPE_STYLES.cours;
                         return (
-                          <tr key={seance.id} className="border-b border-[#21262d]/50 hover:bg-[#161b22] transition-colors">
-                            <td className="px-3 py-3 text-[#8b949e]">{seance.date}</td>
-                            <td className="px-3 py-3 text-[#8b949e]">{seance.duree}</td>
-                            <td className="px-3 py-3 font-medium text-[#e6edf3] leading-tight text-xs">{seance.sequenceName}</td>
-                            <td className="px-3 py-3 text-[#8b949e] leading-relaxed text-xs">{seance.contenuTextes?.join(' / ')}</td>
+                          <tr key={seance.id} className="border-b border-[#d3dce5]/50 hover:bg-[#ffffff] transition-colors">
+                            <td className="px-3 py-3 text-[#4b5d70]">{seance.date}</td>
+                            <td className="px-3 py-3 text-[#4b5d70]">{seance.duree}</td>
+                            <td className="px-3 py-3 font-medium text-[#0f2c4c] leading-tight text-xs">{seance.sequenceName}</td>
+                            <td className="px-3 py-3 text-[#4b5d70] leading-relaxed text-xs">{seance.contenuTextes?.join(' / ')}</td>
                             <td className="px-3 py-3">
                               {seance.objectif ? (
-                                <span className="text-[#AFA9EC] italic leading-relaxed text-xs">{seance.objectif}</span>
+                                <span className="text-[#5b4fc4] italic leading-relaxed text-xs">{seance.objectif}</span>
                               ) : (
-                                <span className="text-[#EF9F27] text-xs">⚠ Objectif manquant</span>
+                                <span className="text-[#b8731a] text-xs">⚠ Objectif manquant</span>
                               )}
                             </td>
                             <td className="px-3 py-3">
@@ -747,7 +747,7 @@ export default function CahierPage() {
                               <div className="flex flex-col gap-1">
                                 {seance.fichierUrl && (
                                   <a href={seance.fichierUrl} target="_blank" rel="noreferrer"
-                                    className="text-[#00b4d8] hover:underline flex items-center gap-1" style={{ fontSize: '9px' }}>
+                                    className="text-[#1b7f95] hover:underline flex items-center gap-1" style={{ fontSize: '9px' }}>
                                     📎 {seance.fichierNom?.substring(0, 12) || 'Fichier'}
                                   </a>
                                 )}
@@ -758,17 +758,17 @@ export default function CahierPage() {
                                   </a>
                                 )}
                                 {!seance.fichierUrl && !seance.lienVideo && (
-                                  <span className="text-[#8b949e] opacity-40" style={{ fontSize: '9px' }}>—</span>
+                                  <span className="text-[#4b5d70] opacity-40" style={{ fontSize: '9px' }}>—</span>
                                 )}
                               </div>
                             </td>
                             <td className="px-3 py-3">
                               <div className="flex gap-1">
                                 <button onClick={() => handleEdit(seance)}
-                                  className="border border-[#21262d] rounded px-1.5 py-1 text-[#8b949e] hover:border-[#00b4d8] hover:text-[#00b4d8] transition-colors"
+                                  className="border border-[#d3dce5] rounded px-1.5 py-1 text-[#4b5d70] hover:border-[#1b7f95] hover:text-[#1b7f95] transition-colors"
                                   title="Modifier">✏</button>
                                 <button onClick={() => handleDelete(seance.id)}
-                                  className="border border-[#21262d] rounded px-1.5 py-1 text-[#8b949e] hover:border-red-500 hover:text-red-400 transition-colors"
+                                  className="border border-[#d3dce5] rounded px-1.5 py-1 text-[#4b5d70] hover:border-red-500 hover:text-red-400 transition-colors"
                                   title="Supprimer">✕</button>
                               </div>
                             </td>

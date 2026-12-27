@@ -92,27 +92,27 @@ export default function ModifierActualitePage() {
 
   if (loading || chargement) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin"/>
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin"/>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-2xl mx-auto px-6 md:px-10 py-12">
 
         {/* Header */}
         <button
           onClick={() => router.push('/dashboard/actualite')}
-          className="text-[#8b949e] hover:text-[#e6edf3] transition-colors text-sm mb-4"
+          className="text-[#4b5d70] hover:text-[#0f2c4c] transition-colors text-sm mb-4"
         >
           ← Retour
         </button>
-        <h1 className="text-2xl font-medium text-[#e6edf3] mb-2">
+        <h1 className="text-2xl font-medium text-[#0f2c4c] mb-2">
           Modifier l&apos;actualité
         </h1>
-        <p className="text-[#8b949e] text-sm mb-8">
+        <p className="text-[#4b5d70] text-sm mb-8">
           Les modifications seront visibles immédiatement sur le site.
         </p>
 
@@ -133,12 +133,12 @@ export default function ModifierActualitePage() {
         )}
 
         {/* Formulaire */}
-        <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-8">
+        <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-8">
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
             {/* Titre */}
             <div>
-              <label className="text-xs text-[#8b949e] mb-1.5 block">
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">
                 Titre *
               </label>
               <input
@@ -146,13 +146,13 @@ export default function ModifierActualitePage() {
                 value={form.titre}
                 onChange={(e) => setForm({ ...form, titre: e.target.value })}
                 required
-                className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors"
+                className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
               />
             </div>
 
             {/* Description */}
             <div>
-              <label className="text-xs text-[#8b949e] mb-1.5 block">
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">
                 Description *
               </label>
               <textarea
@@ -160,13 +160,13 @@ export default function ModifierActualitePage() {
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
                 required
                 rows={4}
-                className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors resize-none"
+                className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors resize-none"
               />
             </div>
 
             {/* Tag */}
             <div>
-              <label className="text-xs text-[#8b949e] mb-1.5 block">
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">
                 Catégorie *
               </label>
               <div className="flex gap-2 flex-wrap">
@@ -177,8 +177,8 @@ export default function ModifierActualitePage() {
                     onClick={() => setForm({ ...form, tag })}
                     className={`text-xs px-4 py-2 rounded-lg border transition-colors ${
                       form.tag === tag
-                        ? 'bg-[#00b4d8] text-[#0d1117] border-[#00b4d8]'
-                        : 'bg-[#0d1117] text-[#8b949e] border-[#21262d] hover:border-[#00b4d8]'
+                        ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
+                        : 'bg-[#e8eef4] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95]'
                     }`}
                   >
                     {tag}
@@ -189,7 +189,7 @@ export default function ModifierActualitePage() {
 
             {/* Image URL */}
             <div>
-              <label className="text-xs text-[#8b949e] mb-1.5 block">
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">
                 URL de l&apos;image (optionnel)
               </label>
               <input
@@ -197,7 +197,7 @@ export default function ModifierActualitePage() {
                 value={form.image}
                 onChange={(e) => setForm({ ...form, image: e.target.value })}
                 placeholder="https://exemple.com/image.jpg"
-                className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-4 py-2.5 text-sm text-[#e6edf3] placeholder-[#8b949e] focus:outline-none focus:border-[#00b4d8] transition-colors"
+                className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
               />
             </div>
 
@@ -205,7 +205,7 @@ export default function ModifierActualitePage() {
             <button
               type="submit"
               disabled={submitting || success}
-              className="w-full bg-[#00b4d8] text-[#0d1117] font-medium text-sm py-3 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              className="w-full bg-[#1b7f95] text-white font-medium text-sm py-3 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {submitting ? 'Modification en cours...' : '✅ Enregistrer les modifications'}
             </button>

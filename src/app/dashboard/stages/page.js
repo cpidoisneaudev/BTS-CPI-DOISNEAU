@@ -37,14 +37,14 @@ const ETAPES_TROUVE = [
 ];
 
 const STATUTS_CANDIDATURE = [
-  { value: 'a_contacter', label: 'À contacter', color: 'text-[#8b949e] bg-[#8b949e]/10 border-[#8b949e]/30' },
-  { value: 'preparee', label: 'Candidature préparée', color: 'text-[#9d95e8] bg-[#9d95e8]/10 border-[#9d95e8]/30' },
-  { value: 'envoyee', label: 'Candidature envoyée', color: 'text-[#00b4d8] bg-[#00b4d8]/10 border-[#00b4d8]/30' },
-  { value: 'relance', label: 'Relance à effectuer', color: 'text-[#e07b39] bg-[#e07b39]/10 border-[#e07b39]/30' },
-  { value: 'entretien', label: 'Entretien prévu', color: 'text-[#e07b39] bg-[#e07b39]/10 border-[#e07b39]/30' },
+  { value: 'a_contacter', label: 'À contacter', color: 'text-[#4b5d70] bg-[#4b5d70]/10 border-[#4b5d70]/30' },
+  { value: 'preparee', label: 'Candidature préparée', color: 'text-[#6f63d0] bg-[#6f63d0]/10 border-[#6f63d0]/30' },
+  { value: 'envoyee', label: 'Candidature envoyée', color: 'text-[#1b7f95] bg-[#1b7f95]/10 border-[#1b7f95]/30' },
+  { value: 'relance', label: 'Relance à effectuer', color: 'text-[#c8621e] bg-[#c8621e]/10 border-[#c8621e]/30' },
+  { value: 'entretien', label: 'Entretien prévu', color: 'text-[#c8621e] bg-[#c8621e]/10 border-[#c8621e]/30' },
   { value: 'acceptee', label: 'Acceptée', color: 'text-green-400 bg-green-500/10 border-green-500/30' },
   { value: 'refusee', label: 'Refusée', color: 'text-red-400 bg-red-500/10 border-red-500/30' },
-  { value: 'sans_reponse', label: 'Sans réponse', color: 'text-[#8b949e] bg-[#8b949e]/10 border-[#8b949e]/30' },
+  { value: 'sans_reponse', label: 'Sans réponse', color: 'text-[#4b5d70] bg-[#4b5d70]/10 border-[#4b5d70]/30' },
 ];
 
 const CANDIDATURE_INITIAL = {
@@ -62,17 +62,17 @@ const ECHEANCE_INITIAL = { titre: '', date: '', promotion: '' };
 const DOCUMENT_INITIAL = { titre: '', description: '', categorie: 'autre', url: '', ordre: 0 };
 
 const CATEGORIES_DOCUMENTS = [
-  { value: 'cv', label: 'CV', icon: '👤', badgeColor: 'bg-[#9d95e8]/10 text-[#9d95e8] border-[#9d95e8]/30' },
-  { value: 'lettre_motivation', label: 'Lettre de motivation', icon: '✉️', badgeColor: 'bg-[#00b4d8]/10 text-[#00b4d8] border-[#00b4d8]/30' },
-  { value: 'lettre_acceptation', label: "Lettre d'acceptation", icon: '📄', badgeColor: 'bg-[#e07b39]/10 text-[#e07b39] border-[#e07b39]/30' },
+  { value: 'cv', label: 'CV', icon: '👤', badgeColor: 'bg-[#6f63d0]/10 text-[#6f63d0] border-[#6f63d0]/30' },
+  { value: 'lettre_motivation', label: 'Lettre de motivation', icon: '✉️', badgeColor: 'bg-[#1b7f95]/10 text-[#1b7f95] border-[#1b7f95]/30' },
+  { value: 'lettre_acceptation', label: "Lettre d'acceptation", icon: '📄', badgeColor: 'bg-[#c8621e]/10 text-[#c8621e] border-[#c8621e]/30' },
   { value: 'convention', label: 'Convention', icon: '📋', badgeColor: 'bg-green-500/10 text-green-400 border-green-500/30' },
-  { value: 'guide_rapport', label: 'Guide du rapport', icon: '📘', badgeColor: 'bg-[#9d95e8]/10 text-[#9d95e8] border-[#9d95e8]/30' },
+  { value: 'guide_rapport', label: 'Guide du rapport', icon: '📘', badgeColor: 'bg-[#6f63d0]/10 text-[#6f63d0] border-[#6f63d0]/30' },
   { value: 'grille_evaluation', label: 'Grille évaluation tuteur', icon: '📊', badgeColor: 'bg-green-500/10 text-green-400 border-green-500/30' },
-  { value: 'grille_u52', label: 'Grille U52', icon: '🎓', badgeColor: 'bg-[#00b4d8]/10 text-[#00b4d8] border-[#00b4d8]/30' },
-  { value: 'exemple_rapport', label: 'Exemple de rapport', icon: '📝', badgeColor: 'bg-[#e07b39]/10 text-[#e07b39] border-[#e07b39]/30' },
-  { value: 'exemple_diaporama', label: 'Exemple de diaporama', icon: '🖥️', badgeColor: 'bg-[#9d95e8]/10 text-[#9d95e8] border-[#9d95e8]/30' },
-  { value: 'anglais', label: 'Document en anglais', icon: '🇬🇧', badgeColor: 'bg-[#00b4d8]/10 text-[#00b4d8] border-[#00b4d8]/30' },
-  { value: 'autre', label: 'Autre', icon: '📁', badgeColor: 'bg-[#8b949e]/10 text-[#8b949e] border-[#8b949e]/30' },
+  { value: 'grille_u52', label: 'Grille U52', icon: '🎓', badgeColor: 'bg-[#1b7f95]/10 text-[#1b7f95] border-[#1b7f95]/30' },
+  { value: 'exemple_rapport', label: 'Exemple de rapport', icon: '📝', badgeColor: 'bg-[#c8621e]/10 text-[#c8621e] border-[#c8621e]/30' },
+  { value: 'exemple_diaporama', label: 'Exemple de diaporama', icon: '🖥️', badgeColor: 'bg-[#6f63d0]/10 text-[#6f63d0] border-[#6f63d0]/30' },
+  { value: 'anglais', label: 'Document en anglais', icon: '🇬🇧', badgeColor: 'bg-[#1b7f95]/10 text-[#1b7f95] border-[#1b7f95]/30' },
+  { value: 'autre', label: 'Autre', icon: '📁', badgeColor: 'bg-[#4b5d70]/10 text-[#4b5d70] border-[#4b5d70]/30' },
 ];
 
 function categorieInfo(value) {
@@ -106,8 +106,8 @@ export default function DashboardStagesPage() {
 
   if (loading || !userData) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -189,31 +189,31 @@ function VueEtudiant({ user, userData }) {
   const etapeLabel = ETAPES_PROGRESSION[etapeIndex]?.label || ETAPES_PROGRESSION[0].label;
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-6xl mx-auto px-4 md:px-10 py-8 md:py-12">
 
         <div className="mb-8">
           <h1 className="text-xl md:text-2xl font-medium mb-1">
-            Bonjour, <span className="text-[#00b4d8]">{prenom}</span> 👋
+            Bonjour, <span className="text-[#1b7f95]">{prenom}</span> 👋
           </h1>
-          <p className="text-[#8b949e] text-sm">
+          <p className="text-[#4b5d70] text-sm">
             Retrouvez ici tous les outils nécessaires pour trouver et suivre votre stage
             {promotionLabel ? ` — ${promotionLabel}` : ''}.
           </p>
         </div>
 
-        <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6 mb-8">
+        <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6 mb-8">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
-            <h2 className="text-sm font-semibold text-[#e6edf3]">Mon stage</h2>
+            <h2 className="text-sm font-semibold text-[#0f2c4c]">Mon stage</h2>
             {!chargementSuivi && (
-              <span className="text-xs bg-[#00b4d8]/10 text-[#00b4d8] border border-[#00b4d8]/30 px-2.5 py-1 rounded">
+              <span className="text-xs bg-[#1b7f95]/10 text-[#1b7f95] border border-[#1b7f95]/30 px-2.5 py-1 rounded">
                 {etapeLabel}
               </span>
             )}
           </div>
 
           {chargementSuivi ? (
-            <p className="text-xs text-[#8b949e]">Chargement...</p>
+            <p className="text-xs text-[#4b5d70]">Chargement...</p>
           ) : (
             <>
               <div className="flex flex-col gap-2 mb-6">
@@ -224,11 +224,11 @@ function VueEtudiant({ user, userData }) {
                     <div key={e.key} className="flex items-center gap-3">
                       <div
                         className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-[10px] font-bold border
-                          ${fait ? 'bg-[#00b4d8] border-[#00b4d8] text-[#0d1117]' : actuel ? 'border-[#00b4d8] text-[#00b4d8]' : 'border-[#21262d] text-[#8b949e]'}`}
+                          ${fait ? 'bg-[#1b7f95] border-[#1b7f95] text-white' : actuel ? 'border-[#1b7f95] text-[#1b7f95]' : 'border-[#d3dce5] text-[#4b5d70]'}`}
                       >
                         {fait ? '✓' : i + 1}
                       </div>
-                      <span className={`text-xs ${actuel ? 'text-[#e6edf3] font-medium' : fait ? 'text-[#8b949e]' : 'text-[#8b949e]/60'}`}>
+                      <span className={`text-xs ${actuel ? 'text-[#0f2c4c] font-medium' : fait ? 'text-[#4b5d70]' : 'text-[#4b5d70]/60'}`}>
                         {e.label}
                       </span>
                     </div>
@@ -237,14 +237,14 @@ function VueEtudiant({ user, userData }) {
               </div>
 
               {suivi ? (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#21262d]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#d3dce5]">
                   <InfoMini label="Entreprise" value={suivi.entrepriseNom || '—'} />
                   <InfoMini label="Ville" value={suivi.ville || '—'} />
                   <InfoMini label="Tuteur" value={suivi.tuteur || '—'} />
                   <InfoMini label="Convention" value={suivi.conventionSignee ? 'Signée' : 'En attente'} />
                 </div>
               ) : (
-                <p className="text-xs text-[#8b949e] pt-4 border-t border-[#21262d]">
+                <p className="text-xs text-[#4b5d70] pt-4 border-t border-[#d3dce5]">
                   Aucune information de suivi enregistrée pour le moment. Votre professeur mettra à jour cette
                   progression une fois votre entreprise trouvée.
                 </p>
@@ -264,13 +264,13 @@ function VueEtudiant({ user, userData }) {
           chargement={chargementCandidatures}
         />
 
-        <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6 mb-8">
-          <h2 className="text-sm font-semibold text-[#e6edf3] mb-1">Documents à télécharger</h2>
-          <p className="text-xs text-[#8b949e] mb-5">
+        <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6 mb-8">
+          <h2 className="text-sm font-semibold text-[#0f2c4c] mb-1">Documents à télécharger</h2>
+          <p className="text-xs text-[#4b5d70] mb-5">
             Tous les documents nécessaires pour préparer et valider votre stage.
           </p>
           {documents.length === 0 ? (
-            <p className="text-xs text-[#8b949e]">
+            <p className="text-xs text-[#4b5d70]">
               Aucun document n'a encore été ajouté par vos professeurs. Revenez plus tard.
             </p>
           ) : (
@@ -278,17 +278,17 @@ function VueEtudiant({ user, userData }) {
               {documents.map((d) => {
                 const cat = categorieInfo(d.categorie);
                 return (
-                  <div key={d.id} className="bg-[#0d1117] border border-[#21262d] rounded-xl p-4 hover:border-[#00b4d8]/40 transition-colors">
+                  <div key={d.id} className="bg-[#e8eef4] border border-[#d3dce5] rounded-xl p-4 hover:border-[#1b7f95]/40 transition-colors">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-3 min-w-0">
                         <div className="text-2xl flex-shrink-0">{cat.icon}</div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 mb-1 flex-wrap">
-                            <h3 className="text-sm font-semibold text-[#e6edf3]">{d.titre}</h3>
+                            <h3 className="text-sm font-semibold text-[#0f2c4c]">{d.titre}</h3>
                             <span className={`text-[10px] px-2 py-0.5 rounded border ${cat.badgeColor}`}>{cat.label}</span>
                           </div>
                           {d.description && (
-                            <p className="text-xs text-[#8b949e] leading-relaxed">{d.description}</p>
+                            <p className="text-xs text-[#4b5d70] leading-relaxed">{d.description}</p>
                           )}
                         </div>
                       </div>
@@ -296,7 +296,7 @@ function VueEtudiant({ user, userData }) {
                         href={d.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-shrink-0 bg-[#161b22] border border-[#21262d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#8b949e] text-xs px-3 py-2 rounded-lg transition-colors"
+                        className="flex-shrink-0 bg-[#ffffff] border border-[#d3dce5] text-[#4b5d70] hover:text-[#0f2c4c] hover:border-[#4b5d70] text-xs px-3 py-2 rounded-lg transition-colors"
                       >
                         Télécharger
                       </a>
@@ -308,16 +308,16 @@ function VueEtudiant({ user, userData }) {
           )}
         </section>
 
-        <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6">
-          <h2 className="text-sm font-semibold text-[#e6edf3] mb-4">Calendrier</h2>
+        <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6">
+          <h2 className="text-sm font-semibold text-[#0f2c4c] mb-4">Calendrier</h2>
           {echeances.length === 0 ? (
-            <p className="text-xs text-[#8b949e]">Aucune échéance publiée pour le moment.</p>
+            <p className="text-xs text-[#4b5d70]">Aucune échéance publiée pour le moment.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {echeances.map((e) => (
-                <div key={e.id} className="flex items-center gap-4 bg-[#0d1117] border border-[#21262d] rounded-lg px-4 py-3">
-                  <span className="text-xs font-mono text-[#00b4d8] whitespace-nowrap">{formatDate(e.date)}</span>
-                  <span className="text-xs text-[#e6edf3]">{e.titre}</span>
+                <div key={e.id} className="flex items-center gap-4 bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-4 py-3">
+                  <span className="text-xs font-mono text-[#1b7f95] whitespace-nowrap">{formatDate(e.date)}</span>
+                  <span className="text-xs text-[#0f2c4c]">{e.titre}</span>
                 </div>
               ))}
             </div>
@@ -332,8 +332,8 @@ function VueEtudiant({ user, userData }) {
 function InfoMini({ label, value }) {
   return (
     <div>
-      <p className="text-[10px] text-[#8b949e] uppercase tracking-wide mb-1">{label}</p>
-      <p className="text-xs text-[#e6edf3] truncate">{value}</p>
+      <p className="text-[10px] text-[#4b5d70] uppercase tracking-wide mb-1">{label}</p>
+      <p className="text-xs text-[#0f2c4c] truncate">{value}</p>
     </div>
   );
 }
@@ -433,21 +433,21 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
   };
 
   return (
-    <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6 mb-8">
+    <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6 mb-8">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
-        <h2 className="text-sm font-semibold text-[#e6edf3]">Mes candidatures</h2>
+        <h2 className="text-sm font-semibold text-[#0f2c4c]">Mes candidatures</h2>
         <button
           onClick={ouvrirAjout}
-          className="bg-[#00b4d8] text-[#0d1117] font-semibold text-xs px-4 py-2 rounded-lg hover:bg-[#0099bb] transition-colors"
+          className="bg-[#1b7f95] text-white font-semibold text-xs px-4 py-2 rounded-lg hover:bg-[#15697b] transition-colors"
         >
           + Ajouter une candidature
         </button>
       </div>
 
       {chargement ? (
-        <p className="text-xs text-[#8b949e]">Chargement...</p>
+        <p className="text-xs text-[#4b5d70]">Chargement...</p>
       ) : candidatures.length === 0 ? (
-        <p className="text-xs text-[#8b949e]">
+        <p className="text-xs text-[#4b5d70]">
           Aucune candidature enregistrée. Ajoutez votre première candidature pour commencer votre suivi.
         </p>
       ) : (
@@ -455,33 +455,33 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
           {candidatures.map((c) => {
             const info = statutInfo(c.statut);
             return (
-              <div key={c.id} className="bg-[#0d1117] border border-[#21262d] rounded-lg p-4">
+              <div key={c.id} className="bg-[#e8eef4] border border-[#d3dce5] rounded-lg p-4">
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <h3 className="text-sm font-medium text-[#e6edf3]">{c.entrepriseNom}</h3>
+                  <h3 className="text-sm font-medium text-[#0f2c4c]">{c.entrepriseNom}</h3>
                   <span className={`text-[10px] px-2 py-0.5 rounded border whitespace-nowrap ${info.color}`}>
                     {info.label}
                   </span>
                 </div>
-                {c.poste && <p className="text-xs text-[#8b949e] mb-1">{c.poste}</p>}
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-[#8b949e] mb-2">
+                {c.poste && <p className="text-xs text-[#4b5d70] mb-1">{c.poste}</p>}
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-[#4b5d70] mb-2">
                   <span>Envoyée : {formatDate(c.dateEnvoi)}</span>
                   {c.dateRelance && <span>Relance : {formatDate(c.dateRelance)}</span>}
                   {c.contact && <span>Contact : {c.contact}</span>}
                 </div>
-                {c.notes && <p className="text-xs text-[#8b949e] italic mb-3">{c.notes}</p>}
+                {c.notes && <p className="text-xs text-[#4b5d70] italic mb-3">{c.notes}</p>}
 
-                <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-[#21262d]">
+                <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-[#d3dce5]">
                   {c.statut === 'relance' && (
                     <button
                       onClick={() => marquerRelancee(c)}
-                      className="text-[10px] bg-[#e07b39]/10 text-[#e07b39] border border-[#e07b39]/30 px-2.5 py-1 rounded-md hover:bg-[#e07b39]/20 transition-colors"
+                      className="text-[10px] bg-[#c8621e]/10 text-[#c8621e] border border-[#c8621e]/30 px-2.5 py-1 rounded-md hover:bg-[#c8621e]/20 transition-colors"
                     >
                       Marquer comme relancée
                     </button>
                   )}
                   <button
                     onClick={() => ouvrirEdition(c)}
-                    className="text-[10px] bg-[#161b22] border border-[#21262d] text-[#8b949e] hover:text-[#00b4d8] hover:border-[#00b4d8]/40 px-2.5 py-1 rounded-md transition-colors"
+                    className="text-[10px] bg-[#ffffff] border border-[#d3dce5] text-[#4b5d70] hover:text-[#1b7f95] hover:border-[#1b7f95]/40 px-2.5 py-1 rounded-md transition-colors"
                   >
                     Modifier
                   </button>
@@ -496,7 +496,7 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
                       </button>
                       <button
                         onClick={() => setConfirmSuppressionId(null)}
-                        className="text-[10px] border border-[#21262d] text-[#8b949e] px-2.5 py-1 rounded-md hover:border-[#8b949e] transition-colors"
+                        className="text-[10px] border border-[#d3dce5] text-[#4b5d70] px-2.5 py-1 rounded-md hover:border-[#4b5d70] transition-colors"
                       >
                         Non
                       </button>
@@ -504,7 +504,7 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
                   ) : (
                     <button
                       onClick={() => setConfirmSuppressionId(c.id)}
-                      className="text-[10px] bg-[#161b22] border border-[#21262d] text-[#8b949e] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1 rounded-md transition-colors"
+                      className="text-[10px] bg-[#ffffff] border border-[#d3dce5] text-[#4b5d70] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1 rounded-md transition-colors"
                     >
                       Supprimer
                     </button>
@@ -518,71 +518,71 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
 
       {modalOuvert && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d] sticky top-0 bg-[#161b22] z-10">
-              <h3 className="text-base font-semibold text-[#e6edf3]">
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3dce5] sticky top-0 bg-[#ffffff] z-10">
+              <h3 className="text-base font-semibold text-[#0f2c4c]">
                 {enEdition ? 'Modifier la candidature' : 'Ajouter une candidature'}
               </h3>
-              <button onClick={fermerModal} className="text-[#8b949e] hover:text-[#e6edf3] text-xl leading-none">×</button>
+              <button onClick={fermerModal} className="text-[#4b5d70] hover:text-[#0f2c4c] text-xl leading-none">×</button>
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Entreprise *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Entreprise *</label>
                 <input
                   required
                   value={form.entrepriseNom}
                   onChange={(e) => updateForm('entrepriseNom', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Poste / type de stage</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Poste / type de stage</label>
                 <input
                   value={form.poste}
                   onChange={(e) => updateForm('poste', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Contact utilisé</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Contact utilisé</label>
                 <input
                   value={form.contact}
                   onChange={(e) => updateForm('contact', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="Email ou téléphone"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Date d'envoi</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Date d'envoi</label>
                   <input
                     type="date"
                     value={form.dateEnvoi}
                     onChange={(e) => updateForm('dateEnvoi', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Date de relance</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Date de relance</label>
                   <input
                     type="date"
                     value={form.dateRelance}
                     onChange={(e) => updateForm('dateRelance', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Statut</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Statut</label>
                 <select
                   value={form.statut}
                   onChange={(e) => updateForm('statut', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 >
                   {STATUTS_CANDIDATURE.map((s) => (
                     <option key={s.value} value={s.value}>{s.label}</option>
@@ -591,12 +591,12 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Notes personnelles</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Notes personnelles</label>
                 <textarea
                   value={form.notes}
                   onChange={(e) => updateForm('notes', e.target.value)}
                   rows={3}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8] resize-none"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] resize-none"
                 />
               </div>
 
@@ -604,14 +604,14 @@ function SectionCandidatures({ uid, userData, candidatures, chargement }) {
                 <button
                   type="button"
                   onClick={fermerModal}
-                  className="flex-1 border border-[#21262d] text-[#8b949e] text-sm py-2.5 rounded-lg hover:border-[#8b949e] transition-colors"
+                  className="flex-1 border border-[#d3dce5] text-[#4b5d70] text-sm py-2.5 rounded-lg hover:border-[#4b5d70] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={envoi}
-                  className="flex-1 bg-[#00b4d8] text-[#0d1117] font-semibold text-sm py-2.5 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50"
+                  className="flex-1 bg-[#1b7f95] text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50"
                 >
                   {envoi ? 'Enregistrement...' : enEdition ? 'Mettre à jour' : 'Enregistrer'}
                 </button>
@@ -723,23 +723,23 @@ function VueProfesseur({ userData }) {
   }, [etudiants, etudiantsAvecSuivi, entreprises, propositions]);
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-6xl mx-auto px-4 md:px-10 py-8 md:py-12">
 
         <div className="mb-8">
           <h1 className="text-xl md:text-2xl font-medium mb-1">Suivi des stages</h1>
-          <p className="text-[#8b949e] text-sm">Tableau de bord de gestion des stages BTS CPI.</p>
+          <p className="text-[#4b5d70] text-sm">Tableau de bord de gestion des stages BTS CPI.</p>
         </div>
 
         {/* ── STATS ── */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           <StatCard label="Étudiants" value={stats.total} />
           <StatCard label="Stage trouvé" value={stats.ontTrouve} color="text-green-400" />
-          <StatCard label="En recherche" value={stats.enRecherche} color="text-[#e07b39]" />
-          <StatCard label="Conventions signées" value={stats.conventionsSignees} color="text-[#00b4d8]" />
-          <StatCard label="Conventions en attente" value={stats.conventionsEnAttente} color="text-[#e07b39]" />
+          <StatCard label="En recherche" value={stats.enRecherche} color="text-[#c8621e]" />
+          <StatCard label="Conventions signées" value={stats.conventionsSignees} color="text-[#1b7f95]" />
+          <StatCard label="Conventions en attente" value={stats.conventionsEnAttente} color="text-[#c8621e]" />
           <StatCard label="Entreprises référencées" value={stats.nombreEntreprises} />
-          <StatCard label="Propositions à valider" value={stats.propositionsAValider} color={stats.propositionsAValider > 0 ? 'text-[#9d95e8]' : undefined} />
+          <StatCard label="Propositions à valider" value={stats.propositionsAValider} color={stats.propositionsAValider > 0 ? 'text-[#6f63d0]' : undefined} />
           <StatCard label="Rapports déposés" value={stats.rapportsDeposes} />
         </div>
 
@@ -773,9 +773,9 @@ function VueProfesseur({ userData }) {
 
 function StatCard({ label, value, color }) {
   return (
-    <div className="bg-[#1a1f27] border border-[#21262d] rounded-xl p-4">
-      <p className={`text-2xl font-bold ${color || 'text-[#e6edf3]'}`}>{value}</p>
-      <p className="text-[10px] text-[#8b949e] uppercase tracking-wide mt-1">{label}</p>
+    <div className="bg-[#1a1f27] border border-[#d3dce5] rounded-xl p-4">
+      <p className={`text-2xl font-bold ${color || 'text-[#0f2c4c]'}`}>{value}</p>
+      <p className="text-[10px] text-[#4b5d70] uppercase tracking-wide mt-1">{label}</p>
     </div>
   );
 }
@@ -834,20 +834,20 @@ function SectionPropositions({ propositions, userData }) {
   };
 
   return (
-    <section className="bg-[#161b22] border border-[#9d95e8]/30 rounded-xl p-5 md:p-6 mb-8">
-      <h2 className="text-sm font-semibold text-[#e6edf3] mb-4">
+    <section className="bg-[#ffffff] border border-[#6f63d0]/30 rounded-xl p-5 md:p-6 mb-8">
+      <h2 className="text-sm font-semibold text-[#0f2c4c] mb-4">
         Propositions d'entreprises à valider
-        <span className="ml-2 text-xs bg-[#9d95e8]/10 text-[#9d95e8] border border-[#9d95e8]/30 px-2 py-0.5 rounded">
+        <span className="ml-2 text-xs bg-[#6f63d0]/10 text-[#6f63d0] border border-[#6f63d0]/30 px-2 py-0.5 rounded">
           {propositions.length}
         </span>
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {propositions.map((p) => (
-          <div key={p.id} className="bg-[#0d1117] border border-[#21262d] rounded-lg p-4">
-            <h3 className="text-sm font-medium text-[#e6edf3] mb-1">{p.nom}</h3>
-            <p className="text-xs text-[#8b949e] mb-1">{p.adresse}</p>
-            <p className="text-xs text-[#8b949e] mb-2">{p.secteur}</p>
-            <p className="text-[10px] text-[#8b949e] mb-3">Proposée par {p.proposeParNom || '—'}</p>
+          <div key={p.id} className="bg-[#e8eef4] border border-[#d3dce5] rounded-lg p-4">
+            <h3 className="text-sm font-medium text-[#0f2c4c] mb-1">{p.nom}</h3>
+            <p className="text-xs text-[#4b5d70] mb-1">{p.adresse}</p>
+            <p className="text-xs text-[#4b5d70] mb-2">{p.secteur}</p>
+            <p className="text-[10px] text-[#4b5d70] mb-3">Proposée par {p.proposeParNom || '—'}</p>
             {erreurs[p.id] && <p className="text-[10px] text-red-400 mb-2">{erreurs[p.id]}</p>}
             <div className="flex gap-2">
               <button
@@ -968,20 +968,20 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
   }, [etudiants, rechercheTexte, promotionFiltre, statutFiltre, conventionFiltre]);
 
   return (
-    <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6 mb-8">
-      <h2 className="text-sm font-semibold text-[#e6edf3] mb-4">Suivi des étudiants</h2>
+    <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6 mb-8">
+      <h2 className="text-sm font-semibold text-[#0f2c4c] mb-4">Suivi des étudiants</h2>
 
       <div className="flex flex-wrap gap-3 mb-4">
         <input
           value={rechercheTexte}
           onChange={(e) => setRechercheTexte(e.target.value)}
           placeholder="Rechercher un étudiant, une entreprise, une ville..."
-          className="flex-1 min-w-[200px] bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+          className="flex-1 min-w-[200px] bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
         />
         <select
           value={promotionFiltre}
           onChange={(e) => setPromotionFiltre(e.target.value)}
-          className="bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+          className="bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
         >
           <option value="Toutes">Toutes promotions</option>
           <option value="1ere">1ère année</option>
@@ -990,7 +990,7 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
         <select
           value={statutFiltre}
           onChange={(e) => setStatutFiltre(e.target.value)}
-          className="bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+          className="bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
         >
           <option value="Tous">Tous statuts</option>
           {ETAPES_PROGRESSION.map((e) => (
@@ -1000,7 +1000,7 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
         <select
           value={conventionFiltre}
           onChange={(e) => setConventionFiltre(e.target.value)}
-          className="bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-xs text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+          className="bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-xs text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
         >
           <option value="Toutes">Convention : toutes</option>
           <option value="Signée">Signée</option>
@@ -1009,12 +1009,12 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
       </div>
 
       {chargement ? (
-        <p className="text-xs text-[#8b949e]">Chargement...</p>
+        <p className="text-xs text-[#4b5d70]">Chargement...</p>
       ) : (
-        <div className="overflow-x-auto border border-[#21262d] rounded-xl">
+        <div className="overflow-x-auto border border-[#d3dce5] rounded-xl">
           <table className="w-full text-sm min-w-[860px]">
             <thead>
-              <tr className="bg-[#0d1117] text-[#8b949e] text-xs uppercase tracking-wide">
+              <tr className="bg-[#e8eef4] text-[#4b5d70] text-xs uppercase tracking-wide">
                 <th className="text-left px-4 py-3 font-medium">Étudiant</th>
                 <th className="text-left px-4 py-3 font-medium">Promotion</th>
                 <th className="text-left px-4 py-3 font-medium">Entreprise</th>
@@ -1028,30 +1028,30 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
             <tbody>
               {etudiantsFiltres.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-10 text-[#8b949e] text-sm">
+                  <td colSpan={8} className="text-center py-10 text-[#4b5d70] text-sm">
                     Aucun étudiant ne correspond à ces filtres.
                   </td>
                 </tr>
               ) : (
                 etudiantsFiltres.map((e) => (
-                  <tr key={e.id} className="border-t border-[#21262d] hover:bg-[#0d1117]/50 transition-colors">
-                    <td className="px-4 py-3 text-[#e6edf3] font-medium whitespace-nowrap">{e.prenom} {e.nom}</td>
-                    <td className="px-4 py-3 text-[#8b949e]">{e.promotion === '1ere' ? '1ère' : e.promotion === '2eme' ? '2ème' : '—'}</td>
-                    <td className="px-4 py-3 text-[#8b949e]">{e.suivi?.entrepriseNom || '—'}</td>
-                    <td className="px-4 py-3 text-[#8b949e]">{e.suivi?.ville || '—'}</td>
-                    <td className="px-4 py-3 text-[#8b949e] whitespace-nowrap">{etapeLabelFor(e.suivi?.etapeActuelle)}</td>
+                  <tr key={e.id} className="border-t border-[#d3dce5] hover:bg-[#e8eef4]/50 transition-colors">
+                    <td className="px-4 py-3 text-[#0f2c4c] font-medium whitespace-nowrap">{e.prenom} {e.nom}</td>
+                    <td className="px-4 py-3 text-[#4b5d70]">{e.promotion === '1ere' ? '1ère' : e.promotion === '2eme' ? '2ème' : '—'}</td>
+                    <td className="px-4 py-3 text-[#4b5d70]">{e.suivi?.entrepriseNom || '—'}</td>
+                    <td className="px-4 py-3 text-[#4b5d70]">{e.suivi?.ville || '—'}</td>
+                    <td className="px-4 py-3 text-[#4b5d70] whitespace-nowrap">{etapeLabelFor(e.suivi?.etapeActuelle)}</td>
                     <td className="px-4 py-3">
                       {e.suivi?.conventionSignee ? (
                         <span className="text-[10px] text-green-400 bg-green-500/10 border border-green-500/30 px-2 py-0.5 rounded">Signée</span>
                       ) : (
-                        <span className="text-[10px] text-[#8b949e] bg-[#8b949e]/10 border border-[#8b949e]/30 px-2 py-0.5 rounded">En attente</span>
+                        <span className="text-[10px] text-[#4b5d70] bg-[#4b5d70]/10 border border-[#4b5d70]/30 px-2 py-0.5 rounded">En attente</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-[#8b949e]">{e.suivi?.rapportDepose ? '✓' : '—'}</td>
+                    <td className="px-4 py-3 text-[#4b5d70]">{e.suivi?.rapportDepose ? '✓' : '—'}</td>
                     <td className="px-4 py-3 text-right">
                       <button
                         onClick={() => ouvrirEdition(e)}
-                        className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-[#00b4d8] hover:border-[#00b4d8]/40 px-2.5 py-1.5 rounded-md transition-colors"
+                        className="text-xs bg-[#e8eef4] border border-[#d3dce5] text-[#4b5d70] hover:text-[#1b7f95] hover:border-[#1b7f95]/40 px-2.5 py-1.5 rounded-md transition-colors"
                       >
                         Modifier
                       </button>
@@ -1066,21 +1066,21 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
 
       {modalOuvert && etudiantEnEdition && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d] sticky top-0 bg-[#161b22] z-10">
-              <h3 className="text-base font-semibold text-[#e6edf3]">
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3dce5] sticky top-0 bg-[#ffffff] z-10">
+              <h3 className="text-base font-semibold text-[#0f2c4c]">
                 Suivi de {etudiantEnEdition.prenom} {etudiantEnEdition.nom}
               </h3>
-              <button onClick={fermerModal} className="text-[#8b949e] hover:text-[#e6edf3] text-xl leading-none">×</button>
+              <button onClick={fermerModal} className="text-[#4b5d70] hover:text-[#0f2c4c] text-xl leading-none">×</button>
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Entreprise (base référencée)</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Entreprise (base référencée)</label>
                 <select
                   value={form.entrepriseId}
                   onChange={(e) => handleSelectEntreprise(e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 >
                   <option value="">— Aucune / saisie libre —</option>
                   {entreprises.map((ent) => (
@@ -1090,39 +1090,39 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Nom entreprise</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Nom entreprise</label>
                 <input
                   value={form.entrepriseNom}
                   onChange={(e) => updateForm('entrepriseNom', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Ville</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Ville</label>
                   <input
                     value={form.ville}
                     onChange={(e) => updateForm('ville', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Tuteur</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Tuteur</label>
                   <input
                     value={form.tuteur}
                     onChange={(e) => updateForm('tuteur', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Étape actuelle</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Étape actuelle</label>
                 <select
                   value={form.etapeActuelle}
                   onChange={(e) => updateForm('etapeActuelle', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 >
                   {ETAPES_PROGRESSION.map((e) => (
                     <option key={e.key} value={e.key}>{e.label}</option>
@@ -1132,41 +1132,41 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Date début stage</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Date début stage</label>
                   <input
                     type="date"
                     value={form.dateDebut}
                     onChange={(e) => updateForm('dateDebut', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-[#8b949e] block mb-1.5">Date fin stage</label>
+                  <label className="text-xs text-[#4b5d70] block mb-1.5">Date fin stage</label>
                   <input
                     type="date"
                     value={form.dateFin}
                     onChange={(e) => updateForm('dateFin', e.target.value)}
-                    className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                    className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   />
                 </div>
               </div>
 
               <div className="flex gap-6">
-                <label className="flex items-center gap-2 text-xs text-[#8b949e]">
+                <label className="flex items-center gap-2 text-xs text-[#4b5d70]">
                   <input
                     type="checkbox"
                     checked={form.conventionSignee}
                     onChange={(e) => updateForm('conventionSignee', e.target.checked)}
-                    className="accent-[#00b4d8]"
+                    className="accent-[#1b7f95]"
                   />
                   Convention signée
                 </label>
-                <label className="flex items-center gap-2 text-xs text-[#8b949e]">
+                <label className="flex items-center gap-2 text-xs text-[#4b5d70]">
                   <input
                     type="checkbox"
                     checked={form.rapportDepose}
                     onChange={(e) => updateForm('rapportDepose', e.target.checked)}
-                    className="accent-[#00b4d8]"
+                    className="accent-[#1b7f95]"
                   />
                   Rapport déposé
                 </label>
@@ -1176,14 +1176,14 @@ function SectionSuiviEtudiants({ etudiants, entreprises, chargement }) {
                 <button
                   type="button"
                   onClick={fermerModal}
-                  className="flex-1 border border-[#21262d] text-[#8b949e] text-sm py-2.5 rounded-lg hover:border-[#8b949e] transition-colors"
+                  className="flex-1 border border-[#d3dce5] text-[#4b5d70] text-sm py-2.5 rounded-lg hover:border-[#4b5d70] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={envoi}
-                  className="flex-1 bg-[#00b4d8] text-[#0d1117] font-semibold text-sm py-2.5 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50"
+                  className="flex-1 bg-[#1b7f95] text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50"
                 >
                   {envoi ? 'Enregistrement...' : 'Enregistrer'}
                 </button>
@@ -1242,28 +1242,28 @@ function SectionEcheances({ echeances }) {
   };
 
   return (
-    <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6 mb-8">
+    <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6 mb-8">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
-        <h2 className="text-sm font-semibold text-[#e6edf3]">Échéances</h2>
+        <h2 className="text-sm font-semibold text-[#0f2c4c]">Échéances</h2>
         <button
           onClick={ouvrirAjout}
-          className="bg-[#00b4d8] text-[#0d1117] font-semibold text-xs px-4 py-2 rounded-lg hover:bg-[#0099bb] transition-colors"
+          className="bg-[#1b7f95] text-white font-semibold text-xs px-4 py-2 rounded-lg hover:bg-[#15697b] transition-colors"
         >
           + Ajouter une échéance
         </button>
       </div>
 
       {echeances.length === 0 ? (
-        <p className="text-xs text-[#8b949e]">Aucune échéance publiée pour le moment.</p>
+        <p className="text-xs text-[#4b5d70]">Aucune échéance publiée pour le moment.</p>
       ) : (
         <div className="flex flex-col gap-2">
           {echeances.map((e) => (
-            <div key={e.id} className="flex items-center justify-between gap-4 bg-[#0d1117] border border-[#21262d] rounded-lg px-4 py-3">
+            <div key={e.id} className="flex items-center justify-between gap-4 bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-4 py-3">
               <div className="flex items-center gap-4">
-                <span className="text-xs font-mono text-[#00b4d8] whitespace-nowrap">{formatDate(e.date)}</span>
-                <span className="text-xs text-[#e6edf3]">{e.titre}</span>
+                <span className="text-xs font-mono text-[#1b7f95] whitespace-nowrap">{formatDate(e.date)}</span>
+                <span className="text-xs text-[#0f2c4c]">{e.titre}</span>
                 {e.promotion && (
-                  <span className="text-[10px] text-[#8b949e] bg-[#8b949e]/10 border border-[#8b949e]/30 px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-[#4b5d70] bg-[#4b5d70]/10 border border-[#4b5d70]/30 px-2 py-0.5 rounded">
                     {e.promotion === '1ere' ? '1ère année' : '2ème année'}
                   </span>
                 )}
@@ -1278,7 +1278,7 @@ function SectionEcheances({ echeances }) {
                   </button>
                   <button
                     onClick={() => setConfirmSuppressionId(null)}
-                    className="text-[10px] border border-[#21262d] text-[#8b949e] px-2.5 py-1 rounded-md hover:border-[#8b949e] transition-colors"
+                    className="text-[10px] border border-[#d3dce5] text-[#4b5d70] px-2.5 py-1 rounded-md hover:border-[#4b5d70] transition-colors"
                   >
                     Annuler
                   </button>
@@ -1286,7 +1286,7 @@ function SectionEcheances({ echeances }) {
               ) : (
                 <button
                   onClick={() => setConfirmSuppressionId(e.id)}
-                  className="text-[10px] bg-[#161b22] border border-[#21262d] text-[#8b949e] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1 rounded-md transition-colors"
+                  className="text-[10px] bg-[#ffffff] border border-[#d3dce5] text-[#4b5d70] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1 rounded-md transition-colors"
                 >
                   Supprimer
                 </button>
@@ -1298,38 +1298,38 @@ function SectionEcheances({ echeances }) {
 
       {modalOuvert && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl w-full max-w-md">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d]">
-              <h3 className="text-base font-semibold text-[#e6edf3]">Ajouter une échéance</h3>
-              <button onClick={() => setModalOuvert(false)} className="text-[#8b949e] hover:text-[#e6edf3] text-xl leading-none">×</button>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl w-full max-w-md">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3dce5]">
+              <h3 className="text-base font-semibold text-[#0f2c4c]">Ajouter une échéance</h3>
+              <button onClick={() => setModalOuvert(false)} className="text-[#4b5d70] hover:text-[#0f2c4c] text-xl leading-none">×</button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Titre *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Titre *</label>
                 <input
                   required
                   value={form.titre}
                   onChange={(e) => updateForm('titre', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="Ex : Date limite pour trouver une entreprise"
                 />
               </div>
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Date *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Date *</label>
                 <input
                   required
                   type="date"
                   value={form.date}
                   onChange={(e) => updateForm('date', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 />
               </div>
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Promotion concernée</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Promotion concernée</label>
                 <select
                   value={form.promotion}
                   onChange={(e) => updateForm('promotion', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 >
                   <option value="">Toutes les promotions</option>
                   <option value="1ere">1ère année</option>
@@ -1340,14 +1340,14 @@ function SectionEcheances({ echeances }) {
                 <button
                   type="button"
                   onClick={() => setModalOuvert(false)}
-                  className="flex-1 border border-[#21262d] text-[#8b949e] text-sm py-2.5 rounded-lg hover:border-[#8b949e] transition-colors"
+                  className="flex-1 border border-[#d3dce5] text-[#4b5d70] text-sm py-2.5 rounded-lg hover:border-[#4b5d70] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={envoi}
-                  className="flex-1 bg-[#00b4d8] text-[#0d1117] font-semibold text-sm py-2.5 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50"
+                  className="flex-1 bg-[#1b7f95] text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50"
                 >
                   {envoi ? 'Enregistrement...' : 'Enregistrer'}
                 </button>
@@ -1442,27 +1442,27 @@ function SectionDocumentsProf({ documents }) {
   );
 
   return (
-    <section className="bg-[#161b22] border border-[#21262d] rounded-xl p-5 md:p-6 mb-8">
+    <section className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-5 md:p-6 mb-8">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
-        <h2 className="text-sm font-semibold text-[#e6edf3]">Documents (espace étudiant)</h2>
+        <h2 className="text-sm font-semibold text-[#0f2c4c]">Documents (espace étudiant)</h2>
         <button
           onClick={ouvrirAjout}
-          className="bg-[#00b4d8] text-[#0d1117] font-semibold text-xs px-4 py-2 rounded-lg hover:bg-[#0099bb] transition-colors"
+          className="bg-[#1b7f95] text-white font-semibold text-xs px-4 py-2 rounded-lg hover:bg-[#15697b] transition-colors"
         >
           + Ajouter un document
         </button>
       </div>
 
       {documentsTries.length === 0 ? (
-        <p className="text-xs text-[#8b949e]">
+        <p className="text-xs text-[#4b5d70]">
           Aucun document ajouté. Les étudiants voient ici la bibliothèque officielle des ressources de stage (CV,
           lettre de motivation, convention, grille d'évaluation, exemples de rapport...).
         </p>
       ) : (
-        <div className="overflow-x-auto border border-[#21262d] rounded-xl">
+        <div className="overflow-x-auto border border-[#d3dce5] rounded-xl">
           <table className="w-full text-sm min-w-[720px]">
             <thead>
-              <tr className="bg-[#0d1117] text-[#8b949e] text-xs uppercase tracking-wide">
+              <tr className="bg-[#e8eef4] text-[#4b5d70] text-xs uppercase tracking-wide">
                 <th className="text-left px-4 py-3 font-medium">Titre</th>
                 <th className="text-left px-4 py-3 font-medium">Catégorie</th>
                 <th className="text-left px-4 py-3 font-medium">Ordre</th>
@@ -1473,14 +1473,14 @@ function SectionDocumentsProf({ documents }) {
               {documentsTries.map((d) => {
                 const cat = categorieInfo(d.categorie);
                 return (
-                  <tr key={d.id} className="border-t border-[#21262d] hover:bg-[#0d1117]/50 transition-colors">
-                    <td className="px-4 py-3 text-[#e6edf3] font-medium">{d.titre}</td>
+                  <tr key={d.id} className="border-t border-[#d3dce5] hover:bg-[#e8eef4]/50 transition-colors">
+                    <td className="px-4 py-3 text-[#0f2c4c] font-medium">{d.titre}</td>
                     <td className="px-4 py-3">
                       <span className={`text-[10px] px-2 py-0.5 rounded border ${cat.badgeColor}`}>
                         {cat.icon} {cat.label}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[#8b949e]">{d.ordre || 0}</td>
+                    <td className="px-4 py-3 text-[#4b5d70]">{d.ordre || 0}</td>
                     <td className="px-4 py-3">
                       {confirmSuppressionId === d.id ? (
                         <div className="flex items-center justify-end gap-2">
@@ -1492,7 +1492,7 @@ function SectionDocumentsProf({ documents }) {
                           </button>
                           <button
                             onClick={() => setConfirmSuppressionId(null)}
-                            className="text-xs border border-[#21262d] text-[#8b949e] px-2.5 py-1 rounded-md hover:border-[#8b949e] transition-colors"
+                            className="text-xs border border-[#d3dce5] text-[#4b5d70] px-2.5 py-1 rounded-md hover:border-[#4b5d70] transition-colors"
                           >
                             Annuler
                           </button>
@@ -1501,14 +1501,14 @@ function SectionDocumentsProf({ documents }) {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => ouvrirEdition(d)}
-                            className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-[#00b4d8] hover:border-[#00b4d8]/40 px-2.5 py-1.5 rounded-md transition-colors"
+                            className="text-xs bg-[#e8eef4] border border-[#d3dce5] text-[#4b5d70] hover:text-[#1b7f95] hover:border-[#1b7f95]/40 px-2.5 py-1.5 rounded-md transition-colors"
                             title="Modifier"
                           >
                             ✏️
                           </button>
                           <button
                             onClick={() => setConfirmSuppressionId(d.id)}
-                            className="text-xs bg-[#0d1117] border border-[#21262d] text-[#8b949e] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1.5 rounded-md transition-colors"
+                            className="text-xs bg-[#e8eef4] border border-[#d3dce5] text-[#4b5d70] hover:text-red-400 hover:border-red-500/40 px-2.5 py-1.5 rounded-md transition-colors"
                             title="Supprimer"
                           >
                             🗑️
@@ -1526,31 +1526,31 @@ function SectionDocumentsProf({ documents }) {
 
       {modalOuvert && (
         <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#161b22] border border-[#21262d] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#21262d] sticky top-0 bg-[#161b22] z-10">
-              <h3 className="text-base font-semibold text-[#e6edf3]">
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#d3dce5] sticky top-0 bg-[#ffffff] z-10">
+              <h3 className="text-base font-semibold text-[#0f2c4c]">
                 {enEdition ? 'Modifier le document' : 'Ajouter un document'}
               </h3>
-              <button onClick={fermerModal} className="text-[#8b949e] hover:text-[#e6edf3] text-xl leading-none">×</button>
+              <button onClick={fermerModal} className="text-[#4b5d70] hover:text-[#0f2c4c] text-xl leading-none">×</button>
             </div>
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Titre *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Titre *</label>
                 <input
                   required
                   value={form.titre}
                   onChange={(e) => updateForm('titre', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="Ex : Convention de stage vierge"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Catégorie</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Catégorie</label>
                 <select
                   value={form.categorie}
                   onChange={(e) => updateForm('categorie', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                 >
                   {CATEGORIES_DOCUMENTS.map((c) => (
                     <option key={c.value} value={c.value}>{c.icon} {c.label}</option>
@@ -1559,37 +1559,37 @@ function SectionDocumentsProf({ documents }) {
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Description</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Description</label>
                 <textarea
                   value={form.description}
                   onChange={(e) => updateForm('description', e.target.value)}
                   rows={2}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8] resize-none"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] resize-none"
                   placeholder="Courte description affichée sous le titre"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Lien du document *</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Lien du document *</label>
                 <input
                   required
                   value={form.url}
                   onChange={(e) => updateForm('url', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="Lien Google Drive (comme pour tes PDF ailleurs sur le site)"
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#8b949e] block mb-1.5">Ordre d'affichage</label>
+                <label className="text-xs text-[#4b5d70] block mb-1.5">Ordre d'affichage</label>
                 <input
                   type="number"
                   value={form.ordre}
                   onChange={(e) => updateForm('ordre', e.target.value)}
-                  className="w-full bg-[#0d1117] border border-[#21262d] rounded-lg px-3 py-2 text-sm text-[#e6edf3] focus:outline-none focus:border-[#00b4d8]"
+                  className="w-full bg-[#e8eef4] border border-[#d3dce5] rounded-lg px-3 py-2 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95]"
                   placeholder="0"
                 />
-                <p className="text-[10px] text-[#8b949e] mt-1.5">
+                <p className="text-[10px] text-[#4b5d70] mt-1.5">
                   Plus petit = affiché en premier dans sa catégorie. Laisser à 0 si l'ordre n'a pas d'importance.
                 </p>
               </div>
@@ -1598,14 +1598,14 @@ function SectionDocumentsProf({ documents }) {
                 <button
                   type="button"
                   onClick={fermerModal}
-                  className="flex-1 border border-[#21262d] text-[#8b949e] text-sm py-2.5 rounded-lg hover:border-[#8b949e] transition-colors"
+                  className="flex-1 border border-[#d3dce5] text-[#4b5d70] text-sm py-2.5 rounded-lg hover:border-[#4b5d70] transition-colors"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
                   disabled={envoi}
-                  className="flex-1 bg-[#00b4d8] text-[#0d1117] font-semibold text-sm py-2.5 rounded-lg hover:bg-[#0099bb] transition-colors disabled:opacity-50"
+                  className="flex-1 bg-[#1b7f95] text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-[#15697b] transition-colors disabled:opacity-50"
                 >
                   {envoi ? 'Enregistrement...' : enEdition ? 'Mettre à jour' : 'Enregistrer'}
                 </button>

@@ -29,7 +29,7 @@ function highlight(text, query) {
   const parts = String(text).split(new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"));
   return parts.map((part, i) =>
     part.toLowerCase() === query.toLowerCase()
-      ? <mark key={i} style={{ background: "rgba(31,107,235,0.32)", color: "var(--text-primary)", padding: "0 2px", borderRadius: 3 }}>{part}</mark>
+      ? <mark key={i} style={{ background: "rgba(27,127,149,0.32)", color: "var(--text-primary)", padding: "0 2px", borderRadius: 3 }}>{part}</mark>
       : part
   );
 }
@@ -62,32 +62,32 @@ const IconUpload    = () => <svg width="20" height="20" viewBox="0 0 24 24" fill
 
 // ── Données statiques (SVG pièces) ─────────────────────────
 const PIECES_SVG = {
-  "Roulement à billes": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="10"/><circle cx="30" cy="10" r="3" fill="#8b949e"/><circle cx="30" cy="50" r="3" fill="#8b949e"/><circle cx="10" cy="30" r="3" fill="#8b949e"/><circle cx="50" cy="30" r="3" fill="#8b949e"/><circle cx="16" cy="16" r="3" fill="#8b949e"/><circle cx="44" cy="44" r="3" fill="#8b949e"/><circle cx="44" cy="16" r="3" fill="#8b949e"/><circle cx="16" cy="44" r="3" fill="#8b949e"/></svg>,
-  "Vérin pneumatique": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><rect x="8" y="22" width="36" height="16" rx="3"/><rect x="44" y="26" width="10" height="8" rx="1.5"/><line x1="8" y1="30" x2="2" y2="30"/><rect x="18" y="18" width="16" height="24" rx="2" strokeDasharray="3 2"/></svg>,
-  "Guidage linéaire": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><rect x="4" y="26" width="52" height="8" rx="2"/><rect x="18" y="20" width="24" height="20" rx="3"/><circle cx="22" cy="30" r="3"/><circle cx="30" cy="30" r="3"/><circle cx="38" cy="30" r="3"/></svg>,
-  "Poulie trapézoïdale": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><circle cx="30" cy="30" r="22"/><circle cx="30" cy="30" r="14"/><circle cx="30" cy="30" r="4"/><line x1="30" y1="8" x2="30" y2="16"/><line x1="30" y1="44" x2="30" y2="52"/><line x1="8" y1="30" x2="16" y2="30"/><line x1="44" y1="30" x2="52" y2="30"/></svg>,
-  "Motoréducteur": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><rect x="6" y="18" width="28" height="24" rx="3"/><circle cx="20" cy="30" r="8"/><circle cx="20" cy="30" r="3"/><rect x="34" y="24" width="18" height="12" rx="2"/><line x1="52" y1="30" x2="58" y2="30"/></svg>,
-  "Vis hexagonale": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><polygon points="30,6 50,18 50,42 30,54 10,42 10,18"/><circle cx="30" cy="30" r="8"/><line x1="30" y1="42" x2="30" y2="58"/><rect x="26" y="42" width="8" height="16" rx="1"/></svg>,
-  "Engrenage droit": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><circle cx="30" cy="30" r="16"/><circle cx="30" cy="30" r="5"/>{[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;return <line key={a} x1={30+16*Math.cos(r)} y1={30+16*Math.sin(r)} x2={30+22*Math.cos(r)} y2={30+22*Math.sin(r)} strokeWidth="4" strokeLinecap="round"/>;})}</svg>,
-  "Chaîne à rouleaux": <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><rect x="4" y="24" width="10" height="12" rx="2"/><rect x="18" y="24" width="10" height="12" rx="2"/><rect x="32" y="24" width="10" height="12" rx="2"/><rect x="46" y="24" width="10" height="12" rx="2"/><line x1="14" y1="27" x2="18" y2="27"/><line x1="14" y1="33" x2="18" y2="33"/><line x1="28" y1="27" x2="32" y2="27"/><line x1="28" y1="33" x2="32" y2="33"/><line x1="42" y1="27" x2="46" y2="27"/><line x1="42" y1="33" x2="46" y2="33"/><circle cx="9" cy="30" r="2" fill="#8b949e"/><circle cx="23" cy="30" r="2" fill="#8b949e"/><circle cx="37" cy="30" r="2" fill="#8b949e"/><circle cx="51" cy="30" r="2" fill="#8b949e"/></svg>,
+  "Roulement à billes": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="10"/><circle cx="30" cy="10" r="3" fill="#4b5d70"/><circle cx="30" cy="50" r="3" fill="#4b5d70"/><circle cx="10" cy="30" r="3" fill="#4b5d70"/><circle cx="50" cy="30" r="3" fill="#4b5d70"/><circle cx="16" cy="16" r="3" fill="#4b5d70"/><circle cx="44" cy="44" r="3" fill="#4b5d70"/><circle cx="44" cy="16" r="3" fill="#4b5d70"/><circle cx="16" cy="44" r="3" fill="#4b5d70"/></svg>,
+  "Vérin pneumatique": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><rect x="8" y="22" width="36" height="16" rx="3"/><rect x="44" y="26" width="10" height="8" rx="1.5"/><line x1="8" y1="30" x2="2" y2="30"/><rect x="18" y="18" width="16" height="24" rx="2" strokeDasharray="3 2"/></svg>,
+  "Guidage linéaire": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><rect x="4" y="26" width="52" height="8" rx="2"/><rect x="18" y="20" width="24" height="20" rx="3"/><circle cx="22" cy="30" r="3"/><circle cx="30" cy="30" r="3"/><circle cx="38" cy="30" r="3"/></svg>,
+  "Poulie trapézoïdale": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><circle cx="30" cy="30" r="22"/><circle cx="30" cy="30" r="14"/><circle cx="30" cy="30" r="4"/><line x1="30" y1="8" x2="30" y2="16"/><line x1="30" y1="44" x2="30" y2="52"/><line x1="8" y1="30" x2="16" y2="30"/><line x1="44" y1="30" x2="52" y2="30"/></svg>,
+  "Motoréducteur": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><rect x="6" y="18" width="28" height="24" rx="3"/><circle cx="20" cy="30" r="8"/><circle cx="20" cy="30" r="3"/><rect x="34" y="24" width="18" height="12" rx="2"/><line x1="52" y1="30" x2="58" y2="30"/></svg>,
+  "Vis hexagonale": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><polygon points="30,6 50,18 50,42 30,54 10,42 10,18"/><circle cx="30" cy="30" r="8"/><line x1="30" y1="42" x2="30" y2="58"/><rect x="26" y="42" width="8" height="16" rx="1"/></svg>,
+  "Engrenage droit": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><circle cx="30" cy="30" r="16"/><circle cx="30" cy="30" r="5"/>{[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;return <line key={a} x1={30+16*Math.cos(r)} y1={30+16*Math.sin(r)} x2={30+22*Math.cos(r)} y2={30+22*Math.sin(r)} strokeWidth="4" strokeLinecap="round"/>;})}</svg>,
+  "Chaîne à rouleaux": <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><rect x="4" y="24" width="10" height="12" rx="2"/><rect x="18" y="24" width="10" height="12" rx="2"/><rect x="32" y="24" width="10" height="12" rx="2"/><rect x="46" y="24" width="10" height="12" rx="2"/><line x1="14" y1="27" x2="18" y2="27"/><line x1="14" y1="33" x2="18" y2="33"/><line x1="28" y1="27" x2="32" y2="27"/><line x1="28" y1="33" x2="32" y2="33"/><line x1="42" y1="27" x2="46" y2="27"/><line x1="42" y1="33" x2="46" y2="33"/><circle cx="9" cy="30" r="2" fill="#4b5d70"/><circle cx="23" cy="30" r="2" fill="#4b5d70"/><circle cx="37" cy="30" r="2" fill="#4b5d70"/><circle cx="51" cy="30" r="2" fill="#4b5d70"/></svg>,
 };
 
-const DEFAULT_SVG = <svg viewBox="0 0 60 60" fill="none" stroke="#8b949e" strokeWidth="1.5"><rect x="10" y="10" width="40" height="40" rx="6"/><line x1="20" y1="25" x2="40" y2="25"/><line x1="20" y1="35" x2="34" y2="35"/></svg>;
+const DEFAULT_SVG = <svg viewBox="0 0 60 60" fill="none" stroke="#4b5d70" strokeWidth="1.5"><rect x="10" y="10" width="40" height="40" rx="6"/><line x1="20" y1="25" x2="40" y2="25"/><line x1="20" y1="35" x2="34" y2="35"/></svg>;
 
 const TAG_COLORS = {
-  CAO:        { bg: "rgba(31,107,235,0.12)", text: "#58a6ff" },
-  Officiel:   { bg: "rgba(63,185,80,0.12)",  text: "#3fb950" },
-  Composants: { bg: "rgba(224,123,57,0.12)", text: "#e07b39" },
-  Norme:      { bg: "rgba(157,149,232,0.12)",text: "#9d95e8" },
-  Autre:      { bg: "rgba(139,148,158,0.12)",text: "#8b949e" },
+  CAO:        { bg: "rgba(27,127,149,0.12)", text: "#1b7f95" },
+  Officiel:   { bg: "rgba(63,185,80,0.12)",  text: "#1a7f37" },
+  Composants: { bg: "rgba(224,123,57,0.12)", text: "#c8621e" },
+  Norme:      { bg: "rgba(157,149,232,0.12)",text: "#6f63d0" },
+  Autre:      { bg: "rgba(139,148,158,0.12)",text: "#4b5d70" },
 };
 
 const COVER_PRESETS = [
-  { label: "Bleu", bg: "linear-gradient(160deg,#1e3a5f,#2d6a9f)", accent: "#60a5fa" },
+  { label: "Bleu", bg: "linear-gradient(160deg,#dbe8f5,#2d6a9f)", accent: "#60a5fa" },
   { label: "Orange", bg: "linear-gradient(160deg,#3b2a1a,#8b5e3c)", accent: "#f59e0b" },
-  { label: "Vert", bg: "linear-gradient(160deg,#1a3a2a,#2d7a4f)", accent: "#34d399" },
+  { label: "Vert", bg: "linear-gradient(160deg,#dcf3e3,#2d7a4f)", accent: "#34d399" },
   { label: "Violet", bg: "linear-gradient(160deg,#2a1a3a,#6d3a8b)", accent: "#a78bfa" },
-  { label: "Rouge", bg: "linear-gradient(160deg,#3a1a1a,#8b2a2a)", accent: "#f87171" },
+  { label: "Rouge", bg: "linear-gradient(160deg,#fbe0e0,#8b2a2a)", accent: "#f87171" },
   { label: "Cyan",  bg: "linear-gradient(160deg,#0f2a3a,#1a6a7a)", accent: "#22d3ee" },
 ];
 
@@ -117,7 +117,7 @@ function Modal({ title, onClose, children, saving, onSubmit, submitLabel = "Ajou
             Annuler
           </button>
           <button onClick={onSubmit} disabled={saving}
-            style={{ padding: "8px 20px", borderRadius: 8, background: saving ? "var(--border)" : "#1f6feb", border: "none", color: saving ? "var(--text-secondary)" : "#fff", fontSize: 13, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer" }}>
+            style={{ padding: "8px 20px", borderRadius: 8, background: saving ? "var(--border)" : "#1b7f95", border: "none", color: saving ? "var(--text-secondary)" : "#fff", fontSize: 13, fontWeight: 600, cursor: saving ? "not-allowed" : "pointer" }}>
             {saving ? "Enregistrement..." : submitLabel}
           </button>
         </div>
@@ -325,18 +325,18 @@ function ModalLivre({ onClose, userData }) {
               <p style={{ fontSize: 10, color: "var(--text-tertiary)", margin: "3px 0 0" }}>JPG, PNG — photo de la page de garde</p>
               <input ref={coverRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleCoverFile} />
             </div>
-            {uploadMsg && <p style={{ fontSize: 11, color: "#58a6ff", margin: "4px 0 0" }}>{uploadMsg}</p>}
+            {uploadMsg && <p style={{ fontSize: 11, color: "#1b7f95", margin: "4px 0 0" }}>{uploadMsg}</p>}
           </div>
         </div>
       </Field>
 
       {/* Lien Google Drive */}
       <Field label="Lien Google Drive (PDF) *">
-        <input style={{ ...inputSt, borderColor: driveError ? "#f85149" : drivePreview ? "#3fb950" : "var(--border-hover)" }}
+        <input style={{ ...inputSt, borderColor: driveError ? "#cf222e" : drivePreview ? "#1a7f37" : "var(--border-hover)" }}
           value={form.driveUrl} onChange={e => handleDriveUrl(e.target.value)}
           placeholder="https://drive.google.com/file/d/.../view" />
-        {driveError && <p style={{ fontSize: 11, color: "#f85149", margin: "4px 0 0" }}>⚠️ {driveError}</p>}
-        {drivePreview && <p style={{ fontSize: 11, color: "#3fb950", margin: "4px 0 0" }}>✓ Lien Drive valide</p>}
+        {driveError && <p style={{ fontSize: 11, color: "#cf222e", margin: "4px 0 0" }}>⚠️ {driveError}</p>}
+        {drivePreview && <p style={{ fontSize: 11, color: "#1a7f37", margin: "4px 0 0" }}>✓ Lien Drive valide</p>}
         <div style={{ background: "var(--bg-hover)", borderRadius: 8, padding: "10px 12px", fontSize: 11, color: "var(--text-secondary)", lineHeight: 1.6, marginTop: 8 }}>
           <strong style={{ color: "var(--text-primary)" }}>Google Drive :</strong> Clic droit sur le PDF → Partager → Tout le monde avec le lien → Copier
         </div>
@@ -398,7 +398,7 @@ function ModalPiece({ onClose, userData }) {
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {FORMATS_OPTIONS.map(f => (
             <button key={f} onClick={() => toggleFormat(f)}
-              style={{ padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: "pointer", border: "1px solid", background: form.formats.includes(f) ? "rgba(31,107,235,0.15)" : "transparent", color: form.formats.includes(f) ? "#58a6ff" : "var(--text-secondary)", borderColor: form.formats.includes(f) ? "rgba(88,166,255,0.5)" : "var(--border)" }}>
+              style={{ padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: "pointer", border: "1px solid", background: form.formats.includes(f) ? "rgba(27,127,149,0.15)" : "transparent", color: form.formats.includes(f) ? "#1b7f95" : "var(--text-secondary)", borderColor: form.formats.includes(f) ? "rgba(27,127,149,0.5)" : "var(--border)" }}>
               {f}
             </button>
           ))}
@@ -416,7 +416,7 @@ function ModalPiece({ onClose, userData }) {
               <p style={{ fontSize: 10, color: "var(--text-tertiary)", margin: "4px 0 0" }}>STEP, SLDPRT, CATPart, ZIP...</p>
             </>
           )}
-          {uploadProgress && <p style={{ fontSize: 11, color: "#58a6ff", margin: "8px 0 0" }}>{uploadProgress}</p>}
+          {uploadProgress && <p style={{ fontSize: 11, color: "#1b7f95", margin: "8px 0 0" }}>{uploadProgress}</p>}
           <input ref={fileRef} type="file" accept=".step,.stp,.igs,.iges,.sldprt,.sldasm,.CATPart,.CATProduct,.dwg,.dxf,.stl,.zip" style={{ display: "none" }} onChange={e => setFile(e.target.files[0])} />
         </div>
       </Field>
@@ -480,10 +480,10 @@ export default function DashboardBibliothequePage() {
   }, [pieces, activeFilter, search]);
 
   const quickCards = [
-    { title: "Liens Utiles",        count: sites.length,  label: "ressources",  icon: <IconLink />,  color: "#1f6feb", bg: "rgba(31,107,235,0.15)", border: "rgba(31,107,235,0.3)" },
-    { title: "Livres PDF",          count: livres.length, label: "documents",   icon: <IconBook />,  color: "#3fb950", bg: "rgba(63,185,80,0.12)",  border: "rgba(63,185,80,0.3)" },
-    { title: "Norelem & Catalogues",count: 18,            label: "catalogues",  icon: <IconBox />,   color: "#e07b39", bg: "rgba(224,123,57,0.12)", border: "rgba(224,123,57,0.3)" },
-    { title: "Pièces mécaniques",   count: pieces.length, label: "modèles 3D",  icon: <IconCube />,  color: "#9d95e8", bg: "rgba(157,149,232,0.12)",border: "rgba(157,149,232,0.3)" },
+    { title: "Liens Utiles",        count: sites.length,  label: "ressources",  icon: <IconLink />,  color: "#1b7f95", bg: "rgba(27,127,149,0.15)", border: "rgba(27,127,149,0.3)" },
+    { title: "Livres PDF",          count: livres.length, label: "documents",   icon: <IconBook />,  color: "#1a7f37", bg: "rgba(63,185,80,0.12)",  border: "rgba(63,185,80,0.3)" },
+    { title: "Norelem & Catalogues",count: 18,            label: "catalogues",  icon: <IconBox />,   color: "#c8621e", bg: "rgba(224,123,57,0.12)", border: "rgba(224,123,57,0.3)" },
+    { title: "Pièces mécaniques",   count: pieces.length, label: "modèles 3D",  icon: <IconCube />,  color: "#6f63d0", bg: "rgba(157,149,232,0.12)",border: "rgba(157,149,232,0.3)" },
   ];
 
   if (!user || !userData) return null;
@@ -502,18 +502,18 @@ export default function DashboardBibliothequePage() {
         <section style={{ borderRadius: 20, overflow: "hidden", position: "relative", marginBottom: 20, border: "1px solid var(--border)", background: "var(--bg-card)", boxShadow: "var(--shadow)" }}>
           <div style={{ position: "absolute", inset: 0, backgroundImage: "url('/hero_projets.png')", backgroundSize: "cover", backgroundPosition: "68% center", opacity: 0.9, zIndex: 0 }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, var(--bg-card) 45%, transparent 100%)" }} />
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 20% 50%, rgba(31,107,235,0.08), transparent 50%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 20% 50%, rgba(27,127,149,0.08), transparent 50%)" }} />
 
           <div style={{ position: "relative", zIndex: 2, padding: isMobile ? "24px 20px" : "36px 40px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 20 }}>
-              <div style={{ width: 52, height: 52, borderRadius: 14, background: "linear-gradient(135deg,rgba(31,107,235,0.9),rgba(8,145,178,0.7))", border: "1px solid rgba(88,166,255,0.3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <div style={{ width: 52, height: 52, borderRadius: 14, background: "linear-gradient(135deg,rgba(27,127,149,0.9),rgba(8,145,178,0.7))", border: "1px solid rgba(27,127,149,0.3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               </div>
               <div>
                 <h1 style={{ fontSize: isMobile ? 26 : 36, fontWeight: 900, color: "var(--text-primary)", margin: 0, letterSpacing: "-0.03em", lineHeight: 1 }}>Bibliothèques</h1>
                 <p style={{ fontSize: 14, color: "var(--text-secondary)", margin: "6px 0 0" }}>
                   Ressources pédagogiques, techniques et professionnelles du{" "}
-                  <span style={{ color: "#1f6feb", fontWeight: 700 }}>BTS CPI</span>
+                  <span style={{ color: "#1b7f95", fontWeight: 700 }}>BTS CPI</span>
                 </p>
               </div>
             </div>
@@ -524,7 +524,7 @@ export default function DashboardBibliothequePage() {
               <input value={search} onChange={e => setSearch(e.target.value)}
                 placeholder="Rechercher un livre, un composant, un site..."
                 style={{ width: "100%", height: 46, paddingLeft: 42, paddingRight: search ? 36 : 16, borderRadius: 10, background: "var(--bg-primary)", border: "1px solid var(--border-hover)", color: "var(--text-primary)", fontSize: 14, outline: "none", boxSizing: "border-box" }}
-                onFocus={e => e.target.style.borderColor = "#1f6feb"}
+                onFocus={e => e.target.style.borderColor = "#1b7f95"}
                 onBlur={e => e.target.style.borderColor = "var(--border-hover)"} />
               {search && <button onClick={() => setSearch("")} style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "var(--text-tertiary)", cursor: "pointer", fontSize: 16 }}>✕</button>}
             </div>
@@ -564,9 +564,9 @@ export default function DashboardBibliothequePage() {
                 </Link>
                 {isProf && (
                   <button onClick={() => setShowModalSite(true)}
-                    style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 8, background: "#1f6feb", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
-                    onMouseEnter={e => e.currentTarget.style.background = "#388bfd"}
-                    onMouseLeave={e => e.currentTarget.style.background = "#1f6feb"}>
+                    style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 8, background: "#1b7f95", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                    onMouseEnter={e => e.currentTarget.style.background = "#15697b"}
+                    onMouseLeave={e => e.currentTarget.style.background = "#1b7f95"}>
                     <IconPlus /> Ajouter
                   </button>
                 )}
@@ -581,9 +581,9 @@ export default function DashboardBibliothequePage() {
               )}
               {filteredSites.map(site => (
                 <div key={site.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 10, background: "var(--bg-primary)", border: "1px solid var(--border)", transition: "border-color 0.15s, transform 0.15s", position: "relative", minWidth: 0 }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#1f6feb"; e.currentTarget.style.transform = "translateX(3px)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.transform = "translateX(3px)"; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.transform = "translateX(0)"; }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,rgba(31,107,235,0.2),rgba(8,145,178,0.1))", border: "1px solid rgba(88,166,255,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#58a6ff", fontSize: 10, fontWeight: 900, flexShrink: 0 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "linear-gradient(135deg,rgba(27,127,149,0.2),rgba(8,145,178,0.1))", border: "1px solid rgba(27,127,149,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#1b7f95", fontSize: 10, fontWeight: 900, flexShrink: 0 }}>
                     {site.logo || (site.nom || "").slice(0, 2).toUpperCase()}
                   </div>
                   <div style={{ flex: 1, width: 0, minWidth: 0, overflow: "hidden" }}>
@@ -599,14 +599,14 @@ export default function DashboardBibliothequePage() {
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
                     <a href={site.url} target="_blank" rel="noreferrer"
-                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 7, background: "rgba(31,107,235,0.12)", border: "1px solid rgba(88,166,255,0.3)", color: "#58a6ff", fontSize: 11, fontWeight: 600, textDecoration: "none" }}>
+                      style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 10px", borderRadius: 7, background: "rgba(27,127,149,0.12)", border: "1px solid rgba(27,127,149,0.3)", color: "#1b7f95", fontSize: 11, fontWeight: 600, textDecoration: "none" }}>
                       Visiter <IconExternal />
                     </a>
                     {isProf && (
                       <>
                         <button onClick={() => setEditSite(site)}
                           style={{ width: 28, height: 28, borderRadius: 7, background: "transparent", border: "1px solid var(--border)", color: "var(--text-secondary)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
-                          onMouseEnter={e => { e.currentTarget.style.background = "rgba(31,107,235,0.1)"; e.currentTarget.style.borderColor = "#1f6feb"; e.currentTarget.style.color = "#58a6ff"; }}
+                          onMouseEnter={e => { e.currentTarget.style.background = "rgba(27,127,149,0.1)"; e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.color = "#1b7f95"; }}
                           onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--text-secondary)"; }}>
                           <IconEdit />
                         </button>
@@ -625,7 +625,7 @@ export default function DashboardBibliothequePage() {
             {sites.length > 5 && (
               <div style={{ marginTop: 12, textAlign: "center" }}>
                 <Link href="/bibliotheque/sites"
-                  style={{ fontSize: 12, color: "#58a6ff", textDecoration: "none", fontWeight: 500 }}>
+                  style={{ fontSize: 12, color: "#1b7f95", textDecoration: "none", fontWeight: 500 }}>
                   Voir les {sites.length - 5} autres sites →
                 </Link>
               </div>
@@ -646,9 +646,9 @@ export default function DashboardBibliothequePage() {
                 </Link>
                 {isProf && (
                   <button onClick={() => setShowModalLivre(true)}
-                    style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 8, background: "#1f6feb", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
-                    onMouseEnter={e => e.currentTarget.style.background = "#388bfd"}
-                    onMouseLeave={e => e.currentTarget.style.background = "#1f6feb"}>
+                    style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 8, background: "#1b7f95", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                    onMouseEnter={e => e.currentTarget.style.background = "#15697b"}
+                    onMouseLeave={e => e.currentTarget.style.background = "#1b7f95"}>
                     <IconPlus /> Ajouter
                   </button>
                 )}
@@ -663,11 +663,11 @@ export default function DashboardBibliothequePage() {
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {livres.slice(0, 2).map(doc => (
                   <div key={doc.id} style={{ borderRadius: 14, background: "var(--bg-primary)", border: "1px solid var(--border)", display: "flex", alignItems: "stretch", overflow: "hidden", transition: "border-color 0.2s, box-shadow 0.2s", boxShadow: "var(--shadow)" }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = "#1f6feb"; e.currentTarget.style.boxShadow = "var(--shadow-hover)"; }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.boxShadow = "var(--shadow-hover)"; }}
                     onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "var(--shadow)"; }}>
 
                     {/* ── Couverture livre à gauche ── */}
-                    <div style={{ width: 110, flexShrink: 0, background: "#0d1117", display: "flex", alignItems: "center", justifyContent: "center", padding: "14px 10px 14px 14px" }}>
+                    <div style={{ width: 110, flexShrink: 0, background: "#e8eef4", display: "flex", alignItems: "center", justifyContent: "center", padding: "14px 10px 14px 14px" }}>
                       <div style={{ position: "relative", display: "flex", filter: "drop-shadow(4px 6px 12px rgba(0,0,0,0.6))" }}>
                         {/* Spine (tranche) */}
                         <div style={{ width: 10, background: "rgba(0,0,0,0.7)", borderRadius: "3px 0 0 3px", flexShrink: 0 }} />
@@ -680,14 +680,14 @@ export default function DashboardBibliothequePage() {
                               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg,rgba(255,255,255,0.10) 0%,transparent 55%)" }} />
                             </>
                           ) : (
-                            <div style={{ width: "100%", height: "100%", background: doc.coverBg || "linear-gradient(160deg,#1e3a5f,#2d6a9f)", display: "flex", flexDirection: "column", padding: "8px 7px" }}>
+                            <div style={{ width: "100%", height: "100%", background: doc.coverBg || "linear-gradient(160deg,#dbe8f5,#2d6a9f)", display: "flex", flexDirection: "column", padding: "8px 7px" }}>
                               <div style={{ fontSize: 8, fontWeight: 900, color: "#fff", lineHeight: 1.3, flex: 1 }}>{doc.titre}</div>
-                              <div style={{ background: "#da3633", color: "#fff", fontSize: 6, fontWeight: 900, padding: "2px 4px", borderRadius: 2, alignSelf: "flex-start" }}>PDF</div>
+                              <div style={{ background: "#cf222e", color: "#fff", fontSize: 6, fontWeight: 900, padding: "2px 4px", borderRadius: 2, alignSelf: "flex-start" }}>PDF</div>
                             </div>
                           )}
                         </div>
                         {/* Badge PDF sur la couverture */}
-                        <div style={{ position: "absolute", bottom: 5, left: 12, background: "#da3633", color: "#fff", fontSize: 8, fontWeight: 900, padding: "2px 5px", borderRadius: 3, letterSpacing: "0.05em" }}>PDF</div>
+                        <div style={{ position: "absolute", bottom: 5, left: 12, background: "#cf222e", color: "#fff", fontSize: 8, fontWeight: 900, padding: "2px 5px", borderRadius: 3, letterSpacing: "0.05em" }}>PDF</div>
                       </div>
                     </div>
 
@@ -714,7 +714,7 @@ export default function DashboardBibliothequePage() {
                           {doc.previewUrl ? (
                             <>
                               <a href={doc.previewUrl} target="_blank" rel="noreferrer"
-                                style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 8, background: "#1f6feb", color: "#fff", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>
+                                style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 8, background: "#1b7f95", color: "#fff", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>
                                 👁 Ouvrir
                               </a>
                               <a href={doc.downloadUrl || doc.fileUrl} target="_blank" rel="noreferrer"
@@ -724,7 +724,7 @@ export default function DashboardBibliothequePage() {
                             </>
                           ) : doc.fileUrl ? (
                             <a href={doc.fileUrl} target="_blank" rel="noreferrer"
-                              style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 8, background: "#1f6feb", color: "#fff", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>
+                              style={{ display: "flex", alignItems: "center", gap: 6, padding: "8px 16px", borderRadius: 8, background: "#1b7f95", color: "#fff", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>
                               👁 Ouvrir
                             </a>
                           ) : (
@@ -739,7 +739,7 @@ export default function DashboardBibliothequePage() {
                           )}
                           {isProf && (
                             <button onClick={() => deleteLivre(doc.id)}
-                              style={{ width: 26, height: 26, borderRadius: 6, background: "transparent", border: "1px solid var(--border)", color: "#f85149", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", marginLeft: "auto" }}
+                              style={{ width: 26, height: 26, borderRadius: 6, background: "transparent", border: "1px solid var(--border)", color: "#cf222e", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", marginLeft: "auto" }}
                               onMouseEnter={e => e.currentTarget.style.background = "rgba(248,81,73,0.1)"}
                               onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                               <IconTrash />
@@ -755,7 +755,7 @@ export default function DashboardBibliothequePage() {
             {livres.length > 4 && (
               <div style={{ marginTop: 12, textAlign: "center" }}>
                 <Link href="/bibliotheque/livres"
-                  style={{ fontSize: 12, color: "#58a6ff", textDecoration: "none", fontWeight: 500 }}>
+                  style={{ fontSize: 12, color: "#1b7f95", textDecoration: "none", fontWeight: 500 }}>
                   Voir les {livres.length - 2} autres documents →
                 </Link>
               </div>
@@ -772,9 +772,9 @@ export default function DashboardBibliothequePage() {
             </div>
             {isProf && (
               <button onClick={() => setShowModalPiece(true)}
-                style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 8, background: "#1f6feb", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
-                onMouseEnter={e => e.currentTarget.style.background = "#388bfd"}
-                onMouseLeave={e => e.currentTarget.style.background = "#1f6feb"}>
+                style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 8, background: "#1b7f95", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
+                onMouseEnter={e => e.currentTarget.style.background = "#15697b"}
+                onMouseLeave={e => e.currentTarget.style.background = "#1b7f95"}>
                 <IconPlus /> Ajouter une pièce
               </button>
             )}
@@ -785,8 +785,8 @@ export default function DashboardBibliothequePage() {
             {FILTERS_PIECES.map(filter => (
               <button key={filter} onClick={() => setActiveFilter(filter)}
                 style={{ padding: "7px 16px", borderRadius: 99, border: "1px solid", cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0, transition: "all 0.15s",
-                  background: activeFilter === filter ? "#1f6feb" : "transparent",
-                  borderColor: activeFilter === filter ? "#1f6feb" : "var(--border)",
+                  background: activeFilter === filter ? "#1b7f95" : "transparent",
+                  borderColor: activeFilter === filter ? "#1b7f95" : "var(--border)",
                   color: activeFilter === filter ? "#fff" : "var(--text-secondary)" }}>
                 {filter}
               </button>
@@ -802,11 +802,11 @@ export default function DashboardBibliothequePage() {
             <div style={{ display: "grid", gridTemplateColumns: isMobile ? "repeat(2,1fr)" : isTablet ? "repeat(4,1fr)" : "repeat(8,1fr)", gap: 10 }}>
               {filteredPieces.map(part => (
                 <div key={part.id} style={{ position: "relative", borderRadius: 12, background: "var(--bg-primary)", border: "1px solid var(--border)", padding: 12, cursor: "pointer", transition: "border-color 0.15s, transform 0.15s, box-shadow 0.15s" }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#1f6feb"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(31,107,235,0.15)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(27,127,149,0.15)"; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
                   {isProf && (
                     <button onClick={e => { e.stopPropagation(); deletePiece(part.id); }}
-                      style={{ position: "absolute", top: 6, right: 6, zIndex: 2, width: 22, height: 22, borderRadius: 5, background: "rgba(248,81,73,0.1)", border: "1px solid rgba(248,81,73,0.3)", color: "#f85149", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      style={{ position: "absolute", top: 6, right: 6, zIndex: 2, width: 22, height: 22, borderRadius: 5, background: "rgba(248,81,73,0.1)", border: "1px solid rgba(248,81,73,0.3)", color: "#cf222e", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <IconTrash />
                     </button>
                   )}
@@ -823,7 +823,7 @@ export default function DashboardBibliothequePage() {
                   </div>
                   {part.fileUrl && (
                     <a href={part.fileUrl} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()}
-                      style={{ position: "absolute", right: 8, bottom: 8, width: 28, height: 28, borderRadius: 7, background: "rgba(31,107,235,0.12)", color: "#58a6ff", border: "1px solid rgba(88,166,255,0.4)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
+                      style={{ position: "absolute", right: 8, bottom: 8, width: 28, height: 28, borderRadius: 7, background: "rgba(27,127,149,0.12)", color: "#1b7f95", border: "1px solid rgba(27,127,149,0.4)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
                       <IconDownload />
                     </a>
                   )}
@@ -836,10 +836,10 @@ export default function DashboardBibliothequePage() {
         {/* ══════════════ STATS DU BAS ══════════════ */}
         <section style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4,1fr)", gap: 12 }}>
           {[
-            { icon: <IconBook />,    value: livres.length,  label: "Documents PDF",                color: "#1f6feb", bg: "rgba(31,107,235,0.1)" },
-            { icon: <IconCube />,    value: pieces.length,  label: "Modèles CAO",                  color: "#3fb950", bg: "rgba(63,185,80,0.1)" },
-            { icon: <IconGlobe />,   value: sites.length,   label: "Sites recommandés",             color: "#9d95e8", bg: "rgba(157,149,232,0.1)" },
-            { icon: <IconRefresh />, value: null,           label: "Mises à jour régulières",       color: "#e07b39", bg: "rgba(224,123,57,0.1)" },
+            { icon: <IconBook />,    value: livres.length,  label: "Documents PDF",                color: "#1b7f95", bg: "rgba(27,127,149,0.1)" },
+            { icon: <IconCube />,    value: pieces.length,  label: "Modèles CAO",                  color: "#1a7f37", bg: "rgba(63,185,80,0.1)" },
+            { icon: <IconGlobe />,   value: sites.length,   label: "Sites recommandés",             color: "#6f63d0", bg: "rgba(157,149,232,0.1)" },
+            { icon: <IconRefresh />, value: null,           label: "Mises à jour régulières",       color: "#c8621e", bg: "rgba(224,123,57,0.1)" },
           ].map((stat, i) => (
             <div key={i} style={{ borderRadius: 14, background: "var(--bg-card)", border: "1px solid var(--border)", padding: "20px 22px", display: "flex", alignItems: "center", gap: 16, boxShadow: "var(--shadow)", transition: "transform 0.15s, box-shadow 0.15s" }}
               onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "var(--shadow-hover)"; const icon = e.currentTarget.querySelector("[data-hover-icon]"); if (icon) { icon.style.background = stat.color; icon.style.color = "#fff"; } }}

@@ -72,37 +72,37 @@ export default function ValidationPage() {
 
   if (loading || chargement) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin"/>
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin"/>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-4xl mx-auto px-6 md:px-10 py-12">
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-2">
           <button
             onClick={() => router.push('/dashboard')}
-            className="text-[#8b949e] hover:text-[#e6edf3] transition-colors text-sm"
+            className="text-[#4b5d70] hover:text-[#0f2c4c] transition-colors text-sm"
           >
             ← Retour
           </button>
         </div>
-        <h1 className="text-2xl font-medium text-[#e6edf3] mb-2">
+        <h1 className="text-2xl font-medium text-[#0f2c4c] mb-2">
           Comptes en attente
         </h1>
-        <p className="text-[#8b949e] text-sm mb-8">
+        <p className="text-[#4b5d70] text-sm mb-8">
           {comptes.length} compte{comptes.length > 1 ? 's' : ''} en attente de validation
         </p>
 
         {/* Liste vide */}
         {comptes.length === 0 ? (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-xl p-12 text-center">
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-12 text-center">
             <div className="text-4xl mb-4">✅</div>
-            <p className="text-[#8b949e] text-sm">
+            <p className="text-[#4b5d70] text-sm">
               Aucun compte en attente de validation.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function ValidationPage() {
             {comptes.map((compte) => (
               <div
                 key={compte.id}
-                className="bg-[#161b22] border border-[#21262d] rounded-xl p-6"
+                className="bg-[#ffffff] border border-[#d3dce5] rounded-xl p-6"
               >
                 <div className="flex items-start justify-between gap-4 flex-wrap">
 
@@ -123,28 +123,28 @@ export default function ValidationPage() {
                         alt={compte.nom}
                         width={48}
                         height={48}
-                        className="rounded-full border border-[#21262d]"
+                        className="rounded-full border border-[#d3dce5]"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-full bg-[#00b4d8] flex items-center justify-center text-[#0d1117] font-bold">
+                      <div className="w-12 h-12 rounded-full bg-[#1b7f95] flex items-center justify-center text-white font-bold">
                         {compte.prenom?.charAt(0)}{compte.nom?.charAt(0)}
                       </div>
                     )}
                     <div>
-                      <p className="text-sm font-medium text-[#e6edf3]">
+                      <p className="text-sm font-medium text-[#0f2c4c]">
                         {compte.prenom} {compte.nom}
                       </p>
-                      <p className="text-xs text-[#8b949e]">{compte.email}</p>
+                      <p className="text-xs text-[#4b5d70]">{compte.email}</p>
                       <div className="flex items-center gap-2 mt-1 flex-wrap">
-                        <span className="text-xs bg-[#00b4d8]/10 text-[#00b4d8] px-2 py-0.5 rounded">
+                        <span className="text-xs bg-[#1b7f95]/10 text-[#1b7f95] px-2 py-0.5 rounded">
                           {compte.role === 'ETUDIANT' ? '🎓 Étudiant' : '👨‍🏫 Professeur'}
                         </span>
                         {compte.promotion && (
-                          <span className="text-xs bg-[#21262d] text-[#8b949e] px-2 py-0.5 rounded">
+                          <span className="text-xs bg-[#d3dce5] text-[#4b5d70] px-2 py-0.5 rounded">
                             {compte.promotion === '1ere' ? '1ère année' : '2ème année'}
                           </span>
                         )}
-                        <span className="text-xs text-[#8b949e]">
+                        <span className="text-xs text-[#4b5d70]">
                           Inscrit le {compte.dateCreation?.toDate?.()?.toLocaleDateString('fr-FR') || '—'}
                         </span>
                       </div>
@@ -157,8 +157,8 @@ export default function ValidationPage() {
                       onClick={() => validerCompte(compte.id, compte.role)}
                       className={`text-xs font-medium px-4 py-2 rounded-lg transition-colors ${
                         compte.role === 'PROF'
-                          ? 'bg-[#9d95e8] text-white hover:bg-[#8b82d4]'
-                          : 'bg-[#00b4d8] text-[#0d1117] hover:bg-[#0099bb]'
+                          ? 'bg-[#6f63d0] text-white hover:bg-[#8b82d4]'
+                          : 'bg-[#1b7f95] text-white hover:bg-[#15697b]'
                       }`}
                     >
                       {compte.role === 'PROF' ? '👨‍🏫 Valider Professeur' : '✅ Valider Étudiant'}

@@ -92,8 +92,8 @@ export default function ReferentielPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0d1117] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#e8eef4] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -113,19 +113,19 @@ export default function ReferentielPage() {
   const matiere = matieres.find(m => m.id === activeTab);
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#e6edf3]">
+    <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
       <div className="max-w-6xl mx-auto px-6 py-10">
 
         {/* Header */}
         <div className="mb-8">
           <button
             onClick={() => router.back()}
-            className="text-[#8b949e] hover:text-[#00b4d8] text-sm mb-4 flex items-center gap-1 transition-colors"
+            className="text-[#4b5d70] hover:text-[#1b7f95] text-sm mb-4 flex items-center gap-1 transition-colors"
           >
             ← Retour au dashboard
           </button>
-          <h1 className="text-2xl font-medium text-[#e6edf3]">Référentiel BTS CPI</h1>
-          <p className="text-[#8b949e] text-sm mt-1">
+          <h1 className="text-2xl font-medium text-[#0f2c4c]">Référentiel BTS CPI</h1>
+          <p className="text-[#4b5d70] text-sm mt-1">
             Séquences officielles par matière · Lycée Robert Doisneau
           </p>
         </div>
@@ -138,8 +138,8 @@ export default function ReferentielPage() {
               onClick={() => setActiveTab(m.id)}
               className={`text-sm px-5 py-2 rounded-full border transition-colors ${
                 activeTab === m.id
-                  ? 'bg-[#21262d] border-[#00b4d8] text-[#00b4d8]'
-                  : 'border-[#21262d] text-[#8b949e] hover:border-[#30363d] hover:text-[#e6edf3]'
+                  ? 'bg-[#d3dce5] border-[#1b7f95] text-[#1b7f95]'
+                  : 'border-[#d3dce5] text-[#4b5d70] hover:border-[#c5d2df] hover:text-[#0f2c4c]'
               }`}
             >
               {m.name}
@@ -148,7 +148,7 @@ export default function ReferentielPage() {
         </div>
 
         {/* Légende */}
-        <div className="flex flex-wrap gap-4 mb-5 text-xs text-[#8b949e]">
+        <div className="flex flex-wrap gap-4 mb-5 text-xs text-[#4b5d70]">
           {Object.entries(TYPE_CONFIG).map(([key, cfg]) => (
             <span key={key} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border ${cfg.bg} ${cfg.text} ${cfg.border}`}>
               {cfg.label} {key === 'cours' ? '— Apport de connaissances' : key === 'td' ? '— Travaux dirigés' : key === 'tp' ? '— Travaux pratiques' : '— Évaluation'}
@@ -164,17 +164,17 @@ export default function ReferentielPage() {
 
         {/* En-tête matière */}
         {matiere && (
-          <div className="bg-[#161b22] border border-[#21262d] rounded-t-xl px-5 py-4">
-            <h2 className="text-base font-medium text-[#e6edf3]">{matiere.name}</h2>
-            <p className="text-xs text-[#8b949e] mt-0.5">{matiere.description}</p>
+          <div className="bg-[#ffffff] border border-[#d3dce5] rounded-t-xl px-5 py-4">
+            <h2 className="text-base font-medium text-[#0f2c4c]">{matiere.name}</h2>
+            <p className="text-xs text-[#4b5d70] mt-0.5">{matiere.description}</p>
           </div>
         )}
 
         {/* Tableau */}
-        <div className="border border-t-0 border-[#21262d] rounded-b-xl overflow-hidden">
+        <div className="border border-t-0 border-[#d3dce5] rounded-b-xl overflow-hidden">
           {loadingData ? (
             <div className="flex items-center justify-center py-16">
-              <div className="w-6 h-6 border-2 border-[#00b4d8] border-t-transparent rounded-full animate-spin" />
+              <div className="w-6 h-6 border-2 border-[#1b7f95] border-t-transparent rounded-full animate-spin" />
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -188,9 +188,9 @@ export default function ReferentielPage() {
                   <col style={{ width: '8%' }} />
                 </colgroup>
                 <thead>
-                  <tr className="bg-[#0d1117] border-b border-[#21262d]">
+                  <tr className="bg-[#e8eef4] border-b border-[#d3dce5]">
                     {['Sem.', 'Séquence / Thème', 'Contenu (savoirs associés)', 'Type', 'Niveau', 'Comp.'].map(h => (
-                      <th key={h} className="text-left px-3 py-3 text-[#8b949e] font-medium uppercase tracking-wide" style={{ fontSize: '10px' }}>
+                      <th key={h} className="text-left px-3 py-3 text-[#4b5d70] font-medium uppercase tracking-wide" style={{ fontSize: '10px' }}>
                         {h}
                       </th>
                     ))}
@@ -198,18 +198,18 @@ export default function ReferentielPage() {
                 </thead>
                 <tbody>
                   {grouped.map((row, i) => (
-                    <tr key={i} className="border-b border-[#21262d]/50 hover:bg-[#161b22] transition-colors">
-                      <td className="px-3 py-3 text-[#8b949e] font-medium align-top">
+                    <tr key={i} className="border-b border-[#d3dce5]/50 hover:bg-[#ffffff] transition-colors">
+                      <td className="px-3 py-3 text-[#4b5d70] font-medium align-top">
                         {row.showSem ? row.sem : ''}
                       </td>
                       <td className="px-3 py-3 align-top">
                         {row.showSeq ? (
-                          <span className="font-medium text-[#e6edf3] leading-relaxed">{row.seq}</span>
+                          <span className="font-medium text-[#0f2c4c] leading-relaxed">{row.seq}</span>
                         ) : (
                           <span className="text-transparent select-none">·</span>
                         )}
                       </td>
-                      <td className="px-3 py-3 text-[#8b949e] leading-relaxed align-top">
+                      <td className="px-3 py-3 text-[#4b5d70] leading-relaxed align-top">
                         {row.contenu}
                       </td>
                       <td className="px-3 py-3 text-center align-top">
@@ -225,10 +225,10 @@ export default function ReferentielPage() {
                       <td className="px-3 py-3 text-center align-top">
                         <span className="inline-flex items-center gap-1">
                           <span className={`w-2 h-2 rounded-full flex-shrink-0 ${NIVEAU_COLORS[row.niveau] || NIVEAU_COLORS[2]}`} />
-                          <span className="text-[#8b949e]">{row.niveau}</span>
+                          <span className="text-[#4b5d70]">{row.niveau}</span>
                         </span>
                       </td>
-                      <td className="px-3 py-3 text-[#8b949e] align-top">{row.comp}</td>
+                      <td className="px-3 py-3 text-[#4b5d70] align-top">{row.comp}</td>
                     </tr>
                   ))}
                 </tbody>
