@@ -42,7 +42,7 @@ const competences = [
 ];
 
 const logiciels = [
-  { img: "logo-solidworks.PNG", nom: "SolidWorks" },
+  { img: "logo-solidworks.jpg", nom: "SolidWorks" },
   { img: "logo-catia.png", nom: "CATIA V5" },
   { img: "logo-Meca3D.PNG", nom: "Meca3D" },
   // Pas encore de fichier logo : le nom s'affiche en texte. Ajoutez img: "logo-rdm6.png" quand vous l'aurez.

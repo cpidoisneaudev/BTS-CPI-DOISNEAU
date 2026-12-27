@@ -48,17 +48,24 @@ const grandesEpreuves = [
 
 const deroulement = [
   { annee: "Première année", etapes: [
-    { titre: "U61 – Projet de prototypage", detail: "(20h)" },
+    { code: "U61", titre: "U61 – Projet de prototypage", detail: "(20h)" },
     { titre: "Stage", detail: "(8 semaines en bureau d'études, mai/juillet)" },
   ] },
   { annee: "Deuxième année", etapes: [
-    { titre: "U52 – Rapport de stage" },
-    { titre: "U41 – Expression du besoin", detail: "(15 pages)" },
-    { titre: "U51 – Conception détaillée", detail: "(100h)" },
-    { titre: "U62 – Projet collaboratif", detail: "(20h)" },
-    { titre: "U42 – Conception préliminaire", detail: "(6h, juin)" },
+    { code: "U52", titre: "U52 – Rapport de stage" },
+    { code: "U41", titre: "U41 – Expression du besoin", detail: "(15 pages)" },
+    { code: "U51", titre: "U51 – Conception détaillée", detail: "(100h)" },
+    { code: "U62", titre: "U62 – Projet collaboratif", detail: "(20h)" },
+    { code: "U42", titre: "U42 – Conception préliminaire", detail: "(6h, juin)" },
   ] },
 ];
+
+// Infos affichées dans la bulle de chaque étape, tirées des 3 grandes épreuves (une seule source)
+const infosUnites = Object.fromEntries(
+  grandesEpreuves.flatMap((e) => e.unites.map((u) => [u.code, { epreuve: `${e.code} — ${e.titre}`, coef: u.coef, format: u.points[0] }]))
+);
+const infoStage = { epreuve: "Stage en entreprise", format: "Évalué en 2ᵉ année avec l'U52 (rapport + soutenance)" };
+
 
 const conseils = [
   { img: "conseil-jalons.webp", titre: "Anticipez les jalons", desc: "Planifiez les étapes clés (analyses, conception, prototype, rapport) pour respecter les échéances." },
@@ -181,13 +188,34 @@ export default function ProjetPage() {
                 {/* Ligne horizontale avec flèche (ordinateur) */}
                 <span className="hidden md:block absolute left-0 right-3 top-[1.15rem] h-0.5 bg-cpi-navy/70" aria-hidden="true" />
                 <span className="hidden md:block absolute right-0 top-[0.8rem] border-y-[7px] border-y-transparent border-l-[12px] border-l-cpi-navy/70" aria-hidden="true" />
-                {ligne.etapes.map((et) => (
-                  <li key={et.titre} className="relative md:flex-1 md:text-center">
-                    <span className="absolute -left-[1.85rem] top-1 md:static md:mx-auto md:mb-2 block w-4 h-4 rounded-full bg-cpi-bg border-2 border-cpi-navy" aria-hidden="true" />
-                    <p className="font-bold text-cpi-navy text-sm leading-tight">{et.titre}</p>
-                    {et.detail && <p className="text-sm text-cpi-navy/85 leading-tight">{et.detail}</p>}
-                  </li>
-                ))}
+                {ligne.etapes.map((et, i) => {
+                  const info = et.code ? infosUnites[et.code] : infoStage;
+                  const dernier = i === ligne.etapes.length - 1;
+                  return (
+                    <li key={et.titre} className="relative md:flex-1 md:text-center">
+                      {/* Focusable : la bulle s'ouvre au survol, au clavier (Tab) et au toucher */}
+                      <div tabIndex={0} className="group/etape relative inline-block md:block rounded-md cursor-default outline-none focus-visible:ring-2 focus-visible:ring-cpi-teal focus-visible:ring-offset-4 focus-visible:ring-offset-cpi-bg">
+                        <span className="absolute -left-[1.85rem] top-1 md:static md:mx-auto md:mb-2 block w-4 h-4 rounded-full bg-cpi-bg border-2 border-cpi-navy transition duration-200 group-hover/etape:bg-cpi-navy group-hover/etape:scale-125 group-focus-within/etape:bg-cpi-navy group-focus-within/etape:scale-125" aria-hidden="true" />
+                        <p className="font-bold text-cpi-navy text-sm leading-tight transition-colors group-hover/etape:text-cpi-teal group-focus-within/etape:text-cpi-teal">{et.titre}</p>
+                        {et.detail && <p className="text-sm text-cpi-navy/85 leading-tight">{et.detail}</p>}
+
+                        {/* Mobile : l'essentiel reste visible, sans bulle */}
+                        <p className="md:hidden text-xs text-cpi-teal font-semibold mt-0.5">
+                          {info.epreuve}{info.coef && ` · Coef. ${info.coef}`}
+                        </p>
+
+                        {/* Ordinateur : bulle d'information */}
+                        <div className={`hidden md:block absolute top-full mt-3 z-20 w-64 text-left bg-cpi-navy text-white rounded-lg shadow-xl p-3 opacity-0 translate-y-1 pointer-events-none transition duration-200 group-hover/etape:opacity-100 group-hover/etape:translate-y-0 group-focus-within/etape:opacity-100 group-focus-within/etape:translate-y-0 ${
+                          dernier ? "right-0" : "left-1/2 -translate-x-1/2"
+                        }`}>
+                          <p className="font-display font-bold text-sm leading-snug">{info.epreuve}</p>
+                          {info.coef && <p className="text-sm mt-1">Coefficient <strong>{info.coef}</strong></p>}
+                          <p className="text-sm text-white/85 mt-0.5 leading-snug">{info.format}</p>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
           ))}
