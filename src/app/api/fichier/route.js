@@ -2,6 +2,17 @@
 // Sert le fichier depuis notre propre domaine : le lecteur PDF peut le lire (pas de blocage
 // entre domaines) et le navigateur reçoit le bon type et le bon nom (ex. « TD liaisons.pdf »),
 // même pour les anciens fichiers enregistrés sans extension.
+// Les devoirs, examens et corrigés sont privés sur Cloudinary (« authenticated ») : on les
+// demande ici par leur identifiant (?id=…) et le serveur fabrique un lien signé, jamais montré.
+
+import { v2 as cloudinary } from 'cloudinary';
+import { verifierSession } from '@/lib/firebaseAdmin';
+
+cloudinary.config({
+  cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 const PREFIXE = `https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dckfu8vbw'}/`;
 
@@ -18,19 +29,36 @@ const TYPES = {
 };
 
 export async function GET(request) {
-  // Réservé aux utilisateurs connectés (même contrôle que le middleware des pages privées)
-  if (!request.cookies.get('session')) {
+  // Réservé aux comptes connectés et actifs : jeton Firebase vérifié côté serveur
+  if (!(await verifierSession(request))) {
     return new Response('Non autorisé', { status: 401 });
   }
 
   const { searchParams } = new URL(request.url);
-  const url = searchParams.get('url') || '';
+  const id = searchParams.get('id');
   const nom = (searchParams.get('nom') || 'document').replace(/[\r\n"\\/]/g, '').slice(0, 150);
   const telecharger = searchParams.get('dl') === '1';
 
-  // Uniquement nos propres fichiers Cloudinary : la route ne doit pas relayer n'importe quel site
-  if (!url.startsWith(PREFIXE) || url.includes('..')) {
-    return new Response('Adresse refusée', { status: 400 });
+  let url;
+  if (id) {
+    // Fichier privé : uniquement dans le dossier « cours/ », types raw ou image
+    const rt = searchParams.get('rt') === 'image' ? 'image' : 'raw';
+    if (!/^cours\/[\p{L}\p{N}_\-./ ]+$/u.test(id) || id.includes('..')) {
+      return new Response('Identifiant refusé', { status: 400 });
+    }
+    url = cloudinary.url(id, {
+      resource_type: rt,
+      type: 'authenticated',
+      sign_url: true,
+      secure: true,
+      ...(rt === 'image' && { format: searchParams.get('fmt') || undefined }),
+    });
+  } else {
+    url = searchParams.get('url') || '';
+    // Uniquement nos propres fichiers Cloudinary : la route ne doit pas relayer n'importe quel site
+    if (!url.startsWith(PREFIXE) || url.includes('..')) {
+      return new Response('Adresse refusée', { status: 400 });
+    }
   }
 
   const amont = await fetch(url);

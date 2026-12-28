@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   IconArrowLeft, IconChevronLeft, IconChevronRight, IconDownload, IconExternalLink,
   IconX, IconMinus, IconPlus, IconMaximize, IconFileText, IconBox, IconPlayerPlay,
-  IconFileZip, IconPhoto, IconFile,
+  IconFileZip, IconPhoto, IconFile, IconBrandGoogleDrive,
 } from "@tabler/icons-react";
 
 const IMAGES = ["jpg", "jpeg", "png", "gif", "webp"];
@@ -14,6 +14,7 @@ const CAO = ["sldprt", "sldasm", "slddrw", "catpart", "catproduct", "catdrawing"
 export function familleFichier(c) {
   const f = (c.fileFormat || "").toLowerCase();
   if (c.sourceType === "youtube") return { cle: "video", label: "Vidéo", icon: IconPlayerPlay, cls: "bg-[#fff0e8] text-[#d9480f]" };
+  if (c.sourceType === "drive") return { cle: "drive", label: "Drive", icon: IconBrandGoogleDrive, cls: "bg-[#e6f4ea] text-[#137333]" };
   if (f === "pdf") return { cle: "pdf", label: "PDF", icon: IconFileText, cls: "bg-[#fdecec] text-[#c0392b]" };
   if (CAO.includes(f)) return { cle: "cao", label: f.toUpperCase(), icon: IconBox, cls: "bg-[#ebe9fb] text-[#4b43a0]" };
   if (["zip", "rar", "7z"].includes(f)) return { cle: "zip", label: f.toUpperCase(), icon: IconFileZip, cls: "bg-[#eef2f6] text-[#4b5d70]" };
@@ -25,7 +26,15 @@ export function familleFichier(c) {
 // Les fichiers enregistrés sans extension (ex. …/raw/upload/…/file_lp90pq) passent par notre relais
 // /api/fichier, qui leur donne le bon type et un vrai nom (« Titre.pdf »).
 export function lienFichier(c, telecharger = false) {
+  // Gros fichier partagé depuis Google Drive
+  if (c.sourceType === 'drive' && c.driveId) {
+    return telecharger
+      ? `https://drive.google.com/uc?export=download&id=${c.driveId}`
+      : `https://drive.google.com/file/d/${c.driveId}/view`;
+  }
   if (!c.fileUrl) return null;
+  // Fichier privé (devoir, examen, corrigé) : fileUrl est déjà l'adresse du relais
+  if (c.protege) return telecharger ? `${c.fileUrl}&dl=1` : c.fileUrl;
   const dernier = c.fileUrl.split('?')[0].split('/').pop();
   const aExtension = dernier.includes('.');
   if (aExtension && !telecharger) return c.fileUrl;
@@ -97,7 +106,10 @@ function LecteurPdf({ url, relais }) {
         zone.appendChild(canvas);
         await p.render({ canvas, viewport: vue }).promise;
       }
-    })().catch(console.error);
+    })().catch((e) => {
+      // Normal quand on ferme le lecteur ou change de document pendant le dessin d'une page
+      if (e?.name !== "RenderingCancelledException") console.error(e);
+    });
     return () => { annule = true; };
   }, [doc, zoom]);
 
@@ -187,7 +199,16 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
   const date = c.dateCreation?.toDate?.()?.toLocaleDateString("fr-FR");
 
   let contenu;
-  if (c.sourceType === "youtube" && c.youtubeId) {
+  if (c.sourceType === "drive" && c.driveId) {
+    contenu = (
+      <iframe
+        src={`https://drive.google.com/file/d/${c.driveId}/preview`}
+        className="w-full h-full bg-white"
+        allow="autoplay"
+        title={c.titre}
+      />
+    );
+  } else if (c.sourceType === "youtube" && c.youtubeId) {
     contenu = (
       <div className="h-full flex items-center justify-center p-6">
         <iframe
@@ -199,7 +220,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
       </div>
     );
   } else if (c.fileUrl && format === "pdf") {
-    contenu = <LecteurPdf key={c.fileUrl} url={c.fileUrl} relais={`/api/fichier?url=${encodeURIComponent(c.fileUrl)}&nom=document.pdf`} />;
+    contenu = <LecteurPdf key={c.fileUrl} url={c.fileUrl} relais={c.protege ? c.fileUrl : `/api/fichier?url=${encodeURIComponent(c.fileUrl)}&nom=document.pdf`} />;
   } else if (c.fileUrl && IMAGES.includes(format)) {
     contenu = (
       <div className="h-full flex items-center justify-center p-6">
@@ -243,7 +264,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
             {sousTitre}{c.profNom ? ` · ${c.profNom}` : ""}{date ? ` · ${date}` : ""}
           </p>
         </div>
-        {c.fileUrl && (
+        {lienFichier(c) && (
           <>
             <a href={lienFichier(c)} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold px-3.5 py-2 rounded-lg border border-white/25 hover:bg-white/10">
               <IconExternalLink size={17} /> Nouvel onglet

@@ -7,7 +7,7 @@ import { collection, query, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import {
   IconSearch, IconList, IconLayoutGrid, IconEye, IconPlayerPlay, IconDownload,
-  IconChevronRight, IconChevronDown, IconMathFunction, IconAtom, IconLanguage, IconBook,
+  IconChevronRight, IconChevronDown, IconMathFunction, IconAtom, IconLanguage, IconBook, IconLock,
 } from '@tabler/icons-react';
 import LecteurDocument, { familleFichier, lienFichier } from '@/components/LecteurDocument';
 
@@ -57,6 +57,7 @@ const TYPES = {
   td:      { label: 'TD',      cls: 'bg-[#e3f4ec] text-[#1f6b4f]', trait: '#1f6b4f' },
   tp:      { label: 'TP',      cls: 'bg-[#ebe9fb] text-[#4b43a0]', trait: '#4b43a0' },
   examen:  { label: 'Examen',  cls: 'bg-[#fbe7e4] text-[#9a3b2c]', trait: '#9a3b2c' },
+  devoir:  { label: 'Devoir',  cls: 'bg-[#fde8f1] text-[#a1325f]', trait: '#a1325f' },
   corrige: { label: 'Corrigé', cls: 'bg-[#fbefd9] text-[#8a5a12]', trait: '#8a5a12' },
   projet:  { label: 'Ancien projet', cls: 'bg-cpi-card text-cpi-ink', trait: '#4b5d70' },
 };
@@ -316,6 +317,7 @@ export default function MesEnseignementsPage() {
                               <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${f.cls}`}><Icon size={17} /></span>
                               <span className="font-semibold text-cpi-navy group-hover:text-cpi-teal">
                                 {c.titre}
+                                {c.protege && <Cadenas />}
                                 {maintenant - (c.dateCreation?.seconds || 0) < SEPT_JOURS && <Nouveau />}
                               </span>
                             </button>
@@ -351,6 +353,7 @@ export default function MesEnseignementsPage() {
                       <div className="flex flex-col gap-2 p-4 flex-1">
                         <div className="flex items-center gap-1.5">
                           <span className={`text-[0.7rem] font-bold px-2 py-0.5 rounded-md ${t.cls}`}>{t.label}</span>
+                          {c.protege && <Cadenas />}
                           {maintenant - (c.dateCreation?.seconds || 0) < SEPT_JOURS && <Nouveau />}
                         </div>
                         <p className="font-semibold text-cpi-navy leading-snug">{c.titre}</p>
@@ -391,6 +394,15 @@ function Compteur({ n, actif }) {
   );
 }
 
+// Devoir, examen ou corrigé : fichier privé, servi seulement aux comptes connectés
+function Cadenas() {
+  return (
+    <span title="Document protégé : réservé aux comptes connectés" className="ml-1.5 inline-flex align-middle text-[#9a3b2c]">
+      <IconLock size={14} aria-label="Document protégé" />
+    </span>
+  );
+}
+
 function Nouveau() {
   return <span className="ml-1.5 align-middle text-[0.6rem] font-extrabold tracking-wide bg-[#6f63d0] text-white px-1.5 py-0.5 rounded-full">NOUVEAU</span>;
 }
@@ -404,7 +416,7 @@ function Actions({ c, ouvrir, large = false }) {
         className={`inline-flex items-center justify-center gap-1.5 rounded-lg bg-cpi-navy text-white hover:bg-cpi-teal transition-colors ${large ? 'flex-1 py-2 text-[0.8rem] font-semibold' : 'w-8 h-8'}`}>
         <OeilIcon size={16} /> {large && (video ? 'Regarder' : 'Aperçu')}
       </button>
-      {c.fileUrl && (
+      {lienFichier(c, true) && (
         <a href={lienFichier(c, true)} download target="_blank" rel="noopener noreferrer" aria-label="Télécharger"
           className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-cpi-border text-cpi-navy hover:border-cpi-teal hover:text-cpi-teal transition-colors ${large ? 'flex-1 py-2 text-[0.8rem] font-semibold' : 'w-8 h-8'}`}>
           <IconDownload size={16} /> {large && 'Télécharger'}

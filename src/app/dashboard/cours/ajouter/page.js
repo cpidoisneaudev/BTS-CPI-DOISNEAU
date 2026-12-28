@@ -18,9 +18,17 @@ const TYPES = [
   { value: 'td', label: '✏️ TD' },
   { value: 'tp', label: '🔬 TP' },
   { value: 'examen', label: '📝 Examen' },
+  { value: 'devoir', label: '🗒️ Devoir' },
   { value: 'corrige', label: '✅ Corrigé' },
   { value: 'projet', label: '🏆 Ancien projet' },
 ];
+
+// Types privés : envoyés sur Cloudinary en mode protégé, lisibles seulement par les comptes connectés
+const PROTEGES = ['examen', 'devoir', 'corrige'];
+const TAILLE_MAX = 10 * 1024 * 1024; // limite d'un fichier sur le compte Cloudinary gratuit
+
+// Identifiant d'un lien Google Drive : …/file/d/ID/… ou …?id=ID
+const getDriveId = (url) => url.match(/\/file\/d\/([\w-]{10,})/)?.[1] || url.match(/[?&]id=([\w-]{10,})/)?.[1] || null;
 
 const FICHIERS_ACCEPTES = '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.SLDPRT,.SLDASM,.SLDDRW,.CATPart,.CATProduct,.jpg,.jpeg,.png';
 
@@ -36,6 +44,7 @@ export default function AjouterCoursPage() {
     chapitre: '',
     sousChapitre: '',
     youtubeUrl: '',
+    driveUrl: '',
   });
   const [fichier, setFichier] = useState(null);
   const [uploading, setUploading] = useState(false);
@@ -95,6 +104,7 @@ export default function AjouterCoursPage() {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('folder', `cours/${form.matiere}/${form.type}`);
+    if (PROTEGES.includes(form.type)) formData.append('protege', '1');
     const res = await fetch('/api/ressource/upload', { method: 'POST', body: formData });
     if (!res.ok) {
       const data = await res.json();
@@ -119,6 +129,21 @@ export default function AjouterCoursPage() {
     }
     if (sourceType === 'fichier' && !fichier) {
       setError('Veuillez sélectionner un fichier.');
+      return;
+    }
+    const protege = PROTEGES.includes(form.type);
+    if (sourceType === 'fichier' && fichier.size > TAILLE_MAX) {
+      setError(protege
+        ? 'Fichier trop lourd (plus de 10 Mo). Pour un devoir, un examen ou un corrigé, compressez le PDF puis réessayez.'
+        : 'Fichier trop lourd (plus de 10 Mo) : déposez-le sur Google Drive et choisissez « Lien Google Drive ».');
+      return;
+    }
+    if (sourceType === 'drive' && protege) {
+      setError('Les devoirs, examens et corrigés doivent être déposés en fichier, pour rester protégés.');
+      return;
+    }
+    if (sourceType === 'drive' && !getDriveId(form.driveUrl)) {
+      setError('Lien Google Drive invalide : copiez le lien de partage du fichier.');
       return;
     }
     if (sourceType === 'youtube' && !form.youtubeUrl) {
@@ -149,12 +174,27 @@ export default function AjouterCoursPage() {
         chapitre: form.chapitre.trim() || '',
         sousChapitre: form.sousChapitre.trim() || '',
         sourceType,
-        ...(sourceType === 'fichier' && ressource && {
+        ...(sourceType === 'fichier' && ressource && ressource.protege && {
+          // Pas de lien Cloudinary enregistré : le relais fabrique un lien signé à chaque lecture
+          protege: true,
+          fileUrl: `/api/fichier?id=${encodeURIComponent(ressource.publicId)}&rt=${ressource.resourceType}`
+            + `&fmt=${encodeURIComponent(ressource.format || '')}`
+            + `&nom=${encodeURIComponent(form.titre.replace(/[\\/:*?"<>|]/g, '-').trim() + (ressource.format ? `.${ressource.format}` : ''))}`,
+          filePublicId: ressource.publicId,
+          fileFormat: ressource.format,
+          fileSize: ressource.size,
+          fileResourceType: ressource.resourceType,
+        }),
+        ...(sourceType === 'fichier' && ressource && !ressource.protege && {
           fileUrl: ressource.url,
           filePublicId: ressource.publicId,
           fileFormat: ressource.format,
           fileSize: ressource.size,
           fileResourceType: ressource.resourceType,
+        }),
+        ...(sourceType === 'drive' && {
+          driveUrl: form.driveUrl.trim(),
+          driveId: getDriveId(form.driveUrl),
         }),
         ...(sourceType === 'youtube' && {
           youtubeUrl: form.youtubeUrl,
@@ -170,7 +210,7 @@ export default function AjouterCoursPage() {
       router.push('/dashboard/cours?success=ajout');
     } catch (err) {
       console.error(err);
-      setError('Erreur lors de la publication. Réessayez.');
+      setError(err.message?.includes('Session') ? err.message : 'Erreur lors de la publication. Réessayez.');
     } finally {
       setUploading(false);
     }
@@ -348,7 +388,10 @@ export default function AjouterCoursPage() {
                 <button
                   key={t.value}
                   type="button"
-                  onClick={() => setForm({ ...form, type: t.value })}
+                  onClick={() => {
+                    setForm({ ...form, type: t.value });
+                    if (PROTEGES.includes(t.value) && sourceType === 'drive') setSourceType('fichier');
+                  }}
                   className={`text-xs px-4 py-2 rounded-lg border transition-colors ${
                     form.type === t.value
                       ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
@@ -399,7 +442,50 @@ export default function AjouterCoursPage() {
               >
                 ▶️ Vidéo YouTube
               </button>
+              <button
+                type="button"
+                onClick={() => setSourceType('drive')}
+                disabled={PROTEGES.includes(form.type)}
+                title={PROTEGES.includes(form.type) ? 'Devoirs, examens et corrigés : fichier uniquement (protégé)' : ''}
+                className={`flex-1 text-xs py-2.5 rounded-lg border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                  sourceType === 'drive'
+                    ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
+                    : 'bg-[#ffffff] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95]'
+                }`}
+              >
+                ☁️ Lien Google Drive
+              </button>
             </div>
+
+            {PROTEGES.includes(form.type) && (
+              <p className="text-xs text-[#9a3b2c] bg-[#fbe7e4] border border-[#f1c9c2] rounded-lg px-3 py-2 mb-4">
+                🔒 Document protégé : il sera lisible uniquement par les comptes connectés au site.
+              </p>
+            )}
+
+            {sourceType === 'drive' && (
+              <div className="flex flex-col gap-2">
+                <input
+                  type="url"
+                  value={form.driveUrl}
+                  onChange={(e) => setForm({ ...form, driveUrl: e.target.value })}
+                  placeholder="https://drive.google.com/file/d/…/view"
+                  className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
+                />
+                {form.driveUrl && !getDriveId(form.driveUrl) && (
+                  <p className="text-xs text-red-600">Lien non reconnu : utilisez « Partager → Copier le lien » sur le fichier.</p>
+                )}
+                <p className="text-xs text-[#4b5d70] leading-relaxed">
+                  Pour les fichiers de plus de 10 Mo. Dans Google Drive : clic droit sur le fichier → <b>Partager</b> →
+                  Accès général : <b>« Tous les utilisateurs disposant du lien »</b>, rôle <b>Lecteur</b> → <b>Copier le lien</b>.
+                </p>
+                {getDriveId(form.driveUrl) && (
+                  <div className="mt-1 rounded-xl overflow-hidden border border-[#d3dce5] bg-white">
+                    <iframe src={`https://drive.google.com/file/d/${getDriveId(form.driveUrl)}/preview`} className="w-full h-72" title="Aperçu Drive" />
+                  </div>
+                )}
+              </div>
+            )}
 
             {sourceType === 'fichier' && (
               <div
@@ -422,7 +508,7 @@ export default function AjouterCoursPage() {
                   <div>
                     <p className="text-3xl mb-3">📁</p>
                     <p className="text-sm text-[#0f2c4c] mb-1">Cliquez pour sélectionner un fichier</p>
-                    <p className="text-xs text-[#4b5d70]">PDF, Word, PowerPoint, Excel, CAD, ZIP (max 100MB)</p>
+                    <p className="text-xs text-[#4b5d70]">PDF, Word, PowerPoint, Excel, CAD, ZIP (max 10 Mo — au-delà, utilisez un lien Google Drive)</p>
                   </div>
                 )}
               </div>

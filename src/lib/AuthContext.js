@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import { onAuthStateChanged, onIdTokenChanged, signOut } from "firebase/auth";
 import { doc, getDoc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 
@@ -58,6 +58,17 @@ export function AuthProvider({ children }) {
     window.addEventListener("beforeunload", handleOffline);
     return () => window.removeEventListener("beforeunload", handleOffline);
   }, [user]);
+
+  // Le jeton Firebase expire au bout d'1 h et Firebase le renouvelle tout seul : on recopie le
+  // nouveau dans le cookie, sinon les fichiers et les envois sont refusés après 1 h sur le site.
+  // Seulement si le cookie existe déjà (posé ci-dessous pour un compte actif).
+  useEffect(() => {
+    return onIdTokenChanged(auth, async (firebaseUser) => {
+      if (!firebaseUser || !document.cookie.split("; ").some((c) => c.startsWith("session="))) return;
+      const token = await firebaseUser.getIdToken();
+      document.cookie = `session=${token}; path=/; max-age=86400; SameSite=Strict`;
+    });
+  }, []);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {

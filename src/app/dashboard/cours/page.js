@@ -7,6 +7,7 @@ import { collection, query, where, onSnapshot, deleteDoc, doc, updateDoc } from 
 import { db } from '@/lib/firebase';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { lienFichier } from '@/components/LecteurDocument';
 
 const MATIERES = {
   comportement: { label: 'Comportement mécanique', color: '#1D9E75' },
@@ -20,6 +21,8 @@ const TYPES = {
   td:      { label: 'TD',            bg: '#E6F1FB', text: '#185FA5' },
   tp:      { label: 'TP',            bg: '#EEEDFE', text: '#3C3489' },
   examen:  { label: 'Examen',        bg: '#FAEEDA', text: '#854F0B' },
+  devoir:  { label: 'Devoir',        bg: '#FDE8F1', text: '#A1325F' },
+  corrige: { label: 'Corrigé',       bg: '#FBEFD9', text: '#8A5A12' },
   projet:  { label: 'Ancien projet', bg: '#F1EFE8', text: '#5F5E5A' },
 };
 
@@ -163,11 +166,16 @@ export default function MesCoursPage() {
         />
       );
     }
+    if (selected.sourceType === 'drive' && selected.driveId) {
+      return (
+        <iframe src={`https://drive.google.com/file/d/${selected.driveId}/preview`} className="w-full h-full" title={selected.titre} />
+      );
+    }
     if (selected.fileUrl) {
       if (selected.fileFormat === 'pdf') {
         return (
           <iframe
-            src={`https://docs.google.com/viewer?url=${encodeURIComponent(selected.fileUrl)}&embedded=true`}
+            src={selected.protege ? selected.fileUrl : `/api/fichier?url=${encodeURIComponent(selected.fileUrl)}&nom=document.pdf`}
             className="w-full h-full"
             title={selected.titre}
           />
@@ -187,7 +195,7 @@ export default function MesCoursPage() {
           </div>
           <p className="text-[#0f2c4c] text-sm font-medium">{selected.titre}</p>
           <p className="text-[#4b5d70] text-xs">Aperçu non disponible ({selected.fileFormat?.toUpperCase()})</p>
-          <a href={selected.fileUrl} download target="_blank" rel="noopener noreferrer"
+          <a href={lienFichier(selected, true)} download target="_blank" rel="noopener noreferrer"
             className="bg-[#1b7f95] text-white text-sm font-medium px-6 py-2.5 rounded-lg hover:bg-[#15697b] transition-colors">
             ⬇️ Télécharger
           </a>
@@ -450,14 +458,14 @@ export default function MesCoursPage() {
 
                   {/* Actions */}
                   <div className="flex gap-2 flex-shrink-0 flex-wrap justify-end">
-                    {selected.fileUrl && (
-                      <a href={selected.fileUrl} download target="_blank" rel="noopener noreferrer"
+                    {lienFichier(selected, true) && (
+                      <a href={lienFichier(selected, true)} download target="_blank" rel="noopener noreferrer"
                         className="text-xs bg-[#ffffff] border border-[#d3dce5] text-[#4b5d70] px-3 py-2 rounded-lg hover:border-[#4b5d70] hover:text-[#0f2c4c] transition-colors">
                         ⬇️ Télécharger
                       </a>
                     )}
-                    {selected.fileUrl && (
-                      <a href={selected.fileUrl} target="_blank" rel="noopener noreferrer"
+                    {lienFichier(selected) && (
+                      <a href={lienFichier(selected)} target="_blank" rel="noopener noreferrer"
                         className="text-xs bg-[#1b7f95] text-white font-medium px-3 py-2 rounded-lg hover:bg-[#15697b] transition-colors">
                         ↗ Ouvrir
                       </a>
