@@ -75,6 +75,24 @@ export async function GET(request) {
   const taille = amont.headers.get('content-length');
   if (taille) enTetes['Content-Length'] = taille;
 
-  // Transmis au fur et à mesure (pas chargé en entier en mémoire)
-  return new Response(amont.body, { headers: enTetes });
+  // Transmis au fur et à mesure (pas chargé en entier en mémoire).
+  // Si Cloudinary coupe la connexion en cours de route (réseau lent), on interrompt proprement
+  // l'envoi au lieu de laisser une erreur non gérée dans le serveur.
+  const lecteur = amont.body.getReader();
+  const flux = new ReadableStream({
+    async pull(controleur) {
+      try {
+        const { done, value } = await lecteur.read();
+        if (done) controleur.close();
+        else controleur.enqueue(value);
+      } catch (e) {
+        console.warn('Relais interrompu (connexion Cloudinary coupée) :', e?.cause?.code || e?.message);
+        controleur.error(e);
+      }
+    },
+    cancel(raison) {
+      return lecteur.cancel(raison).catch(() => {});
+    },
+  });
+  return new Response(flux, { headers: enTetes });
 }
