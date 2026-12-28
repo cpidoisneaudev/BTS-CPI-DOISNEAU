@@ -14,6 +14,7 @@ import {
   IconSchool,
   IconCalendar,
   IconFileUpload,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 
 // Titre de section (masqué quand la barre est réduite)
@@ -79,6 +80,7 @@ export default function LogicielsSidebar() {
       <NavLink href="/stages" icon={IconBriefcase} label="Stage" collapsed={collapsed} />
       <NavLink href="/dashboard/projet" icon={IconFileText} label="Projet" collapsed={collapsed} />
       <NavLink href="/dashboard/calendrier" icon={IconCalendar} label="Calendrier" collapsed={collapsed} />
+      <NavLink href="/dashboard/promotions" icon={IconUsersGroup} label="Promotions" collapsed={collapsed} />
 
       <SectionLabel text="Formations" collapsed={collapsed} />
       <NavLink href="/logiciels" icon={IconSchool} label="Tutoriels" collapsed={collapsed} />

@@ -67,6 +67,7 @@ const privateLinks = [
   { href: '/stages', label: 'Stage' },
   { href: '/dashboard/projet', label: 'Projet' },
   { href: '/epreuves', label: 'Épreuves' },
+  { href: '/dashboard/promotions', label: 'Promotions' },
 ];
 
   const handleLogout = async () => {

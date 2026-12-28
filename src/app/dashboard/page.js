@@ -9,7 +9,7 @@ import { db } from "@/lib/firebase";
 import {
   IconSettings, IconRuler2, IconDeviceDesktop, IconBuildingFactory2, IconBooks, IconBriefcase,
   IconCalendar, IconNotebook, IconPlus, IconArrowRight, IconUsers, IconSchool, IconHourglass,
-  IconShieldCheck, IconListCheck, IconNews, IconClock, IconUserCheck,
+  IconShieldCheck, IconListCheck, IconNews, IconClock, IconUserCheck, IconUsersGroup,
 } from "@tabler/icons-react";
 
 const MATIERES = {
@@ -448,6 +448,7 @@ function VueAdmin({ prenom }) {
           <Outil href="/admin/validation" icon={IconUserCheck} titre="Comptes en attente" desc="Valider ou refuser les inscriptions" />
           <Outil href="/admin/utilisateurs" icon={IconUsers} titre="Utilisateurs" desc="Rôles, statuts, suppression" />
           <Outil href="/dashboard/actualite" icon={IconNews} titre="Actualités" desc="Publier, modifier, supprimer" />
+          <Outil href="/admin/promotions" icon={IconUsersGroup} titre="Promotions" desc="Photo de classe et résultats par année" />
         </div>
         <p className="text-xs font-bold uppercase tracking-wider text-cpi-ink/60 mt-7 mb-3">Pédagogie</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

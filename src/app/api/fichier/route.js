@@ -41,9 +41,9 @@ export async function GET(request) {
 
   let url;
   if (id) {
-    // Fichier privé : uniquement dans le dossier « cours/ », types raw ou image
+    // Fichier privé : uniquement dans les dossiers « cours/ » et « promotions/ », types raw ou image
     const rt = searchParams.get('rt') === 'image' ? 'image' : 'raw';
-    if (!/^cours\/[\p{L}\p{N}_\-./ ]+$/u.test(id) || id.includes('..')) {
+    if (!/^(cours|promotions)\/[\p{L}\p{N}_\-./ ]+$/u.test(id) || id.includes('..')) {
       return new Response('Identifiant refusé', { status: 400 });
     }
     url = cloudinary.url(id, {
@@ -96,3 +96,4 @@ export async function GET(request) {
   });
   return new Response(flux, { headers: enTetes });
 }
+ad
