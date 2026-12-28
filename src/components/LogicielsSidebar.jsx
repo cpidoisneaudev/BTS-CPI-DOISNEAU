@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "@/lib/SidebarContext";
+import { useAuth } from "@/lib/AuthContext";
 import {
   IconLayoutDashboard,
   IconBooks,
@@ -12,6 +13,7 @@ import {
   IconMenu2,
   IconSchool,
   IconCalendar,
+  IconFileUpload,
 } from "@tabler/icons-react";
 
 // Titre de section (masqué quand la barre est réduite)
@@ -50,6 +52,8 @@ const NavLink = ({ href, icon: Icon, label, collapsed, exact = false }) => {
 
 export default function LogicielsSidebar() {
   const { collapsed, setCollapsed } = useSidebar();
+  const { userData } = useAuth();
+  const gerePublications = userData?.role === "PROF" || userData?.role === "ADMIN";
 
   return (
     <aside className="w-full h-full bg-cpi-navy flex flex-col overflow-y-auto overflow-x-hidden">
@@ -68,6 +72,9 @@ export default function LogicielsSidebar() {
       {!collapsed && <div className="px-4 pt-2 pb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/55">Plateforme CPI</div>}
       <NavLink href="/dashboard" icon={IconLayoutDashboard} label="Tableau de bord" collapsed={collapsed} exact />
       <NavLink href="/dashboard/ressources" icon={IconBooks} label="Mes enseignements" collapsed={collapsed} />
+      {gerePublications && (
+        <NavLink href="/dashboard/cours" icon={IconFileUpload} label="Mes publications" collapsed={collapsed} />
+      )}
       <NavLink href="/equipe" icon={IconUsers} label="Équipe" collapsed={collapsed} />
       <NavLink href="/stages" icon={IconBriefcase} label="Stage" collapsed={collapsed} />
       <NavLink href="/dashboard/projet" icon={IconFileText} label="Projet" collapsed={collapsed} />

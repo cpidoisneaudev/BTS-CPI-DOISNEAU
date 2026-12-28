@@ -48,17 +48,22 @@ export default function MesCoursPage() {
     }
   }, [userData, loading, router]);
 
+  // L'admin gère les ressources de tous les professeurs (« Gestion des publications »)
+  const estAdmin = userData?.role === 'ADMIN';
+
   useEffect(() => {
-    if (!user) return;
-    const q = query(collection(db, 'cours'), where('profId', '==', user.uid));
+    if (!user || !userData) return;
+    const q = estAdmin
+      ? query(collection(db, 'cours'))
+      : query(collection(db, 'cours'), where('profId', '==', user.uid));
     const unsub = onSnapshot(q, (snap) => {
       const data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       data.sort((a, b) => (a.chapitre || '').localeCompare(b.chapitre || '') || (a.titre || '').localeCompare(b.titre || ''));
       setCours(data);
       setChargement(false);
-    });
+    }, (err) => { console.error(err); setChargement(false); });
     return () => unsub();
-  }, [user]);
+  }, [user, userData, estAdmin]);
 
   const chapitres = useMemo(() => {
     const filtered = cours.filter(c => c.matiere === matiere);
@@ -92,6 +97,9 @@ export default function MesCoursPage() {
       setSelected(null);
     } catch (err) {
       console.error(err);
+      alert(err?.code === 'permission-denied'
+        ? "Suppression refusée par les règles Firestore : vous n'êtes pas l'auteur de cette ressource."
+        : 'Erreur lors de la suppression.');
     }
   };
 
@@ -124,6 +132,9 @@ export default function MesCoursPage() {
       setSelected(null);
     } catch (err) {
       console.error(err);
+      alert(err?.code === 'permission-denied'
+        ? "Suppression refusée par les règles Firestore pour au moins une ressource."
+        : 'Erreur lors de la suppression.');
     }
   };
 
@@ -345,7 +356,7 @@ export default function MesCoursPage() {
 
                   {/* Sous-items */}
                   {chapitresOuverts[chapitre] && (
-                    <div className="bg-[#0a0f14]">
+                    <div className="bg-[#f4f7fa] border-y border-[#d3dce5]">
                       {items.map((item) => {
                         const t = TYPES[item.type] || TYPES.cours;
                         const isActive = selected?.id === item.id;
@@ -358,7 +369,10 @@ export default function MesCoursPage() {
                           >
                             <button onClick={() => setSelected(item)} className="flex items-center gap-2 flex-1 min-w-0 text-left">
                               <span className="text-xs flex-shrink-0">{item.sourceType === 'youtube' ? '▶️' : '📄'}</span>
-                              <span className="text-xs text-[#0f2c4c] flex-1 min-w-0 truncate">{item.titre}</span>
+                              <span className="text-xs text-[#0f2c4c] flex-1 min-w-0 truncate">
+                                {item.titre}
+                                {estAdmin && item.profNom && <span className="block text-[10px] text-[#4b5d70]">{item.profNom}</span>}
+                              </span>
                               <span className="text-[9px] px-1.5 py-0.5 rounded-full flex-shrink-0 font-medium" style={{ background: t.bg, color: t.text }}>
                                 {t.label}
                               </span>
@@ -419,6 +433,7 @@ export default function MesCoursPage() {
                       </span>
                     </div>
                     <h2 className="text-base font-medium text-[#0f2c4c]">{selected.titre}</h2>
+                    {estAdmin && selected.profNom && <p className="text-xs text-[#4b5d70] mt-0.5">Publié par {selected.profNom}</p>}
                     {selected.description && (
                       <p className="text-xs text-[#4b5d70] mt-1">{selected.description}</p>
                     )}

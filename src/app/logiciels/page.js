@@ -781,7 +781,11 @@ export default function LogicielsPage() {
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => { if (user === null) router.push("/login"); }, [user]);
 
+  // À la déconnexion, Firestore refuse la lecture une dernière fois : ce n'est pas une vraie erreur
+  const erreurLecture = (e) => { if (e?.code !== "permission-denied") console.error(e); };
+
   useEffect(() => {
+    if (!user) return; // pas d'écoute sans utilisateur connecté (sinon « permission-denied » à la déconnexion)
     const unsub = onSnapshot(collection(db, "logiciels"), (snap) => {
       const extras = [];
       snap.docs.forEach(d => {
@@ -792,12 +796,13 @@ export default function LogicielsPage() {
         }
       });
       setLogiciels([...LOGICIELS_FIXES, ...extras]);
-    });
+    }, erreurLecture);
     return () => unsub();
-  }, []);
+  }, [user]);
 
   // ✅ CORRIGÉ : lit "projetsAtelier" au lieu de "projets"
   useEffect(() => {
+    if (!user) return;
     const unsub = onSnapshot(
       query(collection(db, "projetsAtelier"), orderBy("createdAt", "desc")),
       async (snap) => {
@@ -818,10 +823,11 @@ export default function LogicielsPage() {
           })
         );
         setRessourcesCounts(counts);
-      }
+      },
+      erreurLecture
     );
     return () => unsub();
-  }, [isProf]);
+  }, [isProf, user]);
 
   const handleDeleteLogiciel = async (logiciel) => {
     try { await deleteDoc(doc(db, "logiciels", logiciel.firestoreId)); }
@@ -887,7 +893,7 @@ export default function LogicielsPage() {
         }
         allTutos.sort((a, b) => b._ts - a._ts);
         setDerniersTutos(allTutos.slice(0, 4));
-      } catch (e) { console.error(e); }
+      } catch (e) { erreurLecture(e); }
       finally { setLoadingTutos(false); }
     };
     fetchTutos();

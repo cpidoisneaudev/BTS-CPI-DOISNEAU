@@ -21,9 +21,22 @@ export function familleFichier(c) {
   return { cle: "autre", label: f ? f.toUpperCase() : "Fichier", icon: IconFile, cls: "bg-[#e4ecf8] text-[#2c5a94]" };
 }
 
+// Lien d'ouverture ou de téléchargement d'un fichier.
+// Les fichiers enregistrés sans extension (ex. …/raw/upload/…/file_lp90pq) passent par notre relais
+// /api/fichier, qui leur donne le bon type et un vrai nom (« Titre.pdf »).
+export function lienFichier(c, telecharger = false) {
+  if (!c.fileUrl) return null;
+  const dernier = c.fileUrl.split('?')[0].split('/').pop();
+  const aExtension = dernier.includes('.');
+  if (aExtension && !telecharger) return c.fileUrl;
+  const ext = (aExtension ? dernier.split('.').pop() : c.fileFormat || '').toLowerCase();
+  const nom = (c.titre || 'document').replace(/[\\/:*?"<>|]/g, '-').trim() + (ext ? `.${ext}` : '');
+  return `/api/fichier?url=${encodeURIComponent(c.fileUrl)}&nom=${encodeURIComponent(nom)}${telecharger ? '&dl=1' : ''}`;
+}
+
 /* ---------- PDF avec pdf.js ---------- */
 
-function LecteurPdf({ url }) {
+function LecteurPdf({ url, relais }) {
   const zoneRef = useRef(null);
   const [doc, setDoc] = useState(null);
   const [echec, setEchec] = useState(false);
@@ -39,8 +52,16 @@ function LecteurPdf({ url }) {
         const pdfjs = await import("pdfjs-dist");
         // Worker copié dans /public : même version que le paquet (figée dans package.json)
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-        tache = pdfjs.getDocument({ url });
-        const d = await tache.promise;
+        // 1) lien direct ; 2) si Cloudinary bloque la lecture depuis le site, passage par notre relais
+        let d;
+        try {
+          tache = pdfjs.getDocument({ url });
+          d = await tache.promise;
+        } catch {
+          if (annule) return;
+          tache = pdfjs.getDocument({ url: relais });
+          d = await tache.promise;
+        }
         if (!annule) setDoc(d);
       } catch (e) {
         console.error(e);
@@ -51,7 +72,7 @@ function LecteurPdf({ url }) {
       annule = true;
       tache?.destroy();
     };
-  }, [url]);
+  }, [url, relais]);
 
   // Dessin des pages (redessinées à chaque zoom)
   useEffect(() => {
@@ -95,13 +116,22 @@ function LecteurPdf({ url }) {
   }, [doc]);
 
   if (echec) {
-    // Secours : lecteur Google si le fichier ne peut pas être lu directement
+    // pdf.js n'a pas pu lire le fichier (fichier refusé par l'hébergeur, lien cassé, PDF abîmé…)
     return (
-      <iframe
-        src={`https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`}
-        className="w-full h-full border-0 bg-white"
-        title="Aperçu du document"
-      />
+      <div className="h-full flex items-center justify-center p-6">
+        <div className="bg-white border border-cpi-border rounded-2xl p-8 max-w-md text-center shadow-sm">
+          <p className="font-display font-bold text-lg text-cpi-navy">Impossible d'afficher ce PDF ici</p>
+          <p className="text-sm text-cpi-ink mt-2">Essayez de l'ouvrir dans un nouvel onglet ou de le télécharger.</p>
+          <div className="flex flex-wrap justify-center gap-2 mt-5">
+            <a href={relais} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-cpi-border text-cpi-navy font-semibold text-sm px-4 py-2.5 rounded-lg hover:border-cpi-teal">
+              <IconExternalLink size={17} /> Nouvel onglet
+            </a>
+            <a href={`${relais}&dl=1`} download target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-cpi-teal text-white font-semibold text-sm px-4 py-2.5 rounded-lg hover:bg-[#15697b]">
+              <IconDownload size={17} /> Télécharger
+            </a>
+          </div>
+        </div>
+      </div>
     );
   }
 
@@ -169,7 +199,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
       </div>
     );
   } else if (c.fileUrl && format === "pdf") {
-    contenu = <LecteurPdf key={c.fileUrl} url={c.fileUrl} />;
+    contenu = <LecteurPdf key={c.fileUrl} url={c.fileUrl} relais={`/api/fichier?url=${encodeURIComponent(c.fileUrl)}&nom=document.pdf`} />;
   } else if (c.fileUrl && IMAGES.includes(format)) {
     contenu = (
       <div className="h-full flex items-center justify-center p-6">
@@ -190,7 +220,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
               : `Ce format (${fam.label}) ne s'affiche pas dans le navigateur. Téléchargez-le pour l'ouvrir.`}
           </p>
           {c.fileUrl && (
-            <a href={c.fileUrl} download target="_blank" rel="noopener noreferrer"
+            <a href={lienFichier(c, true)} download target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mt-5 bg-cpi-teal text-white font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-[#15697b]">
               <IconDownload size={18} /> Télécharger
             </a>
@@ -215,10 +245,10 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
         </div>
         {c.fileUrl && (
           <>
-            <a href={c.fileUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold px-3.5 py-2 rounded-lg border border-white/25 hover:bg-white/10">
+            <a href={lienFichier(c)} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold px-3.5 py-2 rounded-lg border border-white/25 hover:bg-white/10">
               <IconExternalLink size={17} /> Nouvel onglet
             </a>
-            <a href={c.fileUrl} download target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold px-3.5 py-2 rounded-lg bg-cpi-teal hover:bg-[#15697b]">
+            <a href={lienFichier(c, true)} download target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold px-3.5 py-2 rounded-lg bg-cpi-teal hover:bg-[#15697b]">
               <IconDownload size={17} /> <span className="hidden sm:inline">Télécharger</span>
             </a>
           </>

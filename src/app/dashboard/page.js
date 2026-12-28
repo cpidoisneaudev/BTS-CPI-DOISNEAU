@@ -454,6 +454,7 @@ function VueAdmin({ prenom }) {
           <Outil href="/admin/referentiel" icon={IconListCheck} titre="Référentiel BTS CPI" desc="Séquences officielles par matière" />
           <Outil href="/admin/cahiers" icon={IconNotebook} titre="Cahiers de texte" desc="Séances de tous les professeurs" />
           <Outil href="/dashboard/stages" icon={IconBriefcase} titre="Suivi des stages" desc="Conventions, échéances, entreprises" />
+          <Outil href="/dashboard/cours" icon={IconBooks} titre="Gestion des publications" desc="Ressources de tous les professeurs" />
           <Outil href="/dashboard/cours/ajouter" icon={IconPlus} titre="Ajouter une ressource" desc="PDF, CAO, Word, ZIP, vidéo, YouTube" />
           <Outil href="/dashboard/ressources" icon={IconBooks} titre="Toutes les ressources" desc="Cours, TD, TP, examens par matière" />
           <Outil href="/logiciels" icon={IconShieldCheck} titre="Formations & logiciels" desc="Ateliers SolidWorks, CATIA, RDM6" />

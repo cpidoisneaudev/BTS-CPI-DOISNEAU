@@ -31,6 +31,9 @@ export async function POST(request) {
         {
           folder,
           resource_type: resourceType,
+          // Garde le nom d'origine (et donc l'extension .pdf, .zip…) : sans cela Cloudinary
+          // nomme le fichier « file_xxxx » et le navigateur ne sait plus l'ouvrir
+          filename_override: file.name,
           use_filename: true,
           unique_filename: true,
         },

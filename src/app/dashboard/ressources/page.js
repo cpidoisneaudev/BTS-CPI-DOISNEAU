@@ -9,7 +9,7 @@ import {
   IconSearch, IconList, IconLayoutGrid, IconEye, IconPlayerPlay, IconDownload,
   IconChevronRight, IconChevronDown, IconMathFunction, IconAtom, IconLanguage, IconBook,
 } from '@tabler/icons-react';
-import LecteurDocument, { familleFichier } from '@/components/LecteurDocument';
+import LecteurDocument, { familleFichier, lienFichier } from '@/components/LecteurDocument';
 
 /* Dessins techniques au trait (vectoriels, quelques octets) */
 const DESSINS = {
@@ -405,7 +405,7 @@ function Actions({ c, ouvrir, large = false }) {
         <OeilIcon size={16} /> {large && (video ? 'Regarder' : 'Aperçu')}
       </button>
       {c.fileUrl && (
-        <a href={c.fileUrl} download target="_blank" rel="noopener noreferrer" aria-label="Télécharger"
+        <a href={lienFichier(c, true)} download target="_blank" rel="noopener noreferrer" aria-label="Télécharger"
           className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-cpi-border text-cpi-navy hover:border-cpi-teal hover:text-cpi-teal transition-colors ${large ? 'flex-1 py-2 text-[0.8rem] font-semibold' : 'w-8 h-8'}`}>
           <IconDownload size={16} /> {large && 'Télécharger'}
         </a>
