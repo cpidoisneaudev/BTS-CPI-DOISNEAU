@@ -61,7 +61,7 @@ const publicLinks = [
 
 // Liens connecté — plus d'Accueil ni Contact
 const privateLinks = [
-  { href: '/dashboard/ressources', label: 'Ressources' },
+  { href: '/dashboard/ressources', label: 'Mes enseignements' },
   { href: '/equipe', label: 'Équipe' },
   { href: '/logiciels', label: 'Logiciels' },
   { href: '/stages', label: 'Stage' },

@@ -18,6 +18,7 @@ const TYPES = [
   { value: 'td', label: '✏️ TD' },
   { value: 'tp', label: '🔬 TP' },
   { value: 'examen', label: '📝 Examen' },
+  { value: 'corrige', label: '✅ Corrigé' },
   { value: 'projet', label: '🏆 Ancien projet' },
 ];
 
@@ -33,6 +34,7 @@ export default function AjouterCoursPage() {
     matiere: '',
     type: '',
     chapitre: '',
+    sousChapitre: '',
     youtubeUrl: '',
   });
   const [fichier, setFichier] = useState(null);
@@ -45,11 +47,10 @@ export default function AjouterCoursPage() {
   const [chapitresExistants, setChapitresExistants] = useState([]);
   const [loadingChapitres, setLoadingChapitres] = useState(false);
   const [nouveauChapitre, setNouveauChapitre] = useState(false); // true = mode saisie libre
-
-  if (userData?.role !== 'PROF' && userData?.role !== 'ADMIN') {
-    router.push('/dashboard');
-    return null;
-  }
+  // Grands chapitres fixés par le référentiel BTS CPI (referentiel/{matiere}/sequences)
+  const [chapitresReferentiel, setChapitresReferentiel] = useState([]);
+  // Sous-chapitres déjà utilisés, proposés en suggestion : { chapitre: [sous-chapitres] }
+  const [sousExistants, setSousExistants] = useState({});
 
   // Charger les chapitres existants quand la matière change
   useEffect(() => {
@@ -60,20 +61,26 @@ export default function AjouterCoursPage() {
     const fetchChapitres = async () => {
       setLoadingChapitres(true);
       try {
-        const q = query(
-          collection(db, 'cours'),
-          where('profId', '==', user.uid),
-          where('matiere', '==', form.matiere)
-        );
-        const snap = await getDocs(q);
-        const chapitres = [...new Set(
-          snap.docs
-            .map(d => d.data().chapitre?.trim())
-            .filter(Boolean)
-        )].sort();
+        const [snap, refSnap] = await Promise.all([
+          getDocs(query(collection(db, 'cours'), where('matiere', '==', form.matiere))),
+          getDocs(collection(db, 'referentiel', form.matiere, 'sequences')).catch(() => null),
+        ]);
+        const ref = [...new Set((refSnap?.docs || []).map(d => d.data().seq?.trim()).filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+        const docs = snap.docs.map(d => d.data());
+        const chapitres = [...new Set(docs.map(d => d.chapitre?.trim()).filter(Boolean))]
+          .filter(c => !ref.includes(c))
+          .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+        const sous = {};
+        docs.forEach(d => {
+          const ch = d.chapitre?.trim(), sc = d.sousChapitre?.trim();
+          if (ch && sc) sous[ch] = [...new Set([...(sous[ch] || []), sc])].sort();
+        });
+        setChapitresReferentiel(ref);
         setChapitresExistants(chapitres);
+        setSousExistants(sous);
         // Reset chapitre selection
-        setForm(prev => ({ ...prev, chapitre: '' }));
+        setForm(prev => ({ ...prev, chapitre: '', sousChapitre: '' }));
         setNouveauChapitre(false);
       } catch (err) {
         console.error(err);
@@ -140,6 +147,7 @@ export default function AjouterCoursPage() {
         matiere: form.matiere,
         type: form.type,
         chapitre: form.chapitre.trim() || '',
+        sousChapitre: form.sousChapitre.trim() || '',
         sourceType,
         ...(sourceType === 'fichier' && ressource && {
           fileUrl: ressource.url,
@@ -167,6 +175,12 @@ export default function AjouterCoursPage() {
       setUploading(false);
     }
   };
+
+  // Après tous les hooks (règle de React) : réservé aux professeurs et administrateurs
+  if (userData?.role !== 'PROF' && userData?.role !== 'ADMIN') {
+    router.push('/dashboard');
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-[#e8eef4] text-[#0f2c4c]">
@@ -215,6 +229,22 @@ export default function AjouterCoursPage() {
                   <div className="w-3 h-3 border border-[#1b7f95] border-t-transparent rounded-full animate-spin" />
                   Chargement des chapitres...
                 </div>
+              ) : chapitresReferentiel.length > 0 ? (
+                <select
+                  value={form.chapitre}
+                  onChange={(e) => setForm({ ...form, chapitre: e.target.value, sousChapitre: '' })}
+                  className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] transition-colors"
+                >
+                  <option value="">Sélectionner un chapitre du référentiel</option>
+                  <optgroup label="Référentiel BTS CPI">
+                    {chapitresReferentiel.map(ch => <option key={ch} value={ch}>{ch}</option>)}
+                  </optgroup>
+                  {chapitresExistants.length > 0 && (
+                    <optgroup label="Anciens chapitres (déjà utilisés)">
+                      {chapitresExistants.map(ch => <option key={ch} value={ch}>{ch}</option>)}
+                    </optgroup>
+                  )}
+                </select>
               ) : !nouveauChapitre ? (
                 <div className="flex flex-col gap-2">
                   {/* Chapitres existants */}
@@ -272,6 +302,26 @@ export default function AjouterCoursPage() {
                       ← Choisir un chapitre existant
                     </button>
                   )}
+                </div>
+              )}
+
+              {/* Sous-chapitre (facultatif) */}
+              {form.chapitre && (
+                <div className="mt-3">
+                  <label className="text-xs text-[#4b5d70] mb-1.5 block">
+                    Sous-chapitre <span className="font-normal">(facultatif — ex. Rappels, Liaisons mécaniques)</span>
+                  </label>
+                  <input
+                    type="text"
+                    list="sous-chapitres"
+                    value={form.sousChapitre}
+                    onChange={(e) => setForm({ ...form, sousChapitre: e.target.value })}
+                    placeholder="Saisir ou choisir un sous-chapitre"
+                    className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors"
+                  />
+                  <datalist id="sous-chapitres">
+                    {(sousExistants[form.chapitre] || []).map(sc => <option key={sc} value={sc} />)}
+                  </datalist>
                 </div>
               )}
             </div>

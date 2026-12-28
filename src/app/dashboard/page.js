@@ -120,7 +120,7 @@ function CarteMatiere({ id, sousTitre, liens }) {
       <p className="text-[0.8rem] text-cpi-ink">{sousTitre ?? m.desc}</p>
       <div className="mt-auto pt-3 border-t border-cpi-border flex justify-between gap-2 text-[0.8rem] font-semibold text-cpi-teal">
         {liens.map(([label, href]) => (
-          <Link key={href} href={href} className="inline-flex items-center gap-1 hover:underline">
+          <Link key={label} href={href} className="inline-flex items-center gap-1 hover:underline">
             {label} <IconArrowRight size={14} />
           </Link>
         ))}
@@ -212,7 +212,7 @@ function VueEtudiant({ user, userData, prenom }) {
         surtitre="Espace étudiant"
         prenom={prenom}
         badges={["Étudiant", promo]}
-        actions={<Bouton href="/dashboard/ressources" icon={IconBooks}>Toutes mes ressources</Bouton>}
+        actions={<Bouton href="/dashboard/ressources" icon={IconBooks}>Mes enseignements</Bouton>}
       />
 
       <div className="px-6 md:px-12 pt-8">

@@ -67,7 +67,7 @@ export default function LogicielsSidebar() {
       {/* Premier titre sans trait de séparation */}
       {!collapsed && <div className="px-4 pt-2 pb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-white/55">Plateforme CPI</div>}
       <NavLink href="/dashboard" icon={IconLayoutDashboard} label="Tableau de bord" collapsed={collapsed} exact />
-      <NavLink href="/dashboard/ressources" icon={IconBooks} label="Mes ressources" collapsed={collapsed} />
+      <NavLink href="/dashboard/ressources" icon={IconBooks} label="Mes enseignements" collapsed={collapsed} />
       <NavLink href="/equipe" icon={IconUsers} label="Équipe" collapsed={collapsed} />
       <NavLink href="/stages" icon={IconBriefcase} label="Stage" collapsed={collapsed} />
       <NavLink href="/dashboard/projet" icon={IconFileText} label="Projet" collapsed={collapsed} />
