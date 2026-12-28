@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { useAuth } from "@/lib/AuthContext";
 import {
   createUserWithEmailAndPassword,
@@ -20,6 +20,11 @@ const MATIERES_OPTIONS = [
   { id: "construction",      label: "Construction mécanique",  color: "#0F6E56" },
   { id: "conception",        label: "Conception mécanique",    color: "#534AB7" },
   { id: "industrialisation", label: "Industrialisation",       color: "#993C1D" },
+  // Enseignements généraux (onglet « Enseignements généraux » de la page Équipe)
+  { id: "mathematiques",     label: "Mathématiques",                  color: "#1b6377", general: true },
+  { id: "physique",          label: "Physique-chimie",                color: "#6b3f8a", general: true },
+  { id: "anglais",           label: "Anglais",                        color: "#9a3b2c", general: true },
+  { id: "culture",           label: "Culture générale et expression", color: "#5a6420", general: true },
 ];
 
 export default function InscriptionPage() {
@@ -298,7 +303,7 @@ export default function InscriptionPage() {
           </button>
 
           <p className="text-cpi-navy text-center mt-6">
-            Déjà un compte ? <Link href="/login" className={lien}>Se connecter</Link>
+            Déjà un compte&nbsp;? <Link href="/login" className={lien}>Se connecter</Link>
           </p>
         </>
       )}
@@ -362,11 +367,13 @@ export default function InscriptionPage() {
                   </span>
                 </p>
                 <div className="flex flex-col gap-2">
-                  {MATIERES_OPTIONS.map(m => {
+                  {MATIERES_OPTIONS.map((m, i) => {
                     const selected = form.matieres.includes(m.id);
+                    const titre = i === 0 ? "Enseignements professionnels" : m.general && !MATIERES_OPTIONS[i - 1].general ? "Enseignements généraux" : null;
                     return (
+                      <Fragment key={m.id}>
+                      {titre && <p className="text-xs font-semibold uppercase tracking-wider text-cpi-navy/60 mt-2">{titre}</p>}
                       <button
-                        key={m.id}
                         type="button"
                         aria-pressed={selected}
                         onClick={() => toggleMatiere(m.id)}
@@ -378,6 +385,7 @@ export default function InscriptionPage() {
                         <span className="flex-1">{m.label}</span>
                         {selected && <IconCheck size={18} className="text-cpi-teal" />}
                       </button>
+                      </Fragment>
                     );
                   })}
                 </div>

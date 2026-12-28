@@ -291,7 +291,8 @@ function VueProf({ user, userData, prenom }) {
   const clesMatieres = mesMatieres.join(",");
   useEffect(() => {
     let actif = true;
-    Promise.all(clesMatieres.split(",").map(async (m) => {
+    // Prof sans matière professionnelle (ex. mathématiques) : pas de cahier de texte à lire
+    Promise.all(clesMatieres.split(",").filter(Boolean).map(async (m) => {
       const snap = await getDocs(query(collection(db, "cahierTexte", m, "seances"), where("profId", "==", user.uid)));
       return [m, snap.docs.map((d) => d.data())];
     }))
@@ -313,7 +314,7 @@ function VueProf({ user, userData, prenom }) {
         prenom={prenom}
         badges={["Professeur", ...mesMatieres.map((m) => MATIERES[m].label)]}
         actions={<>
-          <Bouton href={`/dashboard/cahier/${mesMatieres[0]}`} icon={IconNotebook}>Cahier de texte</Bouton>
+          {mesMatieres[0] && <Bouton href={`/dashboard/cahier/${mesMatieres[0]}`} icon={IconNotebook}>Cahier de texte</Bouton>}
           <Bouton href="/dashboard/cours/ajouter" icon={IconPlus} plein>Ajouter une ressource</Bouton>
         </>}
       />
