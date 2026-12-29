@@ -96,4 +96,3 @@ export async function GET(request) {
   });
   return new Response(flux, { headers: enTetes });
 }
-ad
