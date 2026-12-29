@@ -116,12 +116,12 @@ const Avatar = ({ size = 32 }) => {
         </Link>
 
         {/* Liens desktop */}
-        <div className={`hidden lg:flex items-center ${mounted && user ? 'gap-5 xl:gap-7' : 'gap-8'}`}>
+        <div className={`hidden lg:flex items-center ${mounted && user ? 'gap-4 xl:gap-7' : 'gap-8'}`}>
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-[0.9375rem] font-semibold transition-colors pb-1 border-b-2 ${
+              className={`whitespace-nowrap text-[0.875rem] xl:text-[0.9375rem] font-semibold transition-colors pb-1 border-b-2 ${
                 pathname === link.href
                   ? 'text-cpi-teal border-cpi-teal'
                   : 'text-cpi-navy border-transparent hover:text-cpi-teal'

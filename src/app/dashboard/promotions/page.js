@@ -8,9 +8,9 @@ import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/lib/AuthContext';
 import {
-  IconChevronLeft, IconChevronRight, IconSchool, IconCalculator, IconAward, IconArrowRight, IconPhoto,
+  IconChevronLeft, IconChevronRight, IconSchool, IconUsers, IconCalculator, IconAward, IconArrowRight, IconPhoto,
 } from '@tabler/icons-react';
-import { POURSUITE, APRES } from '@/lib/promotions';
+import { POURSUITE, APRES, calculer, pct } from '@/lib/promotions';
 
 const nombre = (v) => (v === undefined || v === null || v === '' ? null : Number(v));
 const fr = (v) => String(v).replace('.', ',');
@@ -57,8 +57,10 @@ export default function PromotionsPage() {
 
   const index = promos.findIndex((p) => p.annee === annee);
   const p = promos[index];
-  const poursuite = useMemo(() => Object.fromEntries(POURSUITE.map((x) => [x.cle, nombre(p?.poursuite?.[x.cle]) || 0])), [p]);
-  const apres = useMemo(() => Object.fromEntries(APRES.map((x) => [x.cle, nombre(p?.apres?.[x.cle]) || 0])), [p]);
+  // Les nombres saisis par l'admin ; les pourcentages sont calculés (voir src/lib/promotions.js)
+  const c = useMemo(() => calculer(p), [p]);
+  const poursuite = c.poursuite;
+  const apresPct = useMemo(() => Object.fromEntries(APRES.map((x) => [x.cle, pct(c.apres[x.cle], c.diplomes)])), [c]);
 
   // Barres à l'échelle de la plus grande valeur (comme la maquette), pour qu'elles restent lisibles
   const maxPoursuite = Math.max(...Object.values(poursuite), 1);
@@ -115,10 +117,10 @@ export default function PromotionsPage() {
               <h2 className="font-display font-black text-3xl md:text-4xl">Promotion {p.annee}</h2>
               <p className="text-white/80 mt-1">BTS CPI · {p.debut || p.annee - 2}–{p.annee}</p>
               <div className="h-px bg-white/25 my-5" />
-              {nombre(p.tauxReussite) !== null && (
+              {c.taux !== null && (
                 <>
-                  <p className="font-display font-black text-5xl md:text-6xl">{fr(p.tauxReussite)} %</p>
-                  <p className="text-white/85 mt-1">Taux de réussite</p>
+                  <p className="font-display font-black text-5xl md:text-6xl">{fr(c.taux)} %</p>
+                  <p className="text-white/85 mt-1">Taux de réussite · {c.diplomes} diplômés sur {c.effectif}</p>
                 </>
               )}
               {p.photoUrl && (
@@ -130,10 +132,11 @@ export default function PromotionsPage() {
           </section>
 
           {/* Chiffres clés */}
-          <section className="mt-5 bg-white border border-cpi-border rounded-2xl p-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+          <section className="mt-5 bg-white border border-cpi-border rounded-2xl p-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-6 items-center">
             <h3 className="font-display font-bold text-xl text-cpi-navy">Résultats de la promotion</h3>
             {[
-              { icon: IconSchool, label: 'Diplômés', val: nombre(p.diplomes), cls: 'bg-[#e4f1f8] text-cpi-teal' },
+              { icon: IconUsers, label: 'Effectif', val: c.effectif || null, cls: 'bg-[#eef0f8] text-[#3f4a8a]' },
+              { icon: IconSchool, label: 'Diplômés', val: c.effectif ? c.diplomes : null, cls: 'bg-[#e4f1f8] text-cpi-teal' },
               { icon: IconCalculator, label: 'Moyenne générale', val: nombre(p.moyenne) !== null ? `${fr(p.moyenne)}/20` : null, cls: 'bg-[#e3f4ec] text-[#1f6b4f]' },
               { icon: IconAward, label: 'Meilleure moyenne', val: nombre(p.meilleureMoyenne) !== null ? `${fr(p.meilleureMoyenne)}/20` : null, cls: 'bg-[#e4ecf8] text-[#2c5a94]' },
             ].map(({ icon: Icon, label, val, cls }) => (
@@ -151,15 +154,15 @@ export default function PromotionsPage() {
             {/* Poursuite d'études : barres */}
             <section className="bg-white border border-cpi-border rounded-2xl p-6">
               <h3 className="font-display font-bold text-xl text-cpi-navy">Poursuite d&apos;études</h3>
-              <p className="text-sm text-cpi-ink mt-1 mb-5">Répartition des diplômés poursuivant des études (en %).</p>
+              <p className="text-sm text-cpi-ink mt-1 mb-5">Répartition des <b>{c.etudes}</b> diplômés qui poursuivent des études.</p>
               <div className="flex flex-col gap-4">
                 {POURSUITE.map((x) => (
-                  <div key={x.cle} className="grid grid-cols-[150px_1fr_48px] items-center gap-3">
+                  <div key={x.cle} className="grid grid-cols-[130px_1fr_auto] sm:grid-cols-[160px_1fr_auto] items-center gap-3">
                     <span className="text-sm text-cpi-navy">{x.label}</span>
                     <div className="h-5 rounded bg-[#edf2f7] overflow-hidden">
                       <div className="h-full rounded" style={{ width: `${(poursuite[x.cle] / maxPoursuite) * 100}%`, backgroundColor: x.couleur }} />
                     </div>
-                    <span className="text-sm font-semibold text-cpi-navy text-right">{poursuite[x.cle]} %</span>
+                    <span className="text-sm text-cpi-navy text-right whitespace-nowrap"><b>{poursuite[x.cle]}</b> · {pct(poursuite[x.cle], c.etudes)} %</span>
                   </div>
                 ))}
               </div>
@@ -168,14 +171,17 @@ export default function PromotionsPage() {
             {/* Après le BTS : anneau */}
             <section className="bg-white border border-cpi-border rounded-2xl p-6">
               <h3 className="font-display font-bold text-xl text-cpi-navy">Après le BTS</h3>
-              <p className="text-sm text-cpi-ink mt-1 mb-4">Situation des diplômés à l&apos;issue de la formation (en %).</p>
+              <p className="text-sm text-cpi-ink mt-1 mb-4">Situation des <b>{c.diplomes}</b> diplômés à l&apos;issue de la formation.</p>
               <div className="flex flex-col sm:flex-row items-center gap-6">
-                <Anneau valeurs={apres} />
+                <Anneau valeurs={apresPct} />
                 <ul className="flex flex-col gap-3">
                   {APRES.map((x) => (
-                    <li key={x.cle} className="flex items-center gap-3 text-cpi-navy">
-                      <span className="w-4 h-4 rounded" style={{ backgroundColor: x.couleur }} />
-                      {x.label} : <b>{apres[x.cle]} %</b>
+                    <li key={x.cle} className="flex items-start gap-3 text-cpi-navy">
+                      <span className="w-4 h-4 rounded mt-0.5 shrink-0" style={{ backgroundColor: x.couleur }} />
+                      <span>
+                        {x.label}
+                        <span className="block text-sm text-cpi-ink whitespace-nowrap"><b className="text-cpi-navy">{c.apres[x.cle]}</b> diplômés · <b className="text-cpi-navy">{apresPct[x.cle]} %</b></span>
+                      </span>
                     </li>
                   ))}
                 </ul>

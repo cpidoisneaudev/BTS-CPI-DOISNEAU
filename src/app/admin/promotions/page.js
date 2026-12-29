@@ -8,18 +8,16 @@ import { useRouter } from 'next/navigation';
 import { collection, getDocs, doc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useAuth } from '@/lib/AuthContext';
-import { POURSUITE, APRES } from '@/lib/promotions';
+import { POURSUITE, calculer, erreursPromotion, pct } from '@/lib/promotions';
 import { IconPhoto, IconPencil, IconTrash, IconPlus, IconArrowLeft } from '@tabler/icons-react';
 
 const VIDE = {
-  annee: '', debut: '', photoUrl: '', tauxReussite: '', diplomes: '', moyenne: '', meilleureMoyenne: '',
+  annee: '', debut: '', photoUrl: '', effectif: '', diplomes: '', moyenne: '', meilleureMoyenne: '', emploi: '',
   poursuite: Object.fromEntries(POURSUITE.map((x) => [x.cle, ''])),
-  apres: Object.fromEntries(APRES.map((x) => [x.cle, ''])),
 };
 const TAILLE_MAX = 10 * 1024 * 1024;
 // Nombre ou vide (« 12,8 » accepté)
 const num = (v) => (v === '' || v === null || v === undefined ? null : Number(String(v).replace(',', '.')));
-const somme = (obj) => Object.values(obj).reduce((s, v) => s + (num(v) || 0), 0);
 
 const champ = 'w-full bg-white border border-cpi-border rounded-lg px-3 py-2 text-sm text-cpi-navy focus:outline-none focus:border-cpi-teal';
 
@@ -31,6 +29,8 @@ export default function AdminPromotionsPage() {
   const [photo, setPhoto] = useState(null);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState('');
+  const calc = useMemo(() => calculer(form || {}), [form]);
+  const incoherences = form ? erreursPromotion(form).filter((m) => !m.startsWith("Indiquez")) : [];
   const apercu = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function AdminPromotionsPage() {
   const ouvrir = (p) => {
     setErreur('');
     setPhoto(null);
-    setForm(p ? { ...VIDE, ...p, poursuite: { ...VIDE.poursuite, ...p.poursuite }, apres: { ...VIDE.apres, ...p.apres } } : { ...VIDE });
+    setForm(p ? { ...VIDE, ...p, poursuite: { ...VIDE.poursuite, ...p.poursuite } } : { ...VIDE });
   };
 
   const maj = (cle, val) => setForm((f) => ({ ...f, [cle]: val }));
@@ -61,10 +61,11 @@ export default function AdminPromotionsPage() {
     const annee = parseInt(form.annee, 10);
     if (!annee || annee < 2000 || annee > 2100) return setErreur("Indiquez l'année de la promotion (année du diplôme, ex. 2026).");
     if (photo && photo.size > TAILLE_MAX) return setErreur('Photo trop lourde (plus de 10 Mo) : réduisez-la puis réessayez.');
-    for (const [k, max] of [['tauxReussite', 100], ['moyenne', 20], ['meilleureMoyenne', 20]]) {
+    for (const k of ['moyenne', 'meilleureMoyenne']) {
       const v = num(form[k]);
-      if (v !== null && (isNaN(v) || v < 0 || v > max)) return setErreur(`Valeur incorrecte : ${k === 'tauxReussite' ? 'taux de réussite (0 à 100)' : 'moyenne (0 à 20)'}.`);
+      if (v !== null && (isNaN(v) || v < 0 || v > 20)) return setErreur('Valeur incorrecte : une moyenne doit être entre 0 et 20.');
     }
+    if (erreursPromotion(form).length) return setErreur(erreursPromotion(form)[0]);
 
     setEnvoi(true);
     try {
@@ -87,12 +88,13 @@ export default function AdminPromotionsPage() {
         annee,
         debut: parseInt(form.debut, 10) || annee - 2,
         photoUrl,
-        tauxReussite: num(form.tauxReussite),
-        diplomes: num(form.diplomes),
+        // Nombres d'étudiants uniquement : les pourcentages sont calculés à l'affichage
+        effectif: num(form.effectif) ?? 0,
+        diplomes: num(form.diplomes) ?? 0,
         moyenne: num(form.moyenne),
         meilleureMoyenne: num(form.meilleureMoyenne),
         poursuite: nombres(form.poursuite),
-        apres: nombres(form.apres),
+        emploi: num(form.emploi) ?? 0,
         dateModification: serverTimestamp(),
       });
       // Si l'année a été changée en modifiant une promotion, on retire l'ancienne fiche
@@ -150,8 +152,8 @@ export default function AdminPromotionsPage() {
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-cpi-navy">Promotion {p.annee}</p>
                     <p className="text-xs text-cpi-ink">
-                      {p.debut}–{p.annee}{p.tauxReussite !== null && p.tauxReussite !== undefined ? ` · ${p.tauxReussite} % de réussite` : ''}
-                      {p.diplomes ? ` · ${p.diplomes} diplômés` : ''}
+                      {p.debut}–{p.annee}
+                      {p.effectif ? ` · ${p.diplomes} diplômés sur ${p.effectif} (${String(calculer(p).taux).replace('.', ',')} %)` : ' · à compléter'}
                     </p>
                   </div>
                   <button type="button" onClick={() => ouvrir(p)} className="p-2 rounded-lg border border-cpi-border text-cpi-navy hover:border-cpi-teal" aria-label={`Modifier la promotion ${p.annee}`}>
@@ -192,12 +194,12 @@ export default function AdminPromotionsPage() {
           </div>
 
           <fieldset className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <legend className="font-semibold text-cpi-navy mb-2">Résultats</legend>
-            <label className="text-xs text-cpi-ink">Taux de réussite (%)
-              <input inputMode="decimal" value={form.tauxReussite} onChange={(e) => maj('tauxReussite', e.target.value)} placeholder="92,67" className={`${champ} mt-1`} />
+            <legend className="font-semibold text-cpi-navy mb-2">Résultats <span className="text-xs font-normal text-cpi-ink">(nombres d&apos;étudiants)</span></legend>
+            <label className="text-xs text-cpi-ink">Effectif de la promo *
+              <input type="number" min="0" value={form.effectif} onChange={(e) => maj('effectif', e.target.value)} placeholder="30" className={`${champ} mt-1`} />
             </label>
             <label className="text-xs text-cpi-ink">Diplômés
-              <input type="number" min="0" value={form.diplomes} onChange={(e) => maj('diplomes', e.target.value)} placeholder="28" className={`${champ} mt-1`} />
+              <input type="number" min="0" value={form.diplomes} onChange={(e) => maj('diplomes', e.target.value)} placeholder="27" className={`${champ} mt-1`} />
             </label>
             <label className="text-xs text-cpi-ink">Moyenne générale (/20)
               <input inputMode="decimal" value={form.moyenne} onChange={(e) => maj('moyenne', e.target.value)} placeholder="12,8" className={`${champ} mt-1`} />
@@ -207,27 +209,25 @@ export default function AdminPromotionsPage() {
             </label>
           </fieldset>
 
-          {[
-            { groupe: 'poursuite', titre: "Poursuite d'études (%)", cats: POURSUITE },
-            { groupe: 'apres', titre: 'Après le BTS (%)', cats: APRES },
-          ].map(({ groupe, titre, cats }) => {
-            const total = somme(form[groupe]);
-            return (
-              <fieldset key={groupe} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <legend className="font-semibold text-cpi-navy mb-2">
-                  {titre}
-                  <span className={`ml-2 text-xs font-normal ${total === 100 || total === 0 ? 'text-cpi-ink' : 'text-[#b45309]'}`}>
-                    total : {total} %{total !== 100 && total !== 0 ? ' (devrait faire 100 %)' : ''}
-                  </span>
-                </legend>
-                {cats.map((c) => (
-                  <label key={c.cle} className="text-xs text-cpi-ink">{c.label}
-                    <input inputMode="decimal" value={form[groupe][c.cle]} onChange={(e) => majGroupe(groupe, c.cle, e.target.value)} placeholder="0" className={`${champ} mt-1`} />
-                  </label>
-                ))}
-              </fieldset>
-            );
-          })}
+          <fieldset className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <legend className="font-semibold text-cpi-navy mb-2">Après le BTS <span className="text-xs font-normal text-cpi-ink">(nombre de diplômés dans chaque situation)</span></legend>
+            {POURSUITE.map((x) => (
+              <label key={x.cle} className="text-xs text-cpi-ink">{x.label}
+                <input type="number" min="0" value={form.poursuite[x.cle]} onChange={(e) => majGroupe('poursuite', x.cle, e.target.value)} placeholder="0" className={`${champ} mt-1`} />
+              </label>
+            ))}
+            <label className="text-xs text-cpi-ink">En emploi
+              <input type="number" min="0" value={form.emploi} onChange={(e) => maj('emploi', e.target.value)} placeholder="0" className={`${champ} mt-1`} />
+            </label>
+          </fieldset>
+
+          {/* Récapitulatif calculé en direct : ce que verra la page « Nos promotions » */}
+          <div className="rounded-xl bg-cpi-bg border border-cpi-border px-4 py-3 text-sm text-cpi-navy">
+            <p className="font-semibold mb-1">Ce qui sera affiché</p>
+            <p>Taux de réussite : <b>{calc.taux !== null ? `${String(calc.taux).replace('.', ',')} %` : '—'}</b> ({calc.diplomes} diplômés sur {calc.effectif})</p>
+            <p>Poursuite d&apos;études : <b>{calc.etudes}</b> ({pct(calc.etudes, calc.diplomes)} %) · Emploi : <b>{calc.emploi}</b> ({pct(calc.emploi, calc.diplomes)} %) · Autre / non renseigné : <b>{calc.autre}</b> ({pct(calc.autre, calc.diplomes)} %)</p>
+            {incoherences.map((m) => <p key={m} className="text-[#b45309] mt-1">⚠️ {m}</p>)}
+          </div>
 
           <div className="flex gap-3">
             <button type="submit" disabled={envoi}
