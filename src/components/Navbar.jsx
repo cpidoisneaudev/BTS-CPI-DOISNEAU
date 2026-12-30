@@ -55,7 +55,7 @@ const publicLinks = [
   { href: '/formation', label: 'Formation' },
   { href: '/epreuves', label: 'Épreuves' },
   { href: '/stages', label: 'Stage' },
-  { href: '/projet', label: 'Projet' },
+  { href: '/projet', label: 'Projets' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -65,7 +65,7 @@ const privateLinks = [
   { href: '/equipe', label: 'Équipe' },
   { href: '/logiciels', label: 'Logiciels' },
   { href: '/stages', label: 'Stage' },
-  { href: '/dashboard/projet', label: 'Projet' },
+  { href: '/dashboard/projet', label: 'Projets' },
   { href: '/epreuves', label: 'Épreuves' },
   { href: '/dashboard/promotions', label: 'Promotions' },
 ];

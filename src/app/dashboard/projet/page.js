@@ -1,39 +1,23 @@
-// /dashboard/projet/page.js — V2 COMPLET
+// /dashboard/projet/page.js — V3 : refonte « Nos projets » (formulaire d'ajout conservé)
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import {
+  IconHome, IconLock, IconCalendar, IconTarget, IconArrowRight, IconRulerMeasure, IconBuildingFactory, IconCpu, IconTool,
+  IconAlertTriangle, IconFileText, IconPencil, IconUsers, IconCircleCheck, IconSettingsCog, IconPlus, IconSearch,
+  IconUsersGroup, IconBuilding, IconSchool, IconChevronDown,
+} from "@tabler/icons-react";
+import { TYPES_PROJET, typeDuProjet } from "@/lib/projets";
+import CarteProjet from "@/components/projets/CarteProjet";
+import useProjets from "@/components/projets/useProjets";
 import {
   collection, onSnapshot, query, orderBy,
   getDocs, addDoc, serverTimestamp
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/lib/AuthContext";
-
-function useMediaQuery(q) {
-  const [matches, setMatches] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia(q);
-    setMatches(media.matches);
-    const listener = () => setMatches(media.matches);
-    media.addEventListener("change", listener);
-    return () => media.removeEventListener("change", listener);
-  }, [q]);
-  return matches;
-}
-
-function typeBadgeStyle(type) {
-  if (type === "Prototypage")       return { background: "rgba(27,127,149,0.18)", color: "#1b7f95", border: "1px solid rgba(27,127,149,0.35)" };
-  if (type === "Collaboratif CPRP") return { background: "rgba(224,123,57,0.18)", color: "#c8621e", border: "1px solid rgba(224,123,57,0.35)" };
-  if (type === "Projet final")      return { background: "rgba(157,149,232,0.18)", color: "#6f63d0", border: "1px solid rgba(157,149,232,0.35)" };
-  return { background: "#d3dce5", color: "#4b5d70", border: "1px solid #c5d2df" };
-}
-
-function niveauBadge(niveau) {
-  if (niveau === "Débutant")      return { background: "#dcf3e3", color: "#1a7f37" };
-  if (niveau === "Intermédiaire") return { background: "#fbeed8", color: "#9a6700" };
-  return                                 { background: "#fbe0e0", color: "#cf222e" };
-}
 
 async function uploadImageCloudinary(file) {
   const formData = new FormData();
@@ -345,338 +329,249 @@ function ModalAjoutProjet({ onClose, onSuccess, userData }) {
   );
 }
 
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Page « Nos projets » (espace privé) — refonte 2026 : charte du site, 3 types
+// d'épreuves, formations, partenariats, galerie filtrable (filtres dans l'adresse).
+// ─────────────────────────────────────────────────────────────────────────────
+
+const FORMATIONS = [
+  { nom: 'BTS CPI', texte: 'Conception, modélisation, dimensionnement et validation des solutions techniques.', icon: IconRulerMeasure, couleur: '#1b7f95' },
+  { nom: 'BTS CPRP', texte: 'Industrialisation, optimisation des procédés et fabrication mécanique.', icon: IconBuildingFactory, couleur: '#c8621e' },
+  { nom: 'BTS CIEL', texte: 'Électronique, informatique, programmation et systèmes connectés.', icon: IconCpu, couleur: '#6f63d0' },
+  { nom: 'Bac Pro TPRPM', texte: 'Usinage et réalisation des pièces mécaniques.', icon: IconTool, couleur: '#1a7f37' },
+];
+const APPORTS = [
+  { icon: IconAlertTriangle, texte: 'Problématiques industrielles réelles' },
+  { icon: IconFileText, texte: 'Cahiers des charges' },
+  { icon: IconPencil, texte: 'Études de conception' },
+  { icon: IconUsers, texte: 'Revues de projet' },
+  { icon: IconCircleCheck, texte: 'Développement et validation de solutions techniques' },
+];
+const NB_INITIAL = 8;
+const valeursDistinctes = (liste, champ) =>
+  [...new Set(liste.flatMap((p) => (Array.isArray(p[champ]) ? p[champ] : [p[champ]])).filter(Boolean))].sort((a, b) => String(b).localeCompare(String(a), 'fr', { numeric: true }));
+
+function Selecteur({ icon: Icon, label, valeur, options, onChange }) {
+  if (!options.length) return null;
+  return (
+    <label className="flex items-center gap-2 border border-cpi-border rounded-xl px-3 py-2 text-[13px] font-semibold text-cpi-navy bg-white">
+      <Icon size={16} className="text-cpi-teal shrink-0" />
+      <select value={valeur} onChange={(e) => onChange(e.target.value)} aria-label={label} className="bg-transparent outline-none cursor-pointer">
+        <option value="">{label} : tous</option>
+        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+      </select>
+    </label>
+  );
+}
+
 export default function DashboardProjetPage() {
-  const { user, userData } = useAuth();
+  const { userData } = useAuth();
   const router = useRouter();
-  const isMobile = useMediaQuery("(max-width: 768px)");
-
-  const [projets, setProjets] = useState([]);
-  const [ressourcesCounts, setRessourcesCounts] = useState({});
-  const [loadingProjets, setLoadingProjets] = useState(true);
-  const [filtreActif, setFiltreActif] = useState("Tous");
+  const params = useSearchParams();
+  const { projets, chargement, erreur, estProf } = useProjets();
   const [showModal, setShowModal] = useState(false);
-  const [successMsg, setSuccessMsg] = useState(false);
+  const [succes, setSucces] = useState(false);
 
-  const isProf = userData?.role === "PROF" || userData?.role === "ADMIN";
-
-  useEffect(() => { if (user === null) router.push("/login"); }, [user]);
-
-  useEffect(() => {
-    if (!user) return;
-    const unsub = onSnapshot(
-      query(collection(db, "projets"), orderBy("createdAt", "desc")),
-      async (snap) => {
-        const data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const visibles = isProf ? data : data.filter(p => p.statut === "publié");
-        setProjets(visibles);
-        setLoadingProjets(false);
-        const counts = {};
-        await Promise.all(data.map(async (p) => {
-          try {
-            const r = await getDocs(collection(db, "projets", p.id, "ressources"));
-            counts[p.id] = r.size;
-          } catch { counts[p.id] = 0; }
-        }));
-        setRessourcesCounts(counts);
-      }
-    );
-    return () => unsub();
-  }, [user, isProf]);
-
-  if (!user || !userData) return null;
-
-  const FILTRES = ["Tous", "Prototypage", "Collaboratif CPRP", "Projet final"];
-
-  const projetsFiltres = filtreActif === "Tous"
-    ? projets
-    : projets.filter(p => p.type === filtreActif);
-
-  const handleSuccess = () => {
-    setSuccessMsg(true);
-    setTimeout(() => setSuccessMsg(false), 3000);
+  // Filtres lus dans l'adresse : ils restent en place au retour d'une fiche projet
+  const filtres = {
+    type: params.get('type') || '',
+    q: params.get('q') || '',
+    promo: params.get('promo') || '',
+    partenaire: params.get('partenaire') || '',
+    formation: params.get('formation') || '',
+    tous: params.get('tous') === '1',
+  };
+  const setFiltre = (cle, val) => {
+    const p = new URLSearchParams(params.toString());
+    if (val) p.set(cle, val); else p.delete(cle);
+    router.replace(`/dashboard/projet${p.toString() ? `?${p}` : ''}`, { scroll: false });
   };
 
-  // ✅ IMAGES MODIFIÉES ICI
-  const TYPES_INFO = [
-    {
-      icon: "🖨️",
-      titre: "Projet de prototypage",
-      desc: "Conception, fabrication de pièces, assemblage et tests pour valider la faisabilité.",
-      tags: ["Impression 3D", "Assemblage", "Tests"],
-      tagColor: "#1b7f95", tagBg: "rgba(27,127,149,0.2)",
-      image: "/prototypage.jpg",
-      accent: "#1b7f95", iconBg: "#dbe8f5",
-    },
-    {
-      icon: "🤝",
-      titre: "Projet collaboratif avec CPRP",
-      desc: "Collaboration avec les techniciens d'usinage (CPRP) pour concevoir et fabriquer des sous-ensembles.",
-      tags: ["CAO", "Usinage CNC", "Métrologie"],
-      tagColor: "#c8621e", tagBg: "rgba(224,123,57,0.2)",
-      image: "/collaboratif.jpg",
-      accent: "#c8621e", iconBg: "#3a2010",
-    },
-    {
-      icon: "🏆",
-      titre: "Projet final U51 (6 mois)",
-      desc: "Projet industriel complet répondant à un besoin réel d'entreprise ou de centre de recherche.",
-      tags: ["CAO avancée", "Simulation", "Soutenance"],
-      tagColor: "#6f63d0", tagBg: "rgba(157,149,232,0.2)",
-      image: "/projetU51.jpg",
-      accent: "#6f63d0", iconBg: "#1a1a3a",
-    },
-  ];
+  // Position de défilement rendue au retour d'une fiche
+  useEffect(() => {
+    if (chargement) return;
+    const y = Number(sessionStorage.getItem('projetsScroll') || 0);
+    if (y) { window.scrollTo(0, y); sessionStorage.removeItem('projetsScroll'); }
+  }, [chargement]);
+  const memoriserPosition = () => {
+    sessionStorage.setItem('projetsScroll', String(window.scrollY));
+    sessionStorage.setItem('projetsRetour', `/dashboard/projet${params.toString() ? `?${params}` : ''}`);
+  };
+
+  const publies = projets.filter((p) => p.statut === 'publié');
+  const promos = valeursDistinctes(projets, 'annee');
+  const partenaires = valeursDistinctes(projets, 'partenaire');
+  const formations = valeursDistinctes(projets, 'formations');
+
+  const filtres_ = useMemo(() => {
+    const q = filtres.q.trim().toLowerCase();
+    return projets.filter((p) => {
+      const t = typeDuProjet(p);
+      if (filtres.type && t?.cle !== filtres.type) return false;
+      if (filtres.promo && String(p.annee) !== filtres.promo) return false;
+      if (filtres.partenaire && p.partenaire !== filtres.partenaire) return false;
+      if (filtres.formation && !(p.formations || []).includes(filtres.formation)) return false;
+      if (q && ![p.titre, p.description, p.partenaire, ...(p.travaux || [])].join(' ').toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [projets, filtres.type, filtres.promo, filtres.partenaire, filtres.formation, filtres.q]);
+  const affiches = filtres.tous ? filtres_ : filtres_.slice(0, NB_INITIAL);
+
+  if (!userData) return null;
 
   return (
-    <div style={{ minHeight: "100vh", background: "#e8eef4", color: "#0f2c4c", fontFamily: "sans-serif", overflowX: "hidden" }}>
-
-      {showModal && (
-        <ModalAjoutProjet
-          onClose={() => setShowModal(false)}
-          onSuccess={handleSuccess}
-          userData={userData}
-        />
-      )}
-
-      {successMsg && (
-        <div style={{ position: "fixed", top: 80, right: 20, zIndex: 999, background: "#dcf3e3", border: "1px solid #1a7f37", borderRadius: 10, padding: "12px 18px", color: "#1a7f37", fontSize: 13, fontWeight: 600, boxShadow: "0 4px 20px rgba(0,0,0,0.4)", display: "flex", alignItems: "center", gap: 8 }}>
-          ✓ Projet ajouté avec succès !
-        </div>
-      )}
-
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "16px 12px" : "32px 24px", boxSizing: "border-box", width: "100%" }}>
-
-        {/* HERO */}
-        <div style={{ borderRadius: 16, overflow: "hidden", position: "relative", marginBottom: 28, minHeight: isMobile ? 260 : 320 }}>
-          <div style={{ position: "absolute", inset: 0, backgroundImage: "url('/hero_projets.png')", backgroundSize: "cover", backgroundPosition: "center", zIndex: 0 }} />
-          <div style={{ position: "absolute", inset: 0, background: isMobile ? "rgba(255,255,255,0.85)" : "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0.35) 100%)", zIndex: 1 }} />
-          <div style={{ position: "relative", zIndex: 2, padding: isMobile ? "28px 20px" : "52px 44px", maxWidth: 600 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(27,127,149,0.2)", border: "1px solid rgba(27,127,149,0.4)", borderRadius: 99, padding: "4px 12px", fontSize: 10, color: "#1b7f95", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 16 }}>
-              🎓 Projets BTS CPI
-            </div>
-            <h1 style={{ fontSize: isMobile ? 24 : 36, fontWeight: 800, color: "#0f2c4c", marginBottom: 12, lineHeight: 1.2 }}>
-              Concevoir. Prototyper.<br />
-              <span style={{ color: "#1b7f95" }}>Innover.</span>
-            </h1>
-            <p style={{ fontSize: isMobile ? 13 : 15, color: "#4b5d70", marginBottom: 24, lineHeight: 1.7, maxWidth: 460 }}>
-              Retrouvez ici tous les projets réalisés par les étudiants BTS CPI du Lycée Robert Doisneau — de l'idée au prototype, chaque projet témoigne d'un savoir-faire concret.
-            </p>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
-              {[
-                { label: "🎓 Apprendre en faisant", color: "#1a7f37", bg: "#dcf3e3" },
-                { label: "🤝 Collaborer et innover", color: "#9a6700", bg: "#fbeed8" },
-                { label: "🎯 Besoins industriels réels", color: "#1b7f95", bg: "rgba(27,127,149,0.18)" },
-              ].map(({ label, color, bg }) => (
-                <span key={label} style={{ display: "inline-flex", alignItems: "center", padding: "5px 12px", fontSize: 11, color, background: bg, borderRadius: 99, border: `1px solid ${color}33`, fontWeight: 500 }}>{label}</span>
-              ))}
-            </div>
-            <div style={{ display: "flex", gap: isMobile ? 16 : 28, flexWrap: "wrap" }}>
-              {[
-                { val: projets.length, label: "Projets" },
-                { val: "3", label: "Types" },
-                { val: "2", label: "Promos" },
-              ].map(({ val, label }) => (
-                <div key={label}>
-                  <div style={{ fontSize: isMobile ? 20 : 26, fontWeight: 800, color: "#0f2c4c" }}>{val}</div>
-                  <div style={{ fontSize: 11, color: "#6a7b8d" }}>{label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 3 TYPES DE PROJETS */}
-        <div style={{ marginBottom: 28 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-            <div style={{ width: 4, height: 18, background: "#1b7f95", borderRadius: 2 }} />
-            <h2 style={{ fontSize: isMobile ? 14 : 17, fontWeight: 700, color: "#0f2c4c" }}>Nos 3 types de projets</h2>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 12 }}>
-            {TYPES_INFO.map((type, i) => (
-              <div key={i}
-                style={{ borderRadius: 14, overflow: "hidden", border: "1px solid #d3dce5", cursor: "pointer", transition: "border-color 0.2s, transform 0.2s", position: "relative", minHeight: isMobile ? 170 : 210 }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = type.accent; e.currentTarget.style.transform = "translateY(-3px)"; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = "#d3dce5"; e.currentTarget.style.transform = "translateY(0)"; }}>
-                <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${type.image}')`, backgroundSize: "cover", backgroundPosition: "center", zIndex: 0 }} />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 100%)", zIndex: 1 }} />
-                <div style={{ position: "relative", zIndex: 2, padding: isMobile ? 16 : 20 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: 9, background: type.iconBg, border: `1px solid ${type.accent}44`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, marginBottom: 12 }}>
-                    {type.icon}
-                  </div>
-                  <h3 style={{ fontSize: isMobile ? 13 : 14, fontWeight: 700, color: "#0f2c4c", marginBottom: 6, lineHeight: 1.3 }}>{type.titre}</h3>
-                  <p style={{ fontSize: 11, color: "#34475a", lineHeight: 1.6, marginBottom: 10 }}>{type.desc}</p>
-                  <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
-                    {type.tags.map(tag => (
-                      <span key={tag} style={{ fontSize: 10, padding: "2px 8px", borderRadius: 4, background: type.tagBg, color: type.tagColor, fontWeight: 600, border: `1px solid ${type.accent}33` }}>{tag}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8">
+      {/* Bandeau */}
+      <section className="grid lg:grid-cols-[1.1fr_0.9fr] bg-cpi-navy rounded-2xl overflow-hidden text-white">
+        <div className="p-7 md:p-9">
+          <p className="text-xs text-white/70 flex items-center gap-1.5"><IconHome size={13} /> Espace CPI / Projets</p>
+          <h1 className="font-display font-black text-4xl md:text-[2.6rem] mt-4">Nos projets</h1>
+          <p className="font-display italic text-xl md:text-2xl text-[#8fd3e3] mt-1">De l&apos;idée au prototype</p>
+          <div className="w-14 h-1 rounded bg-[#4fb3c8] my-4" />
+          <p className="text-white/90 leading-relaxed max-w-xl">
+            Des projets concrets, menés en équipe : prototypes réalisés au lycée, optimisations conduites avec les autres
+            formations et études répondant à des besoins industriels réels.
+          </p>
+          <div className="flex flex-wrap gap-7 mt-6">
+            {[[publies.length, 'projets publiés'], [partenaires.length, 'partenaires'], [promos.length, 'promotions représentées']].map(([n, l]) => (
+              <div key={l}><p className="font-display font-black text-2xl">{chargement ? '—' : n}</p><p className="text-xs text-white/75">{l}</p></div>
             ))}
           </div>
+          <p className="inline-flex items-center gap-2 mt-5 text-xs bg-white/10 border border-white/20 rounded-full px-3 py-1.5">
+            <IconLock size={14} /> Réservé aux étudiants et à l&apos;équipe du BTS CPI
+          </p>
         </div>
+        <div className="min-h-[220px] bg-cover bg-center" style={{ backgroundImage: 'url(/hero_projets.png)' }} role="img" aria-label="Classeurs des trois types de projets et poste de CAO" />
+      </section>
 
-        {/* PROJETS RÉALISÉS */}
-        <div style={{ marginBottom: 28 }}>
-          <div style={{ display: "flex", alignItems: isMobile ? "flex-start" : "center", justifyContent: "space-between", marginBottom: 14, flexWrap: "wrap", gap: 10 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 4, height: 18, background: "#1b7f95", borderRadius: 2 }} />
-              <h2 style={{ fontSize: isMobile ? 14 : 17, fontWeight: 700, color: "#0f2c4c" }}>
-                Projets réalisés{" "}
-                <span style={{ fontSize: 11, color: "#6a7b8d", fontWeight: 400 }}>(années précédentes)</span>
-              </h2>
-            </div>
-            {isProf && (
-              <button onClick={() => setShowModal(true)}
-                style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 16px", borderRadius: 8, background: "#1b7f95", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
-                onMouseEnter={e => e.currentTarget.style.background = "#15697b"}
-                onMouseLeave={e => e.currentTarget.style.background = "#1b7f95"}>
-                + Ajouter un projet
-              </button>
-            )}
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
-            <div style={{ display: "flex", gap: 6, overflowX: "auto", flex: 1, paddingBottom: 2 }}>
-              {FILTRES.map((f) => (
-                <button key={f} onClick={() => setFiltreActif(f)}
-                  style={{ padding: "5px 12px", borderRadius: 20, fontSize: 11, fontWeight: 500, border: "1px solid", cursor: "pointer", transition: "all 0.15s", flexShrink: 0,
-                    background: filtreActif === f ? "#1b7f95" : "transparent",
-                    borderColor: filtreActif === f ? "#1b7f95" : "#c5d2df",
-                    color: filtreActif === f ? "#fff" : "#4b5d70",
-                  }}>
-                  {f}
-                  {filtreActif === f && f !== "Tous" && (
-                    <span style={{ marginLeft: 4, background: "rgba(255,255,255,0.25)", borderRadius: 99, padding: "0 5px", fontSize: 10 }}>
-                      {projetsFiltres.length}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
-            {!isMobile && (
-              <button
-                onClick={() => router.push("/projet/tous")}
-                style={{ display: "flex", alignItems: "center", gap: 5, padding: "5px 14px", borderRadius: 20, background: "transparent", border: "1px solid #c5d2df", color: "#4b5d70", fontSize: 11, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0, transition: "all 0.15s" }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.color = "#1b7f95"; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = "#c5d2df"; e.currentTarget.style.color = "#4b5d70"; }}>
-                Voir tous les projets →
-              </button>
-            )}
-          </div>
-
-          {loadingProjets ? (
-            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4,1fr)", gap: 12 }}>
-              {[1,2,3,4].map(i => (
-                <div key={i} style={{ background: "#ffffff", border: "1px solid #d3dce5", borderRadius: 12, overflow: "hidden" }}>
-                  <div style={{ width: "100%", aspectRatio: "4/3", background: "#d3dce5" }} />
-                  <div style={{ padding: 12 }}>
-                    <div style={{ height: 12, background: "#d3dce5", borderRadius: 4, marginBottom: 8 }} />
-                    <div style={{ height: 10, background: "#d3dce5", borderRadius: 4, width: "60%" }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : projetsFiltres.length === 0 ? (
-            <div style={{ background: "#ffffff", border: "1px dashed #d3dce5", borderRadius: 12, padding: "50px 20px", textAlign: "center" }}>
-              <div style={{ fontSize: 36, marginBottom: 10 }}>📂</div>
-              <p style={{ color: "#6a7b8d", fontSize: 13, marginBottom: 6 }}>
-                {filtreActif === "Tous" ? "Aucun projet disponible pour l'instant." : `Aucun projet "${filtreActif}" pour l'instant.`}
+      {/* Les 3 types */}
+      <h2 className="font-display font-bold text-2xl text-cpi-navy mt-10">Trois projets au cœur de la formation</h2>
+      <p className="text-sm text-cpi-ink mt-1 mb-4">Chaque type de projet correspond à une épreuve du BTS CPI (référentiel 2015).</p>
+      <div className="grid md:grid-cols-3 gap-5">
+        {TYPES_PROJET.map((t) => (
+          <Link key={t.cle} href={`/dashboard/projet/${t.cle}`} className="group bg-white border border-cpi-border rounded-2xl overflow-hidden flex flex-col hover:shadow-md transition">
+            <div className="h-40 bg-cover bg-center bg-white" style={{ backgroundImage: `url(${t.image})`, borderBottom: `4px solid ${t.couleur}` }} />
+            <div className="p-5 flex flex-col flex-1">
+              <span className="self-start text-[11px] font-extrabold px-2.5 py-1 rounded-md" style={{ color: t.couleur, background: t.fond }}>{t.unite} · coef. {t.coef}</span>
+              <h3 className="font-display font-bold text-lg text-cpi-navy mt-3">{t.label}</h3>
+              <p className="text-[13px] text-cpi-ink leading-relaxed mt-1.5 flex-1">{t.resume}</p>
+              <p className="flex gap-4 text-xs font-semibold text-cpi-navy mt-3">
+                <span className="inline-flex items-center gap-1"><IconCalendar size={14} />{t.reperes[0].val}</span>
+                <span className="inline-flex items-center gap-1"><IconTarget size={14} />{t.competences.map((c) => c.code).join(' · ')}</span>
               </p>
-              {isProf && (
-                <button onClick={() => setShowModal(true)}
-                  style={{ marginTop: 10, padding: "8px 16px", borderRadius: 8, background: "#1b7f95", border: "none", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
-                  + Ajouter le premier projet
-                </button>
-              )}
+              <span className="mt-4 pt-3 border-t border-cpi-border flex justify-between items-center font-bold text-[14px]" style={{ color: t.couleur }}>
+                Découvrir <IconArrowRight size={17} className="group-hover:translate-x-1 transition" />
+              </span>
             </div>
-          ) : (
-            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(auto-fill, minmax(220px,1fr))", gap: isMobile ? 10 : 14 }}>
-              {projetsFiltres.map(projet => {
-                const typeBadge = typeBadgeStyle(projet.type);
-                const niveauStyle = niveauBadge(projet.niveau);
-                return (
-                  <div key={projet.id}
-                    onClick={() => router.push(`/projet/${projet.id}`)}
-                    style={{ background: "#ffffff", border: "1px solid #d3dce5", borderRadius: 12, overflow: "hidden", cursor: "pointer", transition: "all 0.2s" }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = "#1b7f95"; e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(27,127,149,0.12)"; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = "#d3dce5"; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
-                    <div style={{ width: "100%", aspectRatio: "4/3", background: "#e8eef4", position: "relative", overflow: "hidden" }}>
-                      {projet.image
-                        ? <img src={projet.image} alt={projet.titre} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                        : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, background: "linear-gradient(135deg,#ffffff,#eef3f8)" }}>🔧</div>
-                      }
-                      {projet.type && (
-                        <div style={{ position: "absolute", bottom: 8, left: 8, fontSize: 9, padding: "3px 8px", borderRadius: 4, fontWeight: 700, ...typeBadge }}>
-                          {projet.type}
-                        </div>
-                      )}
-                      {projet.niveau && (
-                        <div style={{ position: "absolute", top: 8, left: 8, fontSize: 9, padding: "3px 8px", borderRadius: 4, fontWeight: 600, background: niveauStyle.background, color: niveauStyle.color }}>
-                          {projet.niveau}
-                        </div>
-                      )}
-                      <div style={{ position: "absolute", top: 8, right: 8, width: 24, height: 24, borderRadius: 6, background: "rgba(255,255,255,0.7)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#4b5d70" }}>🔖</div>
-                    </div>
-                    <div style={{ padding: isMobile ? 10 : 12 }}>
-                      <h3 style={{ fontSize: isMobile ? 11 : 13, fontWeight: 700, color: "#0f2c4c", marginBottom: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{projet.titre}</h3>
-                      <p style={{ fontSize: 11, color: "#4b5d70", lineHeight: 1.5, marginBottom: 8, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{projet.description}</p>
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 8, borderTop: "1px solid #d3dce5" }}>
-                        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                          {projet.annee && <span style={{ fontSize: 10, color: "#6a7b8d" }}>📅 {projet.annee}</span>}
-                          {projet.groupe && <span style={{ fontSize: 10, color: "#6a7b8d" }}>👥 {projet.groupe}</span>}
-                          {!projet.annee && !projet.groupe && projet.profNom && (
-                            <span style={{ fontSize: 10, color: "#6a7b8d" }}>👤 {projet.profNom.split(" ")[0]}</span>
-                          )}
-                        </div>
-                        <div style={{ width: 22, height: 22, borderRadius: "50%", background: "#dbe8f5", border: "1px solid #1b7f95", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, color: "#1b7f95" }}>→</div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* CTA BANNIÈRE */}
-        <div style={{ borderRadius: 16, overflow: "hidden", position: "relative", marginBottom: 24, minHeight: isMobile ? 220 : 180 }}>
-          <div style={{ position: "absolute", inset: 0, backgroundImage: "url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1400&q=80')", backgroundSize: "cover", backgroundPosition: "center", zIndex: 0 }} />
-          <div style={{ position: "absolute", inset: 0, background: isMobile ? "rgba(255,255,255,0.9)" : "linear-gradient(90deg, rgba(13,17,13,0.96) 45%, rgba(255,255,255,0.5) 100%)", zIndex: 1 }} />
-          <div style={{ position: "relative", zIndex: 2, padding: isMobile ? "28px 20px" : "40px 44px", maxWidth: 520 }}>
-            <h2 style={{ fontSize: isMobile ? 18 : 24, fontWeight: 800, color: "#0f2c4c", marginBottom: 10, lineHeight: 1.25 }}>
-              Vous avez une idée ?<br />Faisons-la devenir réalité !
-            </h2>
-            <p style={{ fontSize: isMobile ? 12 : 13, color: "#4b5d70", lineHeight: 1.7, marginBottom: 20, maxWidth: 400 }}>
-              Proposez votre projet ou rejoignez une équipe pour relever de nouveaux défis et développer des solutions innovantes.
-            </p>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              {isProf ? (
-                <button onClick={() => setShowModal(true)}
-                  style={{ display: "flex", alignItems: "center", gap: 6, padding: isMobile ? "9px 18px" : "11px 22px", borderRadius: 10, background: "#1b7f95", border: "none", color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
-                  onMouseEnter={e => e.currentTarget.style.background = "#15697b"}
-                  onMouseLeave={e => e.currentTarget.style.background = "#1b7f95"}>
-                  + Ajouter un projet →
-                </button>
-              ) : (
-                <button
-                  style={{ display: "flex", alignItems: "center", gap: 6, padding: isMobile ? "9px 18px" : "11px 22px", borderRadius: 10, background: "#1b7f95", border: "none", color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
-                  onMouseEnter={e => e.currentTarget.style.background = "#15697b"}
-                  onMouseLeave={e => e.currentTarget.style.background = "#1b7f95"}>
-                  Proposer une idée →
-                </button>
-              )}
-              <button
-                style={{ padding: isMobile ? "9px 18px" : "11px 22px", borderRadius: 10, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.18)", color: "#0f2c4c", fontSize: 13, fontWeight: 500, cursor: "pointer" }}
-                onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.14)"}
-                onMouseLeave={e => e.currentTarget.style.background = "rgba(255,255,255,0.08)"}>
-                Rejoindre un projet
-              </button>
-            </div>
-          </div>
-        </div>
-
+          </Link>
+        ))}
       </div>
+
+      {/* Formations + partenariats */}
+      <h2 className="font-display font-bold text-2xl text-cpi-navy mt-10">Des formations qui travaillent ensemble</h2>
+      <p className="text-sm text-cpi-ink mt-1 mb-4">Chaque formation apporte son savoir-faire au projet et s&apos;enrichit de celui des autres.</p>
+      <div className="grid lg:grid-cols-[1.45fr_1fr] gap-5">
+        <section className="bg-white border border-cpi-border rounded-2xl p-6">
+          <h3 className="font-display font-bold text-lg text-cpi-navy">Un réseau de compétences</h3>
+          <p className="text-[13px] text-cpi-ink">Pas une chaîne : des échanges dans les deux sens, autour d&apos;un même produit.</p>
+          <div className="grid sm:grid-cols-[1fr_140px_1fr] gap-3 items-center mt-4">
+            {[FORMATIONS[0], null, FORMATIONS[1], FORMATIONS[2], FORMATIONS[3]].map((f, i) =>
+              f === null ? (
+                <div key="centre" className="hidden sm:flex row-span-2 h-36 rounded-full bg-cpi-bg border-2 border-dashed border-[#9fb4c7] flex-col items-center justify-center text-center text-xs font-bold text-cpi-navy gap-1">
+                  <IconSettingsCog size={28} className="text-cpi-teal" />Le projet
+                  <span className="font-normal text-[11px]">un produit,<br />plusieurs regards</span>
+                </div>
+              ) : (
+                <div key={f.nom} className="border border-cpi-border rounded-xl px-3.5 py-3 text-xs leading-relaxed text-cpi-ink" style={{ borderLeft: `4px solid ${f.couleur}`, gridColumn: i === 3 ? 1 : undefined }}>
+                  <p className="flex items-center gap-1.5 font-bold text-[13.5px] text-cpi-navy mb-0.5"><f.icon size={15} />{f.nom}</p>{f.texte}
+                </div>
+              )
+            )}
+          </div>
+        </section>
+        <section className="bg-white border border-cpi-border rounded-2xl p-6">
+          <h3 className="font-display font-bold text-lg text-cpi-navy">Partenariats industriels</h3>
+          <p className="text-[13px] text-cpi-ink">Les entreprises nous confient de vrais sujets :</p>
+          <ul className="mt-3">
+            {APPORTS.map(({ icon: Icon, texte }) => (
+              <li key={texte} className="flex gap-2.5 items-start py-1.5 border-b border-dashed border-cpi-border text-[13px] text-cpi-ink">
+                <Icon size={16} className="text-cpi-teal mt-0.5 shrink-0" />{texte}
+              </li>
+            ))}
+          </ul>
+          {partenaires.length ? (
+            <div className="flex flex-wrap gap-2 mt-4">{partenaires.map((n) => <span key={n} className="text-xs font-bold px-2.5 py-1 rounded-md border border-cpi-border text-cpi-navy">{n}</span>)}</div>
+          ) : (
+            <p className="mt-4 border-[1.5px] border-dashed border-[#b7c6d4] rounded-xl p-3 text-xs text-center text-cpi-ink/80">
+              Les partenaires (nom, logo autorisé, description) seront ajoutés depuis l&apos;administration.
+            </p>
+          )}
+        </section>
+      </div>
+
+      {/* Galerie */}
+      <div className="flex flex-wrap items-end justify-between gap-3 mt-10">
+        <div>
+          <h2 className="font-display font-bold text-2xl text-cpi-navy">Projets réalisés</h2>
+          <p className="text-sm text-cpi-ink mt-1">Les réalisations de nos étudiants, toutes promotions confondues.</p>
+        </div>
+        {estProf && (
+          <button type="button" onClick={() => setShowModal(true)} className="inline-flex items-center gap-1.5 bg-cpi-teal text-white font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-[#15697b]">
+            <IconPlus size={17} /> Nouveau projet
+          </button>
+        )}
+      </div>
+      {succes && <p className="mt-3 text-sm text-[#137333] bg-[#e6f4ea] border border-[#b7dfc2] rounded-lg px-4 py-2">Projet ajouté.</p>}
+
+      <div className="flex flex-wrap gap-2.5 items-center bg-white border border-cpi-border rounded-2xl p-3 mt-4">
+        <label className="flex-1 min-w-[220px] flex items-center gap-2 border border-cpi-border rounded-xl px-3 py-2 text-[13px]">
+          <IconSearch size={16} className="text-cpi-ink/60" />
+          <input value={filtres.q} onChange={(e) => setFiltre('q', e.target.value)} placeholder="Rechercher un projet, une compétence…" className="flex-1 outline-none bg-transparent text-cpi-navy" aria-label="Rechercher un projet" />
+        </label>
+        <Selecteur icon={IconUsersGroup} label="Promotion" valeur={filtres.promo} options={promos.map(String)} onChange={(v) => setFiltre('promo', v)} />
+        <Selecteur icon={IconBuilding} label="Partenaire" valeur={filtres.partenaire} options={partenaires} onChange={(v) => setFiltre('partenaire', v)} />
+        <Selecteur icon={IconSchool} label="Formation" valeur={filtres.formation} options={formations} onChange={(v) => setFiltre('formation', v)} />
+      </div>
+
+      <div className="flex flex-wrap gap-2 mt-4" role="tablist" aria-label="Type de projet">
+        {[{ cle: '', label: 'Tous' }, ...TYPES_PROJET.map((t) => ({ cle: t.cle, label: `${t.court} · ${t.unite}` }))].map((o) => (
+          <button key={o.cle || 'tous'} type="button" role="tab" aria-selected={filtres.type === o.cle} onClick={() => setFiltre('type', o.cle)}
+            className={`px-4 py-1.5 rounded-full border text-[13px] font-semibold ${filtres.type === o.cle ? 'bg-cpi-navy text-white border-cpi-navy' : 'bg-white text-cpi-navy border-cpi-border hover:border-cpi-teal'}`}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5">
+        {chargement ? (
+          <p className="text-sm text-cpi-ink py-10 text-center">Chargement des projets…</p>
+        ) : erreur ? (
+          <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl p-4">Impossible de charger les projets. Rechargez la page.</p>
+        ) : filtres_.length === 0 ? (
+          <p className="text-sm text-cpi-ink bg-white border border-cpi-border rounded-2xl p-8 text-center">
+            {projets.length ? 'Aucun projet ne correspond à ces filtres.' : 'Aucun projet publié pour le moment.'}
+          </p>
+        ) : (
+          <>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {affiches.map((p) => <CarteProjet key={p.id} projet={p} onOuvrir={memoriserPosition} />)}
+            </div>
+            {!filtres.tous && filtres_.length > NB_INITIAL && (
+              <div className="text-center mt-6">
+                <button type="button" onClick={() => setFiltre('tous', '1')} className="inline-flex items-center gap-1.5 border border-cpi-border bg-white rounded-xl px-5 py-2.5 font-bold text-sm text-cpi-navy hover:border-cpi-teal">
+                  Voir tous les projets ({filtres_.length}) <IconChevronDown size={16} />
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      {showModal && (
+        <ModalAjoutProjet userData={userData} onClose={() => setShowModal(false)}
+          onSuccess={() => { setSucces(true); setTimeout(() => setSucces(false), 3000); }} />
+      )}
     </div>
   );
 }

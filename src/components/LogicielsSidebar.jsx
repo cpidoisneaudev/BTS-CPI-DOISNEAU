@@ -78,7 +78,7 @@ export default function LogicielsSidebar() {
       )}
       <NavLink href="/equipe" icon={IconUsers} label="Équipe" collapsed={collapsed} />
       <NavLink href="/stages" icon={IconBriefcase} label="Stage" collapsed={collapsed} />
-      <NavLink href="/dashboard/projet" icon={IconFileText} label="Projet" collapsed={collapsed} />
+      <NavLink href="/dashboard/projet" icon={IconFileText} label="Projets" collapsed={collapsed} />
       <NavLink href="/dashboard/calendrier" icon={IconCalendar} label="Calendrier" collapsed={collapsed} />
       <NavLink href="/dashboard/promotions" icon={IconUsersGroup} label="Promotions" collapsed={collapsed} />
 
