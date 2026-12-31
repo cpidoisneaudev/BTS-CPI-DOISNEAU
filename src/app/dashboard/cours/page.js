@@ -7,7 +7,7 @@ import { collection, query, where, onSnapshot, deleteDoc, doc, updateDoc } from 
 import { db } from '@/lib/firebase';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { lienFichier } from '@/components/LecteurDocument';
+import { lienFichier, LecteurDrive } from '@/components/LecteurDocument';
 
 const MATIERES = {
   comportement: { label: 'Comportement mécanique', color: '#1D9E75' },
@@ -168,7 +168,7 @@ export default function MesCoursPage() {
     }
     if (selected.sourceType === 'drive' && selected.driveId) {
       return (
-        <iframe src={`https://drive.google.com/file/d/${selected.driveId}/preview`} className="w-full h-full" title={selected.titre} />
+        <LecteurDrive key={selected.driveId} id={selected.driveId} />
       );
     }
     if (selected.fileUrl) {

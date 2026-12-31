@@ -26,11 +26,9 @@ export function familleFichier(c) {
 // Les fichiers enregistrés sans extension (ex. …/raw/upload/…/file_lp90pq) passent par notre relais
 // /api/fichier, qui leur donne le bon type et un vrai nom (« Titre.pdf »).
 export function lienFichier(c, telecharger = false) {
-  // Gros fichier partagé depuis Google Drive
+  // Gros fichier Google Drive : servi par notre relais (lecture par le compte robot du site)
   if (c.sourceType === 'drive' && c.driveId) {
-    return telecharger
-      ? `https://drive.google.com/uc?export=download&id=${c.driveId}`
-      : `https://drive.google.com/file/d/${c.driveId}/view`;
+    return `/api/fichier?drive=${encodeURIComponent(c.driveId)}${telecharger ? '&dl=1' : ''}`;
   }
   if (!c.fileUrl) return null;
   // Fichier privé (devoir, examen, corrigé) : fileUrl est déjà l'adresse du relais
@@ -172,6 +170,71 @@ function LecteurPdf({ url, relais }) {
   );
 }
 
+/* ---------- Fichier Google Drive (via notre relais) ---------- */
+
+// Le fichier n'est jamais ouvert sur drive.google.com : seuls les comptes connectés du site
+// peuvent le lire, même s'il est en « Accès limité » dans Drive (partagé avec le compte robot).
+export function LecteurDrive({ id }) {
+  const relais = `/api/fichier?drive=${encodeURIComponent(id)}`;
+  const [info, setInfo] = useState(null);
+  const [erreur, setErreur] = useState(null);
+
+  useEffect(() => {
+    let annule = false;
+    fetch(`${relais}&info=1`)
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (annule) return;
+        if (r.ok) setInfo(d);
+        else setErreur(d.robot ? `Ce fichier n'est pas encore partagé avec le site. Le professeur doit le partager (lecteur) avec : ${d.robot}` : "Fichier Drive indisponible pour le moment.");
+      })
+      .catch(() => { if (!annule) setErreur("Fichier Drive indisponible pour le moment."); });
+    return () => { annule = true; };
+  }, [relais]);
+
+  if (erreur) {
+    return (
+      <div className="h-full flex items-center justify-center p-6">
+        <div className="bg-white border border-cpi-border rounded-2xl p-8 max-w-md text-center shadow-sm">
+          <p className="font-display font-bold text-lg text-cpi-navy">Document inaccessible</p>
+          <p className="text-sm text-cpi-ink mt-2 break-words">{erreur}</p>
+        </div>
+      </div>
+    );
+  }
+  if (!info) {
+    return <div className="h-full flex items-center justify-center"><div className="w-8 h-8 border-2 border-cpi-teal border-t-transparent rounded-full animate-spin" /></div>;
+  }
+  if (info.type === "application/pdf") return <LecteurPdf key={relais} url={relais} relais={relais} />;
+  if (info.type?.startsWith("video/")) {
+    return (
+      <div className="h-full flex items-center justify-center p-6">
+        <video src={relais} controls className="w-full max-w-5xl max-h-full rounded-xl bg-black" />
+      </div>
+    );
+  }
+  if (info.type?.startsWith("image/")) {
+    return (
+      <div className="h-full flex items-center justify-center p-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={relais} alt={info.nom} className="max-w-full max-h-full object-contain rounded-lg shadow-lg bg-white" />
+      </div>
+    );
+  }
+  return (
+    <div className="h-full flex items-center justify-center p-6">
+      <div className="bg-white border border-cpi-border rounded-2xl p-8 max-w-md text-center shadow-sm">
+        <span className="mx-auto w-16 h-16 rounded-2xl flex items-center justify-center bg-[#e6f4ea] text-[#137333]"><IconBrandGoogleDrive size={30} /></span>
+        <p className="font-display font-bold text-lg text-cpi-navy mt-4">Aperçu non disponible</p>
+        <p className="text-sm text-cpi-ink mt-2 break-words">{info.nom} : téléchargez le fichier pour l'ouvrir.</p>
+        <a href={`${relais}&dl=1`} className="mt-5 inline-flex items-center gap-2 bg-cpi-teal text-white font-semibold text-sm px-4 py-2.5 rounded-lg hover:bg-[#15697b]">
+          <IconDownload size={17} /> Télécharger
+        </a>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- Lecteur plein écran ---------- */
 
 export default function LecteurDocument({ docs, index, onChange, onClose, sousTitre }) {
@@ -200,14 +263,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
 
   let contenu;
   if (c.sourceType === "drive" && c.driveId) {
-    contenu = (
-      <iframe
-        src={`https://drive.google.com/file/d/${c.driveId}/preview`}
-        className="w-full h-full bg-white"
-        allow="autoplay"
-        title={c.titre}
-      />
-    );
+    contenu = <LecteurDrive key={c.driveId} id={c.driveId} />;
   } else if (c.sourceType === "youtube" && c.youtubeId) {
     contenu = (
       <div className="h-full flex items-center justify-center p-6">

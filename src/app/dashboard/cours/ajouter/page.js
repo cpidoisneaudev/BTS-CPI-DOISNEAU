@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { useRouter } from 'next/navigation';
 import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { LecteurDrive } from '@/components/LecteurDocument';
 
 const MATIERES = [
   { value: 'comportement', label: 'Comportement mécanique' },
@@ -476,12 +477,18 @@ export default function AjouterCoursPage() {
                   <p className="text-xs text-red-600">Lien non reconnu : utilisez « Partager → Copier le lien » sur le fichier.</p>
                 )}
                 <p className="text-xs text-[#4b5d70] leading-relaxed">
-                  Pour les fichiers de plus de 10 Mo. Dans Google Drive : clic droit sur le fichier → <b>Partager</b> →
-                  Accès général : <b>« Tous les utilisateurs disposant du lien »</b>, rôle <b>Lecteur</b> → <b>Copier le lien</b>.
+                  Pour les fichiers de plus de 10 Mo. Le fichier ne s'ouvre que pour les comptes connectés du site.
+                  Dans Google Drive : clic droit sur le fichier → <b>Partager</b>, puis au choix :
                 </p>
+                <ul className="text-xs text-[#4b5d70] leading-relaxed list-disc pl-5">
+                  <li><b>Cours, TD, TP</b> : Accès général « Tous les utilisateurs disposant du lien », rôle Lecteur.</li>
+                  <li><b>Examen, corrigé (recommandé)</b> : Accès général « Limité », et ajoutez l'adresse du site (affichée dans l'aperçu ci-dessous) comme Lecteur.</li>
+                </ul>
+                <p className="text-xs text-[#4b5d70]">Puis <b>Copier le lien</b> et collez-le ici.</p>
                 {getDriveId(form.driveUrl) && (
-                  <div className="mt-1 rounded-xl overflow-hidden border border-[#d3dce5] bg-white">
-                    <iframe src={`https://drive.google.com/file/d/${getDriveId(form.driveUrl)}/preview`} className="w-full h-72" title="Aperçu Drive" />
+                  // Aperçu par le relais du site : s'il s'affiche, les étudiants pourront l'ouvrir
+                  <div className="mt-1 rounded-xl overflow-hidden border border-[#d3dce5] bg-cpi-bg h-72">
+                    <LecteurDrive key={getDriveId(form.driveUrl)} id={getDriveId(form.driveUrl)} />
                   </div>
                 )}
               </div>

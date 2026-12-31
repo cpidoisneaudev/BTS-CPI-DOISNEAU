@@ -7,6 +7,7 @@
 
 import { v2 as cloudinary } from 'cloudinary';
 import { verifierSession } from '@/lib/firebaseAdmin';
+import { ROBOT_DRIVE, infoDrive, contenuDrive } from '@/lib/drive';
 
 cloudinary.config({
   cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
@@ -38,6 +39,36 @@ export async function GET(request) {
   const id = searchParams.get('id');
   const nom = (searchParams.get('nom') || 'document').replace(/[\r\n"\\/]/g, '').slice(0, 150);
   const telecharger = searchParams.get('dl') === '1';
+
+  // Fichier Google Drive (?drive=ID) : lu par le compte robot du site, jamais par le navigateur
+  const driveId = searchParams.get('drive');
+  if (driveId) {
+    if (!/^[\w-]{10,100}$/.test(driveId)) return new Response('Identifiant refusé', { status: 400 });
+    let info;
+    try { info = await infoDrive(driveId); }
+    catch (e) { console.error(e); return new Response('Accès Drive indisponible', { status: 502 }); }
+    if (!info) {
+      return Response.json({ erreur: 'Fichier Drive inaccessible', robot: ROBOT_DRIVE }, { status: 404 });
+    }
+    if (searchParams.get('info') === '1') return Response.json({ ...info, robot: ROBOT_DRIVE });
+    const range = request.headers.get('range');
+    const amontDrive = await contenuDrive(driveId, info, range);
+    if (!amontDrive.ok || !amontDrive.body) {
+      return new Response('Fichier introuvable', { status: amontDrive.status === 404 ? 404 : 502 });
+    }
+    const nomDrive = info.nom.replace(/[\r\n"\\/]/g, '').slice(0, 150);
+    const enTetesDrive = {
+      'Content-Type': info.type || 'application/octet-stream',
+      'Content-Disposition': `${telecharger ? 'attachment' : 'inline'}; filename*=UTF-8''${encodeURIComponent(nomDrive)}`,
+      'Cache-Control': 'private, max-age=3600',
+      'Accept-Ranges': info.google ? 'none' : 'bytes',
+    };
+    for (const h of ['content-length', 'content-range']) {
+      const v = amontDrive.headers.get(h);
+      if (v) enTetesDrive[h] = v;
+    }
+    return new Response(flux(amontDrive.body), { status: amontDrive.status, headers: enTetesDrive });
+  }
 
   let url;
   if (id) {
@@ -75,18 +106,22 @@ export async function GET(request) {
   const taille = amont.headers.get('content-length');
   if (taille) enTetes['Content-Length'] = taille;
 
-  // Transmis au fur et à mesure (pas chargé en entier en mémoire).
-  // Si Cloudinary coupe la connexion en cours de route (réseau lent), on interrompt proprement
-  // l'envoi au lieu de laisser une erreur non gérée dans le serveur.
-  const lecteur = amont.body.getReader();
-  const flux = new ReadableStream({
+  return new Response(flux(amont.body), { headers: enTetes });
+}
+
+// Transmis au fur et à mesure (pas chargé en entier en mémoire).
+// Si l'hébergeur coupe la connexion en cours de route (réseau lent), on interrompt proprement
+// l'envoi au lieu de laisser une erreur non gérée dans le serveur.
+function flux(corps) {
+  const lecteur = corps.getReader();
+  return new ReadableStream({
     async pull(controleur) {
       try {
         const { done, value } = await lecteur.read();
         if (done) controleur.close();
         else controleur.enqueue(value);
       } catch (e) {
-        console.warn('Relais interrompu (connexion Cloudinary coupée) :', e?.cause?.code || e?.message);
+        console.warn('Relais interrompu (connexion coupée) :', e?.cause?.code || e?.message);
         controleur.error(e);
       }
     },
@@ -94,5 +129,4 @@ export async function GET(request) {
       return lecteur.cancel(raison).catch(() => {});
     },
   });
-  return new Response(flux, { headers: enTetes });
 }
