@@ -165,11 +165,14 @@ export default function FicheProjetPage() {
             </div>
           )}
         </div>
-        <div className="relative min-h-[240px] bg-cpi-band">
+        <div className="relative min-h-[240px] bg-cpi-band overflow-hidden">
           {photos.length > 0 ? (
             <>
+              {/* Image entière (contain) posée sur une copie floutée d'elle-même qui remplit le cadre */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photos[photo]?.url} alt={photos[photo]?.caption || projet.titre} className="absolute inset-0 w-full h-full object-cover" />
+              <img src={photos[photo]?.url} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-60" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photos[photo]?.url} alt={photos[photo]?.caption || projet.titre} className="absolute inset-0 w-full h-full object-contain" />
               <button type="button" onClick={() => setPleinEcran(true)} className="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-cpi-navy/75 text-white text-xs px-2.5 py-1.5 rounded-lg">
                 <IconMaximize size={14} />Plein écran
               </button>

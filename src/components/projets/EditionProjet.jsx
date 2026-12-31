@@ -173,6 +173,56 @@ function Btn({ onClick, title, children, style }) {
   );
 }
 
+// Collage depuis Word, Excel ou une page web : on ne garde que la structure (titres, gras, listes, tableaux)
+// et on jette les styles, classes et balises Word (mso, o:p, span, font…) qui cassaient la mise en page.
+const BALISES_OK = new Set(['P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'H2', 'H3', 'UL', 'OL', 'LI', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD']);
+const STRUCTURE_TABLEAU = new Set(['TABLE', 'THEAD', 'TBODY', 'TR']);
+export function nettoyerHTML(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const sortie = document.createElement('div');
+  const copier = (src, dest) => {
+    src.childNodes.forEach((n) => {
+      if (n.nodeType === 3) {
+        if ((dest === sortie || STRUCTURE_TABLEAU.has(dest.tagName)) && !n.textContent.trim()) return;
+        dest.appendChild(document.createTextNode(n.textContent.replace(/[\r\n\t ]+/g, ' ')));
+        return;
+      }
+      if (n.nodeType !== 1) return; // commentaires Word
+      const tag = n.tagName;
+      if (['STYLE', 'SCRIPT', 'META', 'TITLE', 'LINK'].includes(tag) || tag.includes(':')) return;
+      if (BALISES_OK.has(tag)) {
+        const el = document.createElement(tag === 'B' ? 'STRONG' : tag);
+        ['colspan', 'rowspan'].forEach((a) => { if (n.getAttribute(a)) el.setAttribute(a, n.getAttribute(a)); });
+        copier(n, el);
+        dest.appendChild(el);
+      } else copier(n, dest); // span, font, div… : on garde seulement le contenu
+    });
+  };
+  copier(doc.body, sortie);
+  // Paragraphes vides laissés par Word (<o:p>&nbsp;</o:p>)
+  sortie.querySelectorAll('p').forEach((p) => { if (!p.textContent.trim() && !p.querySelector('br, table')) p.remove(); });
+  // Word met chaque case dans un <p> : on l'enlève pour des lignes compactes
+  sortie.querySelectorAll('td > p:only-child, th > p:only-child').forEach((p) => p.replaceWith(...p.childNodes));
+  // Tableau sans en-tête (cas de Word) : la 1re ligne devient l'en-tête
+  sortie.querySelectorAll('table').forEach((t) => {
+    if (t.querySelector('th')) return;
+    const tr = t.querySelector('tr');
+    if (!tr || t.querySelectorAll('tr').length < 2) return;
+    const thead = document.createElement('thead');
+    const ligne = document.createElement('tr');
+    [...tr.children].forEach((td) => {
+      const th = document.createElement('th');
+      th.innerHTML = td.innerHTML.replace(/<\/?strong>/g, '');
+      ['colspan', 'rowspan'].forEach((a) => { if (td.getAttribute(a)) th.setAttribute(a, td.getAttribute(a)); });
+      ligne.appendChild(th);
+    });
+    thead.appendChild(ligne);
+    tr.remove();
+    t.prepend(thead);
+  });
+  return sortie.innerHTML;
+}
+
 function RichEditor({ value, onChange }) {
   const ref = useRef(null);
   // Contenu chargé une seule fois : le réécrire à chaque frappe ferait sauter le curseur et casserait les tableaux
@@ -182,6 +232,12 @@ function RichEditor({ value, onChange }) {
   }, []);
   const sync = () => onChange(ref.current?.innerHTML || '');
   const exec = (cmd, val = null) => { ref.current?.focus(); document.execCommand(cmd, false, val); sync(); };
+  const coller = (e) => {
+    const html = e.clipboardData?.getData('text/html');
+    if (!html) return; // texte brut : collage normal
+    e.preventDefault();
+    exec('insertHTML', nettoyerHTML(html));
+  };
 
   // Cellule où se trouve le curseur (pour ajouter ou retirer une ligne)
   const celluleCourante = () => {
@@ -244,6 +300,7 @@ function RichEditor({ value, onChange }) {
         contentEditable
         suppressContentEditableWarning
         onInput={sync}
+        onPaste={coller}
         className={STYLE_RICHE}
         style={{ padding: 16, minHeight: 200, color: '#0f2c4c', fontSize: 13, lineHeight: 1.8, outline: 'none', background: '#fff' }}
       />
