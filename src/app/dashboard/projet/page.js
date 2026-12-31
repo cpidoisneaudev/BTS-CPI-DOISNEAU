@@ -16,7 +16,7 @@ import {
   collection, onSnapshot, query, orderBy,
   getDocs, addDoc, serverTimestamp
 } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { auth, db } from "@/lib/firebase";
 import { useAuth } from "@/lib/AuthContext";
 
 async function uploadImageCloudinary(file) {
@@ -90,7 +90,8 @@ function ModalAjoutProjet({ onClose, onSuccess, userData }) {
       await addDoc(collection(db, "projets"), {
         ...form,
         image: imageUrl,
-        profId: userData?.uid || "",
+        // Identifiant du compte connecté : exigé par les règles Firestore (chacun gère ses projets)
+        profId: auth.currentUser?.uid || userData?.uid || "",
         profNom: userData?.displayName || userData?.prenom + " " + userData?.nom || "",
         createdAt: serverTimestamp(),
       });
