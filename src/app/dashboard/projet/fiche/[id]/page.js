@@ -123,8 +123,8 @@ export default function FicheProjetPage() {
     catch (e) { console.error(e); alert('Suppression impossible.'); }
   };
 
-  // Suppression du projet : réservée à l'admin et au prof qui l'a créé
-  const peutSupprimer = userData?.role === 'ADMIN' || (!!projet?.profId && projet.profId === (user?.uid || userData?.uid));
+  // Édition et suppression du projet : réservées à l'admin et au prof qui l'a créé (comme les règles Firestore)
+  const peutGerer = userData?.role === 'ADMIN' || (!!projet?.profId && projet.profId === (user?.uid || userData?.uid));
   const [suppression, setSuppression] = useState(false);
   const [descOuverte, setDescOuverte] = useState(false);
   const supprimerProjet = async () => {
@@ -175,7 +175,7 @@ export default function FicheProjetPage() {
     ['resultats', 'Résultats', IconChartBar],
     ['ressources', 'Ressources', IconFolder],
   ];
-  const vide = (texte) => <p className="text-cpi-ink/60 italic">{estProf ? `${texte} — à renseigner avec « Éditer le contenu ».` : 'Non renseigné.'}</p>;
+  const vide = (texte) => <p className="text-cpi-ink/60 italic">{peutGerer ? `${texte} — à renseigner avec « Éditer le contenu ».` : 'Non renseigné.'}</p>;
 
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8">
@@ -259,13 +259,13 @@ export default function FicheProjetPage() {
             <Icon size={15} />{l}{sid === 'ressources' && <IconLock size={13} />}
           </a>
         ))}
-        {estProf && (
+        {peutGerer && (
           <button type="button" onClick={() => setEdition(true)} className="ml-auto inline-flex items-center gap-1.5 bg-cpi-teal text-white rounded-full px-4 py-1.5 text-[13px] font-bold hover:bg-[#15697b]">
             <IconPencil size={15} />Éditer le contenu
           </button>
         )}
-        {peutSupprimer && (
-          <button type="button" onClick={supprimerProjet} disabled={suppression} className={`${estProf ? '' : 'ml-auto '}inline-flex items-center gap-1.5 bg-white border border-red-300 text-red-700 rounded-full px-4 py-1.5 text-[13px] font-bold hover:bg-red-50 disabled:opacity-60`}>
+        {peutGerer && (
+          <button type="button" onClick={supprimerProjet} disabled={suppression} className={`inline-flex items-center gap-1.5 bg-white border border-red-300 text-red-700 rounded-full px-4 py-1.5 text-[13px] font-bold hover:bg-red-50 disabled:opacity-60`}>
             <IconTrash size={15} />{suppression ? 'Suppression…' : 'Supprimer le projet'}
           </button>
         )}
@@ -345,7 +345,7 @@ export default function FicheProjetPage() {
         <div className="bg-white border border-cpi-border rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
             <p className="text-[13px] text-cpi-ink flex items-center gap-1.5"><IconLock size={14} />Réservées aux comptes connectés · {docs.length} fichier{docs.length > 1 ? 's' : ''}</p>
-            {estProf && (
+            {peutGerer && (
               <button type="button" onClick={() => setAjoutRessource(true)} className="inline-flex items-center gap-1.5 bg-cpi-teal text-white text-[13px] font-bold px-3 py-1.5 rounded-lg hover:bg-[#15697b]">
                 <IconPlus size={15} />Ajouter
               </button>
@@ -365,7 +365,7 @@ export default function FicheProjetPage() {
                     </button>
                     <button type="button" onClick={() => setLecteur(i)} aria-label={`Ouvrir ${d.titre}`} className="p-1.5 text-cpi-ink hover:text-cpi-teal"><IconEye size={17} /></button>
                     {telecharger && <a href={telecharger} aria-label={`Télécharger ${d.titre}`} className="p-1.5 text-cpi-ink hover:text-cpi-teal"><IconDownload size={17} /></a>}
-                    {estProf && <button type="button" onClick={() => supprimerRessource(d.id)} aria-label={`Supprimer ${d.titre}`} className="p-1.5 text-cpi-ink/60 hover:text-red-700"><IconTrash size={16} /></button>}
+                    {peutGerer && <button type="button" onClick={() => supprimerRessource(d.id)} aria-label={`Supprimer ${d.titre}`} className="p-1.5 text-cpi-ink/60 hover:text-red-700"><IconTrash size={16} /></button>}
                   </div>
                 );
               })}
