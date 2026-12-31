@@ -145,39 +145,107 @@ function CarouselVideos({ videos, onPlay }) {
 }
 
 // ── Éditeur Riche simple ───────────────────────────────────────────────────────
+// Mise en forme commune à l'éditeur et à l'affichage (tableaux, listes, titres)
+export const STYLE_RICHE =
+  '[&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-[#c5d2df] [&_th]:bg-[#eef3f8] ' +
+  '[&_th]:px-2.5 [&_th]:py-1.5 [&_th]:text-left [&_th]:font-semibold [&_th]:text-[#0f2c4c] [&_td]:border [&_td]:border-[#c5d2df] ' +
+  '[&_td]:px-2.5 [&_td]:py-1.5 [&_td]:align-top [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 ' +
+  '[&_h2]:text-base [&_h2]:font-bold [&_h2]:text-[#0f2c4c] [&_h2]:mt-3 [&_h3]:font-semibold [&_h3]:text-[#0f2c4c] [&_h3]:mt-2 [&_p]:my-1';
+
+// Ligne vide d'un tableau, avec autant de cellules que la ligne modèle
+const ligneVide = (modele) => {
+  const tr = document.createElement('tr');
+  for (let i = 0; i < modele.children.length; i++) {
+    const td = document.createElement('td');
+    td.innerHTML = '<br>';
+    tr.appendChild(td);
+  }
+  return tr;
+};
+
+// Bouton de la barre d'outils. onMouseDown + preventDefault : le clic ne fait pas perdre la sélection dans le texte
+function Btn({ onClick, title, children, style }) {
+  return (
+    <button type="button" title={title} onMouseDown={(e) => e.preventDefault()} onClick={onClick}
+      style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid #c5d2df', background: '#d3dce5', color: '#4b5d70', fontSize: 12, cursor: 'pointer', ...style }}>
+      {children}
+    </button>
+  );
+}
+
 function RichEditor({ value, onChange }) {
   const ref = useRef(null);
-  const exec = (cmd, val = null) => { document.execCommand(cmd, false, val); ref.current?.focus(); };
-  const btnStyle = (active) => ({
-    padding: '4px 10px', borderRadius: 6, border: `1px solid ${active ? '#1b7f95' : '#c5d2df'}`,
-    background: active ? '#1b7f9522' : '#d3dce5', color: active ? '#1b7f95' : '#4b5d70',
-    fontSize: 12, cursor: 'pointer', fontWeight: active ? 700 : 400,
-  });
+  // Contenu chargé une seule fois : le réécrire à chaque frappe ferait sauter le curseur et casserait les tableaux
+  useEffect(() => {
+    if (ref.current) ref.current.innerHTML = value || '';
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const sync = () => onChange(ref.current?.innerHTML || '');
+  const exec = (cmd, val = null) => { ref.current?.focus(); document.execCommand(cmd, false, val); sync(); };
+
+  // Cellule où se trouve le curseur (pour ajouter ou retirer une ligne)
+  const celluleCourante = () => {
+    const n = window.getSelection()?.anchorNode;
+    const el = n?.nodeType === 1 ? n : n?.parentElement;
+    return el && ref.current?.contains(el) ? el.closest('td,th') : null;
+  };
+
+  const insererTableau = () => {
+    const lignes = parseInt(prompt('Nombre de lignes (sans la ligne d\'en-tête) ?', '3'), 10);
+    const colonnes = parseInt(prompt('Nombre de colonnes ?', '3'), 10);
+    if (!(lignes > 0 && lignes <= 30 && colonnes > 0 && colonnes <= 8)) return;
+    const th = Array.from({ length: colonnes }, (_, i) => `<th>Colonne ${i + 1}</th>`).join('');
+    const td = '<tr>' + '<td><br></td>'.repeat(colonnes) + '</tr>';
+    exec('insertHTML', `<table><thead><tr>${th}</tr></thead><tbody>${td.repeat(lignes)}</tbody></table><p><br></p>`);
+  };
+  const ajouterLigne = () => {
+    const c = celluleCourante();
+    if (!c) return alert('Placez d\'abord le curseur dans une cellule du tableau.');
+    const tr = c.closest('tr');
+    const nouvelle = ligneVide(tr);
+    if (tr.parentElement.tagName === 'THEAD') tr.closest('table').querySelector('tbody')?.prepend(nouvelle);
+    else tr.after(nouvelle);
+    sync();
+  };
+  const supprimerLigne = () => {
+    const c = celluleCourante();
+    if (!c) return alert('Placez d\'abord le curseur dans une cellule du tableau.');
+    const tr = c.closest('tr');
+    const table = tr.closest('table');
+    tr.remove();
+    if (!table.querySelector('tbody tr')) table.remove();
+    sync();
+  };
+
   return (
     <div style={{ border: '1px solid #c5d2df', borderRadius: 10, overflow: 'hidden', background: '#e8eef4' }}>
       {/* Toolbar */}
       <div style={{ display: 'flex', gap: 4, padding: '8px 10px', borderBottom: '1px solid #d3dce5', background: '#ffffff', flexWrap: 'wrap' }}>
-        <button style={btnStyle(false)} onClick={() => exec('bold')}><b>G</b></button>
-        <button style={btnStyle(false)} onClick={() => exec('italic')}><i>I</i></button>
-        <button style={btnStyle(false)} onClick={() => exec('underline')}><u>U</u></button>
+        <Btn onClick={() => exec('bold')} title="Gras"><b>G</b></Btn>
+        <Btn onClick={() => exec('italic')} title="Italique"><i>I</i></Btn>
+        <Btn onClick={() => exec('underline')} title="Souligné"><u>U</u></Btn>
         <div style={{ width: 1, background: '#c5d2df', margin: '0 4px' }} />
-        <button style={btnStyle(false)} onClick={() => exec('formatBlock', 'h2')} title="Titre">H2</button>
-        <button style={btnStyle(false)} onClick={() => exec('formatBlock', 'h3')} title="Sous-titre">H3</button>
-        <button style={btnStyle(false)} onClick={() => exec('formatBlock', 'p')} title="Paragraphe">¶</button>
+        <Btn onClick={() => exec('formatBlock', 'h2')} title="Titre">H2</Btn>
+        <Btn onClick={() => exec('formatBlock', 'h3')} title="Sous-titre">H3</Btn>
+        <Btn onClick={() => exec('formatBlock', 'p')} title="Paragraphe">¶</Btn>
         <div style={{ width: 1, background: '#c5d2df', margin: '0 4px' }} />
-        <button style={btnStyle(false)} onClick={() => exec('insertUnorderedList')}>• Liste</button>
-        <button style={btnStyle(false)} onClick={() => exec('insertOrderedList')}>1. Liste</button>
+        <Btn onClick={() => exec('insertUnorderedList')} title="Liste à puces">• Liste</Btn>
+        <Btn onClick={() => exec('insertOrderedList')} title="Liste numérotée">1. Liste</Btn>
         <div style={{ width: 1, background: '#c5d2df', margin: '0 4px' }} />
-        <button style={{ ...btnStyle(false), color: '#cf222e' }} onClick={() => exec('removeFormat')}>✕ Format</button>
+        <Btn onClick={insererTableau} title="Insérer un tableau à l'endroit du curseur">▦ Tableau</Btn>
+        <Btn onClick={ajouterLigne} title="Ajouter une ligne sous la ligne du curseur">+ Ligne</Btn>
+        <Btn onClick={supprimerLigne} title="Supprimer la ligne du curseur">− Ligne</Btn>
+        <div style={{ width: 1, background: '#c5d2df', margin: '0 4px' }} />
+        <Btn onClick={() => exec('removeFormat')} title="Retirer la mise en forme" style={{ color: '#cf222e' }}>✕ Format</Btn>
       </div>
       {/* Zone édition */}
       <div
         ref={ref}
         contentEditable
         suppressContentEditableWarning
-        onInput={e => onChange(e.currentTarget.innerHTML)}
-        dangerouslySetInnerHTML={{ __html: value || '' }}
-        style={{ padding: 16, minHeight: 200, color: '#0f2c4c', fontSize: 13, lineHeight: 1.8, outline: 'none' }}
+        onInput={sync}
+        className={STYLE_RICHE}
+        style={{ padding: 16, minHeight: 200, color: '#0f2c4c', fontSize: 13, lineHeight: 1.8, outline: 'none', background: '#fff' }}
       />
     </div>
   );
@@ -189,6 +257,7 @@ export function RichContent({ html }) {
   return (
     <div
       dangerouslySetInnerHTML={{ __html: html }}
+      className={`${STYLE_RICHE} overflow-x-auto`}
       style={{ fontSize: 13, color: '#34475a', lineHeight: 1.8 }}
     />
   );
