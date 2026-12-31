@@ -60,7 +60,7 @@ function Section({ id, lettre, titre, children }) {
 
 function Bloc({ icon: Icon, titre, children, action }) {
   return (
-    <div className="bg-white border border-cpi-border rounded-2xl p-5">
+    <div className="bg-white border border-cpi-border rounded-2xl p-5 min-w-0">
       <h3 className="flex items-center gap-2 font-semibold text-[15.5px] text-cpi-navy mb-2.5">
         <Icon size={17} className="text-cpi-teal" />{titre}{action && <span className="ml-auto">{action}</span>}
       </h3>
@@ -126,6 +126,7 @@ export default function FicheProjetPage() {
   // Suppression du projet : réservée à l'admin et au prof qui l'a créé
   const peutSupprimer = userData?.role === 'ADMIN' || (!!projet?.profId && projet.profId === (user?.uid || userData?.uid));
   const [suppression, setSuppression] = useState(false);
+  const [descOuverte, setDescOuverte] = useState(false);
   const supprimerProjet = async () => {
     if (!confirm(`Supprimer définitivement le projet « ${projet.titre} » et ses ${ressources.length} ressource(s) ?\n\nCette action est irréversible.`)) return;
     setSuppression(true);
@@ -154,6 +155,7 @@ export default function FicheProjetPage() {
   }
 
   const t = typeDuProjet(projet);
+  const descLongue = String(enTexte(projet.description)).length > 280;
   const photos = projet.photos?.length ? projet.photos : projet.image ? [{ url: projet.image, caption: '' }] : [];
   const { etudiants, encadrants } = equipeDuProjet(projet);
   const etapes = projet.conceptionEtapes || [];
@@ -178,7 +180,7 @@ export default function FicheProjetPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-8">
       {/* Bandeau */}
-      <section className="grid lg:grid-cols-[1.25fr_0.75fr] bg-cpi-navy rounded-2xl overflow-hidden text-white">
+      <section className="grid lg:grid-cols-[1.25fr_0.75fr] [&>*]:min-w-0 bg-cpi-navy rounded-2xl overflow-hidden text-white">
         <div className="p-7 md:p-9">
           <p className="text-xs text-white/70 flex flex-wrap items-center gap-1.5">
             <Link href={retour} className="inline-flex items-center gap-1 hover:text-white"><IconArrowLeft size={13} /> Projets</Link>
@@ -188,7 +190,17 @@ export default function FicheProjetPage() {
           {t && <span className="inline-flex mt-4 text-[11.5px] font-extrabold px-2.5 py-1 rounded-md" style={{ background: t.fond, color: t.couleur }}>{t.label} · {t.unite}</span>}
           {projet.statut !== 'publié' && <span className="inline-flex mt-4 ml-2 text-[11.5px] font-extrabold px-2.5 py-1 rounded-md bg-white text-cpi-navy">Brouillon</span>}
           <h1 className="font-display font-black text-3xl md:text-4xl mt-3">{enTexte(projet.titre)}</h1>
-          {enTexte(projet.description) && <p className="text-white/90 leading-relaxed mt-2 max-w-2xl">{enTexte(projet.description)}</p>}
+          {enTexte(projet.description) && (
+            <>
+              {/* Description longue : repliée à 4 lignes, pour garder l'image et les repères visibles */}
+              <p className={`text-white/90 leading-relaxed mt-2 max-w-2xl ${descLongue && !descOuverte ? 'line-clamp-4' : ''}`}>{enTexte(projet.description)}</p>
+              {descLongue && (
+                <button type="button" onClick={() => setDescOuverte(!descOuverte)} className="mt-1 text-[13px] font-semibold text-[#8fd3e3] underline underline-offset-2">
+                  {descOuverte ? 'Réduire' : 'Lire la suite'}
+                </button>
+              )}
+            </>
+          )}
           {reperes.length > 0 && (
             <div className="flex flex-wrap gap-2.5 mt-5">
               {reperes.map((r) => (
@@ -260,11 +272,11 @@ export default function FicheProjetPage() {
       </nav>
 
       <Section id="presentation" lettre="A" titre="Présentation">
-        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-4 items-start">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-4 items-start [&>*]:min-w-0">
           <Bloc icon={IconBuildingFactory2} titre="Contexte, problématique et cahier des charges">
             {projet.cahierDesCharges ? <RichContent html={projet.cahierDesCharges} /> : vide('Cahier des charges')}
           </Bloc>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 min-w-0">
             {projet.travaux?.length > 0 && (
               <Bloc icon={IconTarget} titre="Travaux et compétences mobilisées">
                 <div className="flex flex-wrap gap-1.5">{projet.travaux.map((x) => <span key={x} className="text-xs font-bold px-2 py-1 rounded-md bg-[#eef3f8] text-cpi-navy">{x}</span>)}</div>
@@ -288,7 +300,7 @@ export default function FicheProjetPage() {
 
       <Section id="conception" lettre="B" titre="Conception">
         {etapes.length ? (
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 gap-4 [&>*]:min-w-0">
             {etapes.map((e, i) => (
               <Bloc key={i} icon={IconBox} titre={`${i + 1}. ${e.titre || 'Étape'}`}>
                 {e.description && <p className="whitespace-pre-line">{e.description}</p>}
@@ -309,7 +321,7 @@ export default function FicheProjetPage() {
             {videos.map((v, i) => {
               const yt = getYouTubeId(v.youtubeUrl);
               return (
-                <button key={`v${i}`} type="button" onClick={() => setVideo(v)} className="relative h-36 rounded-xl overflow-hidden bg-cpi-navy text-left">
+                <button key={`v${i}`} type="button" onClick={() => setVideo(v)} className="relative h-44 rounded-xl overflow-hidden bg-cpi-navy text-left">
                   {yt && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover opacity-80" />
@@ -320,7 +332,11 @@ export default function FicheProjetPage() {
               );
             })}
             {photos.slice(1).map((ph, i) => (
-              <button key={`p${i}`} type="button" onClick={() => { setPhoto(i + 1); setPleinEcran(true); }} className="h-36 rounded-xl overflow-hidden border border-cpi-border bg-cover bg-center" style={{ backgroundImage: `url(${ph.url})` }} aria-label={ph.caption || `Photo ${i + 2}`} />
+              <button key={`p${i}`} type="button" onClick={() => { setPhoto(i + 1); setPleinEcran(true); }} className="h-44 rounded-xl overflow-hidden border border-cpi-border bg-white p-1.5 hover:border-cpi-teal" aria-label={ph.caption || `Photo ${i + 2}`}>
+                {/* Image entière (schémas, plans) : pas de recadrage */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ph.url} alt={ph.caption || ''} className="w-full h-full object-contain" />
+              </button>
             ))}
           </div>
         ) : <div className="bg-white border border-cpi-border rounded-2xl p-5 text-[13.5px]">{vide('Photos et vidéos du prototype')}</div>}
