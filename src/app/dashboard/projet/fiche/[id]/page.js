@@ -22,6 +22,22 @@ import { getYouTubeId, YouTubeViewer, RichContent, FormAjoutRessource, ModalEdit
 
 const COULEURS = ['#1b7f95', '#c8621e', '#6f63d0', '#1a7f37', '#2c5a94'];
 const initiales = (m) => `${(m.prenom || '')[0] || ''}${(m.nom || '')[0] || ''}`.toUpperCase() || '?';
+// Anciens projets : certains champs ne sont pas au format attendu (texte au lieu de liste, objet au lieu de texte).
+// On les remet en forme à la lecture pour que la fiche ne plante pas.
+const enListe = (v) => (Array.isArray(v) ? v : typeof v === 'string' && v.trim() ? v.split(/\n+/).map((x) => x.trim()).filter(Boolean) : []);
+const enTexte = (v) => (typeof v === 'string' || typeof v === 'number' ? v : v && typeof v === 'object' ? v.nom || v.titre || v.label || '' : '');
+const normaliser = (p) => ({
+  ...p,
+  travaux: enListe(p.travaux).map(enTexte).filter(Boolean),
+  livrables: enListe(p.livrables).map(enTexte).filter(Boolean),
+  formations: enListe(p.formations).map(enTexte).filter(Boolean),
+  membres: enListe(p.membres).filter((m) => m && typeof m === 'object'),
+  photos: enListe(p.photos).map((x) => (typeof x === 'string' ? { url: x, caption: '' } : x)).filter((x) => x?.url),
+  conceptionEtapes: enListe(p.conceptionEtapes).filter((x) => x && typeof x === 'object'),
+  realisationVideos: enListe(p.realisationVideos).filter((x) => x && typeof x === 'object'),
+  cahierDesCharges: typeof p.cahierDesCharges === 'string' ? p.cahierDesCharges : '',
+  testsResultats: typeof p.testsResultats === 'string' ? p.testsResultats : '',
+});
 const nomComplet = (m) => [m.prenom, m.nom].filter(Boolean).join(' ');
 // Ressource de projet → format attendu par le lecteur de documents du site
 const versDoc = (r) => {
@@ -85,7 +101,7 @@ export default function FicheProjetPage() {
     getDoc(doc(db, 'projets', id))
       .then((snap) => {
         if (!snap.exists()) return setEtat('introuvable');
-        setProjet({ id: snap.id, ...snap.data() });
+        setProjet(normaliser({ id: snap.id, ...snap.data() }));
         setEtat('ok');
       })
       .catch((e) => { console.error(e); setEtat('erreur'); });
@@ -105,6 +121,24 @@ export default function FicheProjetPage() {
     if (!confirm('Supprimer cette ressource du projet ? Cette action est définitive.')) return;
     try { await deleteDoc(doc(db, 'projets', id, 'ressources', rid)); }
     catch (e) { console.error(e); alert('Suppression impossible.'); }
+  };
+
+  // Suppression du projet : réservée à l'admin et au prof qui l'a créé
+  const peutSupprimer = userData?.role === 'ADMIN' || (!!projet?.profId && projet.profId === (user?.uid || userData?.uid));
+  const [suppression, setSuppression] = useState(false);
+  const supprimerProjet = async () => {
+    if (!confirm(`Supprimer définitivement le projet « ${projet.titre} » et ses ${ressources.length} ressource(s) ?\n\nCette action est irréversible.`)) return;
+    setSuppression(true);
+    try {
+      // Firestore ne supprime pas les sous-collections avec le document : on retire d'abord les ressources
+      await Promise.all(ressources.map((r) => deleteDoc(doc(db, 'projets', id, 'ressources', r.id))));
+      await deleteDoc(doc(db, 'projets', id));
+      router.replace(retour);
+    } catch (e) {
+      console.error(e);
+      alert('Suppression impossible. Vérifiez votre connexion ou vos droits.');
+      setSuppression(false);
+    }
   };
 
   if (!userData) return null;
@@ -127,9 +161,9 @@ export default function FicheProjetPage() {
   const docs = ressources.map(versDoc);
   const autres = projets.filter((p) => p.id !== projet.id && typeDuProjet(p)?.cle === t?.cle).slice(0, 4);
   const reperes = [
-    projet.annee && { val: projet.annee, lib: 'promotion' },
-    projet.duree && { val: projet.duree, lib: 'durée' },
-    projet.groupe && { val: projet.groupe, lib: 'équipe' },
+    enTexte(projet.annee) && { val: enTexte(projet.annee), lib: 'promotion' },
+    enTexte(projet.duree) && { val: enTexte(projet.duree), lib: 'durée' },
+    enTexte(projet.groupe) && { val: enTexte(projet.groupe), lib: 'équipe' },
     t && { val: t.competences.map((c) => c.code).join(' · '), lib: 'compétences évaluées' },
   ].filter(Boolean);
   const sections = [
@@ -149,12 +183,12 @@ export default function FicheProjetPage() {
           <p className="text-xs text-white/70 flex flex-wrap items-center gap-1.5">
             <Link href={retour} className="inline-flex items-center gap-1 hover:text-white"><IconArrowLeft size={13} /> Projets</Link>
             {t && <>/ <Link href={`/dashboard/projet/${t.cle}`} className="hover:text-white">{t.court} · {t.unite}</Link></>}
-            / <span className="text-white/90">{projet.titre}</span>
+            / <span className="text-white/90">{enTexte(projet.titre)}</span>
           </p>
           {t && <span className="inline-flex mt-4 text-[11.5px] font-extrabold px-2.5 py-1 rounded-md" style={{ background: t.fond, color: t.couleur }}>{t.label} · {t.unite}</span>}
           {projet.statut !== 'publié' && <span className="inline-flex mt-4 ml-2 text-[11.5px] font-extrabold px-2.5 py-1 rounded-md bg-white text-cpi-navy">Brouillon</span>}
-          <h1 className="font-display font-black text-3xl md:text-4xl mt-3">{projet.titre}</h1>
-          {projet.description && <p className="text-white/90 leading-relaxed mt-2 max-w-2xl">{projet.description}</p>}
+          <h1 className="font-display font-black text-3xl md:text-4xl mt-3">{enTexte(projet.titre)}</h1>
+          {enTexte(projet.description) && <p className="text-white/90 leading-relaxed mt-2 max-w-2xl">{enTexte(projet.description)}</p>}
           {reperes.length > 0 && (
             <div className="flex flex-wrap gap-2.5 mt-5">
               {reperes.map((r) => (
@@ -198,7 +232,7 @@ export default function FicheProjetPage() {
           ['Étudiants', etudiants.length ? <div className="flex flex-wrap gap-2.5">{etudiants.map((m, i) => <Personne key={i} m={m} i={i} />)}</div> : null],
           ['Encadrants', encadrants.length ? <div className="flex flex-wrap gap-2.5">{encadrants.map((m, i) => <Personne key={i} m={m} i={i + 3} />)}</div> : null],
           ['Formations partenaires', projet.formations?.length ? <div className="flex flex-wrap gap-1.5">{projet.formations.map((f) => <span key={f} className="text-xs font-bold px-2 py-1 rounded-md border border-cpi-border text-cpi-navy">{f}</span>)}</div> : null],
-          ['Partenaire industriel', projet.partenaire ? <span className="text-xs font-bold px-2 py-1 rounded-md border border-cpi-border text-cpi-navy">{projet.partenaire}</span> : null],
+          ['Partenaire industriel', enTexte(projet.partenaire) ? <span className="text-xs font-bold px-2 py-1 rounded-md border border-cpi-border text-cpi-navy">{enTexte(projet.partenaire)}</span> : null],
         ].map(([titre, contenu]) => (
           <div key={titre} className="p-4">
             <p className="text-[10.5px] uppercase tracking-wider text-cpi-ink/70 mb-2">{titre}</p>
@@ -216,6 +250,11 @@ export default function FicheProjetPage() {
         {estProf && (
           <button type="button" onClick={() => setEdition(true)} className="ml-auto inline-flex items-center gap-1.5 bg-cpi-teal text-white rounded-full px-4 py-1.5 text-[13px] font-bold hover:bg-[#15697b]">
             <IconPencil size={15} />Éditer le contenu
+          </button>
+        )}
+        {peutSupprimer && (
+          <button type="button" onClick={supprimerProjet} disabled={suppression} className={`${estProf ? '' : 'ml-auto '}inline-flex items-center gap-1.5 bg-white border border-red-300 text-red-700 rounded-full px-4 py-1.5 text-[13px] font-bold hover:bg-red-50 disabled:opacity-60`}>
+            <IconTrash size={15} />{suppression ? 'Suppression…' : 'Supprimer le projet'}
           </button>
         )}
       </nav>
@@ -336,7 +375,7 @@ export default function FicheProjetPage() {
         <Link href={retour} className="inline-flex items-center gap-2 bg-cpi-navy text-white font-bold text-sm px-5 py-3 rounded-xl hover:bg-cpi-teal">
           <IconArrowLeft size={16} /> Retour aux projets
         </Link>
-        {projet.duree && <span className="inline-flex items-center gap-1.5 text-xs text-cpi-ink"><IconClock size={14} />Durée : {projet.duree}</span>}
+        {enTexte(projet.duree) && <span className="inline-flex items-center gap-1.5 text-xs text-cpi-ink"><IconClock size={14} />Durée : {enTexte(projet.duree)}</span>}
       </div>
 
       {/* Plein écran de la galerie */}
