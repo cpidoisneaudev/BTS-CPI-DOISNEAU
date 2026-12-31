@@ -316,7 +316,7 @@ export default function FicheProjetPage() {
       </Section>
 
       <Section id="realisation" lettre="C" titre="Réalisation">
-        {videos.length || photos.length > 1 ? (
+        {videos.length ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {videos.map((v, i) => {
               const yt = getYouTubeId(v.youtubeUrl);
@@ -331,15 +331,8 @@ export default function FicheProjetPage() {
                 </button>
               );
             })}
-            {photos.slice(1).map((ph, i) => (
-              <button key={`p${i}`} type="button" onClick={() => { setPhoto(i + 1); setPleinEcran(true); }} className="h-44 rounded-xl overflow-hidden border border-cpi-border bg-white p-1.5 hover:border-cpi-teal" aria-label={ph.caption || `Photo ${i + 2}`}>
-                {/* Image entière (schémas, plans) : pas de recadrage */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={ph.url} alt={ph.caption || ''} className="w-full h-full object-contain" />
-              </button>
-            ))}
           </div>
-        ) : <div className="bg-white border border-cpi-border rounded-2xl p-5 text-[13.5px]">{vide('Photos et vidéos du prototype')}</div>}
+        ) : <div className="bg-white border border-cpi-border rounded-2xl p-5 text-[13.5px]">{vide('Vidéos du prototype')}</div>}
       </Section>
 
       <Section id="resultats" lettre="D" titre="Résultats">
