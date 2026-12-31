@@ -43,7 +43,7 @@ export function lienFichier(c, telecharger = false) {
 
 /* ---------- PDF avec pdf.js ---------- */
 
-function LecteurPdf({ url, relais }) {
+function LecteurPdf({ url, relais, enUneFois = false }) {
   const zoneRef = useRef(null);
   const [doc, setDoc] = useState(null);
   const [echec, setEchec] = useState(false);
@@ -62,11 +62,13 @@ function LecteurPdf({ url, relais }) {
         // 1) lien direct ; 2) si Cloudinary bloque la lecture depuis le site, passage par notre relais
         let d;
         try {
-          tache = pdfjs.getDocument({ url });
+          // enUneFois : un seul téléchargement au lieu de dizaines de petites requêtes (fichiers Drive
+          // passant par notre relais, où chaque requête coûte une vérification de session + Google)
+          tache = pdfjs.getDocument({ url, ...(enUneFois && { disableRange: true, disableStream: false, disableAutoFetch: true }) });
           d = await tache.promise;
         } catch {
           if (annule) return;
-          tache = pdfjs.getDocument({ url: relais });
+          tache = pdfjs.getDocument({ url: relais, ...(enUneFois && { disableRange: true }) });
           d = await tache.promise;
         }
         if (!annule) setDoc(d);
@@ -79,7 +81,7 @@ function LecteurPdf({ url, relais }) {
       annule = true;
       tache?.destroy();
     };
-  }, [url, relais]);
+  }, [url, relais, enUneFois]);
 
   // Dessin des pages (redessinées à chaque zoom)
   useEffect(() => {
@@ -205,7 +207,7 @@ export function LecteurDrive({ id }) {
   if (!info) {
     return <div className="h-full flex items-center justify-center"><div className="w-8 h-8 border-2 border-cpi-teal border-t-transparent rounded-full animate-spin" /></div>;
   }
-  if (info.type === "application/pdf") return <LecteurPdf key={relais} url={relais} relais={relais} />;
+  if (info.type === "application/pdf") return <LecteurPdf key={relais} url={relais} relais={relais} enUneFois />;
   if (info.type?.startsWith("video/")) {
     return (
       <div className="h-full flex items-center justify-center p-6">

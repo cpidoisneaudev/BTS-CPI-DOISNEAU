@@ -43,8 +43,18 @@ export const estDocGoogle = (mime) => (mime || '').startsWith('application/vnd.g
 
 const API = 'https://www.googleapis.com/drive/v3/files';
 
-// Nom, type et taille d'un fichier Drive ; null si le robot n'y a pas accès
+// Nom, type et taille d'un fichier Drive ; null si le robot n'y a pas accès.
+// Gardé 10 min en mémoire : évite un aller-retour vers Google à chaque requête du lecteur.
+const infos = new Map();
 export async function infoDrive(id) {
+  const connu = infos.get(id);
+  if (connu && Date.now() < connu.expire) return connu.info;
+  const info = await lireInfoDrive(id);
+  if (info) infos.set(id, { info, expire: Date.now() + 10 * 60_000 });
+  return info;
+}
+
+async function lireInfoDrive(id) {
   const jeton = await jetonDrive();
   const rep = await fetch(`${API}/${id}?fields=name,mimeType,size&supportsAllDrives=true`, {
     headers: { Authorization: `Bearer ${jeton}` },
