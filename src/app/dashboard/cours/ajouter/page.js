@@ -28,6 +28,9 @@ const TYPES = [
 const PROTEGES = ['examen', 'devoir', 'corrige'];
 const TAILLE_MAX = 10 * 1024 * 1024; // limite d'un fichier sur le compte Cloudinary gratuit
 
+const aujourdhuiISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const LIBELLE_CIBLE = { td: 'TD', tp: 'TP', devoir: 'Devoir', examen: 'Examen' };
+
 // Identifiant d'un lien Google Drive : …/file/d/ID/… ou …?id=ID
 const getDriveId = (url) => url.match(/\/file\/d\/([\w-]{10,})/)?.[1] || url.match(/[?&]id=([\w-]{10,})/)?.[1] || null;
 
@@ -48,7 +51,13 @@ export default function AjouterCoursPage() {
     sousChapitre: '',
     youtubeUrl: '',
     driveUrl: '',
+    // Vue Progression : date de la séance (semaine du tableau), code court facultatif, TD corrigé
+    semaine: aujourdhuiISO(),
+    code: '',
+    corrigeDe: '',
   });
+  // TD, TP, devoirs et examens de la matière, proposés pour accrocher un corrigé
+  const [cibles, setCibles] = useState([]);
   const [fichier, setFichier] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -80,6 +89,10 @@ export default function AjouterCoursPage() {
         const ref = [...new Set((refSnap?.docs || []).map(d => d.data().seq?.trim()).filter(Boolean))]
           .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
         const docs = snap.docs.map(d => d.data());
+        setCibles(snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(d => LIBELLE_CIBLE[d.type])
+          .sort((a, b) => (a.titre || '').localeCompare(b.titre || '', 'fr', { numeric: true })));
         const chapitres = [...new Set(docs.map(d => d.chapitre?.trim()).filter(Boolean))]
           .filter(c => !ref.includes(c))
           .sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
@@ -92,7 +105,7 @@ export default function AjouterCoursPage() {
         setChapitresExistants(chapitres);
         setSousExistants(sous);
         // Reset chapitre selection
-        setForm(prev => ({ ...prev, chapitre: '', sousChapitre: '' }));
+        setForm(prev => ({ ...prev, chapitre: '', sousChapitre: '', corrigeDe: '' }));
         setNouveauChapitre(false);
       } catch (err) {
         console.error(err);
@@ -172,6 +185,9 @@ export default function AjouterCoursPage() {
         type: form.type,
         chapitre: form.chapitre.trim() || '',
         sousChapitre: form.sousChapitre.trim() || '',
+        ...(/^\d{4}-\d{2}-\d{2}$/.test(form.semaine) && { semaine: form.semaine }),
+        ...(form.code.trim() && { code: form.code.trim().slice(0, 10) }),
+        ...(form.type === 'corrige' && form.corrigeDe && { corrigeDe: form.corrigeDe }),
         sourceType,
         ...(sourceType === 'fichier' && ressource && ressource.protege && {
           // Pas de lien Cloudinary enregistré : le relais fabrique un lien signé à chaque lecture
@@ -368,6 +384,33 @@ export default function AjouterCoursPage() {
                   </datalist>
                 </div>
               )}
+            </div>
+          )}
+
+          {/* Progression : semaine de la séance, code court, TD corrigé */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">Date de la séance <span className="font-normal">(place le document dans sa semaine)</span></label>
+              <input type="date" value={form.semaine} onChange={(e) => setForm({ ...form, semaine: e.target.value })}
+                className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] transition-colors" />
+            </div>
+            <div>
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">Code court <span className="font-normal">(facultatif — ex. TD2.1)</span></label>
+              <input type="text" maxLength={10} value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })}
+                placeholder="Numéroté automatiquement si vide"
+                className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] placeholder-[#4b5d70] focus:outline-none focus:border-[#1b7f95] transition-colors" />
+            </div>
+          </div>
+          {form.type === 'corrige' && form.matiere && (
+            <div>
+              <label className="text-xs text-[#4b5d70] mb-1.5 block">Corrigé de… <span className="font-normal">(le lien « corrigé » s'affichera à côté)</span></label>
+              <select value={form.corrigeDe} onChange={(e) => setForm({ ...form, corrigeDe: e.target.value })}
+                className="w-full bg-[#ffffff] border border-[#d3dce5] rounded-lg px-4 py-2.5 text-sm text-[#0f2c4c] focus:outline-none focus:border-[#1b7f95] transition-colors">
+                <option value="">— Aucun (corrigé affiché seul) —</option>
+                {cibles.map((c) => (
+                  <option key={c.id} value={c.id}>{LIBELLE_CIBLE[c.type]} · {c.code ? `${c.code} · ` : ''}{c.titre}{c.chapitre ? ` (${c.chapitre})` : ''}</option>
+                ))}
+              </select>
             </div>
           )}
 

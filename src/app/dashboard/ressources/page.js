@@ -6,10 +6,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { collection, query, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import {
-  IconSearch, IconList, IconLayoutGrid, IconEye, IconPlayerPlay, IconDownload,
+  IconSearch, IconList, IconLayoutGrid, IconTable, IconEye, IconPlayerPlay, IconDownload,
   IconChevronRight, IconChevronDown, IconMathFunction, IconAtom, IconLanguage, IconBook, IconLock,
 } from '@tabler/icons-react';
 import LecteurDocument, { familleFichier, lienFichier } from '@/components/LecteurDocument';
+import VueProgression from '@/components/VueProgression';
 
 /* Dessins techniques au trait (vectoriels, quelques octets) */
 const DESSINS = {
@@ -92,7 +93,7 @@ export default function MesEnseignementsPage() {
   const [ouverts, setOuverts] = useState({});
   const [type, setType] = useState('tous');
   const [recherche, setRecherche] = useState('');
-  const [vue, setVue] = useState('liste');
+  const [vue, setVue] = useState('progression'); // progression (tableau par semaine), liste ou cartes
   const [lecteur, setLecteur] = useState(null); // index dans « affiches »
   const [maintenant] = useState(() => Date.now() / 1000); // pour l'étiquette « NOUVEAU »
 
@@ -230,19 +231,28 @@ export default function MesEnseignementsPage() {
               );
             })}
           </div>
+          {vue === 'progression' && arbre.length > 1 && (
+            // En vue Progression, la colonne « Chapitres » est remplacée par ce filtre
+            <select value={noeud?.chapitre || ''} onChange={(e) => setNoeud(e.target.value ? { chapitre: e.target.value } : null)}
+              aria-label="Filtrer par séquence"
+              className="px-3 py-2 rounded-lg text-[0.8rem] font-semibold border border-cpi-border bg-white text-cpi-navy max-w-[16rem]">
+              <option value="">Séquence : toutes</option>
+              {arbre.map(([ch]) => <option key={ch} value={ch}>{ch}</option>)}
+            </select>
+          )}
           <div className="flex rounded-xl border border-cpi-border bg-white overflow-hidden" role="group" aria-label="Affichage">
-            {[['liste', IconList, 'Vue liste'], ['cartes', IconLayoutGrid, 'Vue cartes']].map(([v, Icon, label]) => (
-              <button key={v} type="button" aria-label={label} aria-pressed={vue === v} onClick={() => setVue(v)}
-                className={`px-3 py-2.5 ${vue === v ? 'bg-cpi-teal text-white' : 'text-cpi-ink hover:text-cpi-teal'}`}>
-                <Icon size={18} />
+            {[['progression', IconTable, 'Progression'], ['liste', IconList, 'Liste'], ['cartes', IconLayoutGrid, 'Cartes']].map(([v, Icon, label]) => (
+              <button key={v} type="button" aria-label={`Vue ${label.toLowerCase()}`} aria-pressed={vue === v} onClick={() => setVue(v)}
+                className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-[0.8rem] font-semibold ${vue === v ? 'bg-cpi-teal text-white' : 'text-cpi-ink hover:text-cpi-teal'}`}>
+                <Icon size={18} /><span className="hidden sm:inline">{label}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[17rem_1fr] gap-5 mt-4">
-          {/* Chapitres */}
-          <aside className="bg-white border border-cpi-border rounded-2xl p-2.5 self-start">
+        <div className={`grid grid-cols-1 gap-5 mt-4 ${vue === 'progression' ? '' : 'lg:grid-cols-[17rem_1fr]'}`}>
+          {/* Chapitres (pas en vue Progression : la séquence est une colonne du tableau) */}
+          <aside className={`bg-white border border-cpi-border rounded-2xl p-2.5 self-start ${vue === 'progression' ? 'hidden' : ''}`}>
             <h2 className="font-display font-black text-lg text-cpi-navy px-2.5 pt-2 pb-2.5 border-b border-cpi-border mb-1.5">Chapitres</h2>
             <button type="button" onClick={() => setNoeud(null)}
               className={`w-full flex justify-between items-center px-2.5 py-2 rounded-lg text-sm font-semibold ${!noeud ? 'bg-[#e4ecf8] text-[#2c5a94]' : 'text-cpi-navy hover:bg-cpi-bg'}`}>
@@ -283,8 +293,12 @@ export default function MesEnseignementsPage() {
           {/* Documents */}
           <section className="bg-white border border-cpi-border rounded-2xl overflow-hidden min-w-0">
             <div className="px-5 pt-4 pb-3">
-              <h2 className="font-display font-black text-xl text-cpi-navy">{titreZone}</h2>
-              <p className="text-xs text-cpi-ink mt-0.5">{noeud?.sous ? `${noeud.chapitre} · ` : ''}{m.label}</p>
+              <h2 className="font-display font-black text-xl text-cpi-navy">{vue === 'progression' ? 'Progression' : titreZone}</h2>
+              <p className="text-xs text-cpi-ink mt-0.5">
+                {vue === 'progression'
+                  ? `${noeud ? `${noeud.chapitre} · ` : ''}${m.label} · semaine par semaine, la plus récente en haut`
+                  : `${noeud?.sous ? `${noeud.chapitre} · ` : ''}${m.label}`}
+              </p>
             </div>
 
             {chargement ? (
@@ -293,6 +307,8 @@ export default function MesEnseignementsPage() {
               <p className="text-sm text-cpi-ink text-center py-14 px-6 border-t border-cpi-border">
                 {deLaMatiere.length ? 'Aucun document ne correspond à votre recherche.' : 'Aucun document publié dans cette matière pour le moment.'}
               </p>
+            ) : vue === 'progression' ? (
+              <VueProgression docs={affiches} maintenant={maintenant} ouvrir={(d) => { const i = affiches.indexOf(d); if (i >= 0) setLecteur(i); }} />
             ) : vue === 'liste' ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
