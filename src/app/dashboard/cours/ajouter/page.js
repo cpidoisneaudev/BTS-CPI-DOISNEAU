@@ -141,10 +141,6 @@ export default function AjouterCoursPage() {
         : 'Fichier trop lourd (plus de 10 Mo) : déposez-le sur Google Drive et choisissez « Lien Google Drive ».');
       return;
     }
-    if (sourceType === 'drive' && protege) {
-      setError('Les devoirs, examens et corrigés doivent être déposés en fichier, pour rester protégés.');
-      return;
-    }
     if (sourceType === 'drive' && !getDriveId(form.driveUrl)) {
       setError('Lien Google Drive invalide : copiez le lien de partage du fichier.');
       return;
@@ -198,8 +194,11 @@ export default function AjouterCoursPage() {
         ...(sourceType === 'drive' && {
           driveUrl: form.driveUrl.trim(),
           driveId: getDriveId(form.driveUrl),
+          // Devoir, examen, corrigé : lu par le relais du site (réservé aux comptes connectés).
+          // Cours, TD, TP : aperçu Google, beaucoup plus rapide.
+          ...(protege && { driveProtege: true }),
           // Type du fichier (PDF, vidéo…) : le lecteur l'ouvre tout de suite, sans appel préalable
-          ...(driveVu?.id === getDriveId(form.driveUrl) && { driveType: driveVu.type }),
+          ...(protege && driveVu?.id === getDriveId(form.driveUrl) && { driveType: driveVu.type }),
         }),
         ...(sourceType === 'youtube' && {
           youtubeUrl: form.youtubeUrl,
@@ -450,9 +449,7 @@ export default function AjouterCoursPage() {
               <button
                 type="button"
                 onClick={() => setSourceType('drive')}
-                disabled={PROTEGES.includes(form.type)}
-                title={PROTEGES.includes(form.type) ? 'Devoirs, examens et corrigés : fichier uniquement (protégé)' : ''}
-                className={`flex-1 text-xs py-2.5 rounded-lg border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                className={`flex-1 text-xs py-2.5 rounded-lg border transition-colors ${
                   sourceType === 'drive'
                     ? 'bg-[#1b7f95] text-white border-[#1b7f95]'
                     : 'bg-[#ffffff] text-[#4b5d70] border-[#d3dce5] hover:border-[#1b7f95]'
@@ -480,19 +477,27 @@ export default function AjouterCoursPage() {
                 {form.driveUrl && !getDriveId(form.driveUrl) && (
                   <p className="text-xs text-red-600">Lien non reconnu : utilisez « Partager → Copier le lien » sur le fichier.</p>
                 )}
-                <p className="text-xs text-[#4b5d70] leading-relaxed">
-                  Pour les fichiers de plus de 10 Mo. Le fichier ne s'ouvre que pour les comptes connectés du site.
-                  Dans Google Drive : clic droit sur le fichier → <b>Partager</b>, puis au choix :
-                </p>
-                <ul className="text-xs text-[#4b5d70] leading-relaxed list-disc pl-5">
-                  <li><b>Cours, TD, TP</b> : Accès général « Tous les utilisateurs disposant du lien », rôle Lecteur.</li>
-                  <li><b>Examen, corrigé (recommandé)</b> : Accès général « Limité », et ajoutez l'adresse du site (affichée dans l'aperçu ci-dessous) comme Lecteur.</li>
-                </ul>
-                <p className="text-xs text-[#4b5d70]">Puis <b>Copier le lien</b> et collez-le ici.</p>
+                {PROTEGES.includes(form.type) ? (
+                  <p className="text-xs text-[#4b5d70] leading-relaxed">
+                    Pour les fichiers de plus de 10 Mo. Dans Google Drive : clic droit sur le fichier → <b>Partager</b> →
+                    Accès général <b>« Limité »</b>, puis ajoutez comme <b>Lecteur</b> l'adresse du site (affichée dans l'aperçu
+                    ci-dessous) → <b>Copier le lien</b>. Personne ne pourra l'ouvrir en dehors du site.
+                  </p>
+                ) : (
+                  <p className="text-xs text-[#4b5d70] leading-relaxed">
+                    Pour les fichiers de plus de 10 Mo. Dans Google Drive : clic droit sur le fichier → <b>Partager</b> →
+                    Accès général : <b>« Tous les utilisateurs disposant du lien »</b>, rôle <b>Lecteur</b> → <b>Copier le lien</b>.
+                  </p>
+                )}
                 {getDriveId(form.driveUrl) && (
-                  // Aperçu par le relais du site : s'il s'affiche, les étudiants pourront l'ouvrir
                   <div className="mt-1 rounded-xl overflow-hidden border border-[#d3dce5] bg-cpi-bg h-72">
-                    <LecteurDrive key={getDriveId(form.driveUrl)} id={getDriveId(form.driveUrl)} onInfo={(i) => setDriveVu({ id: getDriveId(form.driveUrl), type: i.type })} />
+                    {/* Aperçu tel que les étudiants le verront : s'il s'affiche, ils pourront l'ouvrir */}
+                    <LecteurDrive
+                      key={`${getDriveId(form.driveUrl)}-${PROTEGES.includes(form.type)}`}
+                      id={getDriveId(form.driveUrl)}
+                      protege={PROTEGES.includes(form.type)}
+                      onInfo={(i) => setDriveVu({ id: getDriveId(form.driveUrl), type: i.type })}
+                    />
                   </div>
                 )}
               </div>

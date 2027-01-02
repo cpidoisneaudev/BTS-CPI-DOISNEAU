@@ -26,9 +26,12 @@ export function familleFichier(c) {
 // Les fichiers enregistrés sans extension (ex. …/raw/upload/…/file_lp90pq) passent par notre relais
 // /api/fichier, qui leur donne le bon type et un vrai nom (« Titre.pdf »).
 export function lienFichier(c, telecharger = false) {
-  // Gros fichier Google Drive : servi par notre relais (lecture par le compte robot du site)
+  // Gros fichier Google Drive : protégé → notre relais (compte robot) ; sinon Google directement
   if (c.sourceType === 'drive' && c.driveId) {
-    return `/api/fichier?drive=${encodeURIComponent(c.driveId)}${telecharger ? '&dl=1' : ''}`;
+    if (c.driveProtege) return `/api/fichier?drive=${encodeURIComponent(c.driveId)}${telecharger ? '&dl=1' : ''}`;
+    return telecharger
+      ? `https://drive.google.com/uc?export=download&id=${c.driveId}`
+      : `https://drive.google.com/file/d/${c.driveId}/view`;
   }
   if (!c.fileUrl) return null;
   // Fichier privé (devoir, examen, corrigé) : fileUrl est déjà l'adresse du relais
@@ -189,10 +192,19 @@ function LecteurPdf({ url, relais, enUneFois = false }) {
 
 // Le fichier n'est jamais ouvert sur drive.google.com : seuls les comptes connectés du site
 // peuvent le lire, même s'il est en « Accès limité » dans Drive (partagé avec le compte robot).
+// protege : devoir, examen, corrigé → lu par notre relais (réservé aux comptes connectés, plus lent).
+//   Sinon (cours, TD, TP) : aperçu de Google, quasi instantané, fichier partagé par lien.
 // type : type du fichier enregistré à l'ajout de la ressource (driveType). S'il est connu, le
 // lecteur télécharge tout de suite, sans demander d'abord au serveur de quel fichier il s'agit.
 // onInfo : appelé avec les infos du fichier (utilisé par le formulaire d'ajout pour enregistrer le type).
-export function LecteurDrive({ id, type, onInfo }) {
+export function LecteurDrive({ id, protege, type, onInfo }) {
+  if (!protege) {
+    return <iframe src={`https://drive.google.com/file/d/${id}/preview`} className="w-full h-full bg-white" allow="autoplay" title="Document Google Drive" />;
+  }
+  return <LecteurDriveProtege id={id} type={type} onInfo={onInfo} />;
+}
+
+function LecteurDriveProtege({ id, type, onInfo }) {
   const relais = `/api/fichier?drive=${encodeURIComponent(id)}`;
   const [info, setInfo] = useState(type ? { type } : null);
   const [erreur, setErreur] = useState(null);
@@ -283,7 +295,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
 
   let contenu;
   if (c.sourceType === "drive" && c.driveId) {
-    contenu = <LecteurDrive key={c.driveId} id={c.driveId} type={c.driveType} />;
+    contenu = <LecteurDrive key={c.driveId} id={c.driveId} protege={c.driveProtege} type={c.driveType} />;
   } else if (c.sourceType === "youtube" && c.youtubeId) {
     contenu = (
       <div className="h-full flex items-center justify-center p-6">
