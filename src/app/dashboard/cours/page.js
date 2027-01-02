@@ -168,7 +168,7 @@ export default function MesCoursPage() {
     }
     if (selected.sourceType === 'drive' && selected.driveId) {
       return (
-        <LecteurDrive key={selected.driveId} id={selected.driveId} />
+        <LecteurDrive key={selected.driveId} id={selected.driveId} type={selected.driveType} />
       );
     }
     if (selected.fileUrl) {

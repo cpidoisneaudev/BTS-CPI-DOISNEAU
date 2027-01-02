@@ -49,6 +49,7 @@ function LecteurPdf({ url, relais, enUneFois = false }) {
   const [echec, setEchec] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [page, setPage] = useState(1);
+  const [progression, setProgression] = useState(null); // % téléchargé (gros fichiers Drive)
 
   // Chargement du document
   useEffect(() => {
@@ -65,9 +66,12 @@ function LecteurPdf({ url, relais, enUneFois = false }) {
           // enUneFois : un seul téléchargement au lieu de dizaines de petites requêtes (fichiers Drive
           // passant par notre relais, où chaque requête coûte une vérification de session + Google)
           tache = pdfjs.getDocument({ url, ...(enUneFois && { disableRange: true, disableStream: false, disableAutoFetch: true }) });
+          tache.onProgress = ({ loaded, total }) => { if (!annule && total) setProgression(Math.min(99, Math.round((loaded / total) * 100))); };
           d = await tache.promise;
-        } catch {
+        } catch (e) {
+          // Fermé pendant le chargement, ou même adresse que le relais : inutile de retélécharger
           if (annule) return;
+          if (url === relais) throw e;
           tache = pdfjs.getDocument({ url: relais, ...(enUneFois && { disableRange: true }) });
           d = await tache.promise;
         }
@@ -108,7 +112,8 @@ function LecteurPdf({ url, relais, enUneFois = false }) {
       }
     })().catch((e) => {
       // Normal quand on ferme le lecteur ou change de document pendant le dessin d'une page
-      if (e?.name !== "RenderingCancelledException") console.error(e);
+      if (annule || e?.name === "RenderingCancelledException") return;
+      console.error(e);
     });
     return () => { annule = true; };
   }, [doc, zoom]);
@@ -151,8 +156,16 @@ function LecteurPdf({ url, relais, enUneFois = false }) {
     <div className="relative h-full">
       <div ref={zoneRef} className="h-full overflow-auto pt-6 pb-24 px-6" />
       {!doc && (
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
           <div className="w-8 h-8 border-2 border-cpi-teal border-t-transparent rounded-full animate-spin" />
+          {progression !== null && (
+            <div className="w-48 text-center">
+              <div className="h-1.5 rounded-full bg-cpi-border overflow-hidden">
+                <div className="h-full bg-cpi-teal transition-[width]" style={{ width: `${progression}%` }} />
+              </div>
+              <p className="text-xs text-cpi-ink mt-1.5 tabular-nums">Chargement du document… {progression} %</p>
+            </div>
+          )}
         </div>
       )}
       {doc && (
@@ -176,23 +189,28 @@ function LecteurPdf({ url, relais, enUneFois = false }) {
 
 // Le fichier n'est jamais ouvert sur drive.google.com : seuls les comptes connectés du site
 // peuvent le lire, même s'il est en « Accès limité » dans Drive (partagé avec le compte robot).
-export function LecteurDrive({ id }) {
+// type : type du fichier enregistré à l'ajout de la ressource (driveType). S'il est connu, le
+// lecteur télécharge tout de suite, sans demander d'abord au serveur de quel fichier il s'agit.
+// onInfo : appelé avec les infos du fichier (utilisé par le formulaire d'ajout pour enregistrer le type).
+export function LecteurDrive({ id, type, onInfo }) {
   const relais = `/api/fichier?drive=${encodeURIComponent(id)}`;
-  const [info, setInfo] = useState(null);
+  const [info, setInfo] = useState(type ? { type } : null);
   const [erreur, setErreur] = useState(null);
 
   useEffect(() => {
+    if (type) return;
     let annule = false;
     fetch(`${relais}&info=1`)
       .then(async (r) => {
         const d = await r.json().catch(() => ({}));
         if (annule) return;
-        if (r.ok) setInfo(d);
+        if (r.ok) { setInfo(d); onInfo?.(d); }
         else setErreur(d.robot ? `Ce fichier n'est pas encore partagé avec le site. Le professeur doit le partager (lecteur) avec : ${d.robot}` : "Fichier Drive indisponible pour le moment.");
       })
       .catch(() => { if (!annule) setErreur("Fichier Drive indisponible pour le moment."); });
     return () => { annule = true; };
-  }, [relais]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- onInfo change à chaque rendu du parent
+  }, [relais, type]);
 
   if (erreur) {
     return (
@@ -219,7 +237,7 @@ export function LecteurDrive({ id }) {
     return (
       <div className="h-full flex items-center justify-center p-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={relais} alt={info.nom} className="max-w-full max-h-full object-contain rounded-lg shadow-lg bg-white" />
+        <img src={relais} alt={info.nom || ""} className="max-w-full max-h-full object-contain rounded-lg shadow-lg bg-white" />
       </div>
     );
   }
@@ -228,7 +246,7 @@ export function LecteurDrive({ id }) {
       <div className="bg-white border border-cpi-border rounded-2xl p-8 max-w-md text-center shadow-sm">
         <span className="mx-auto w-16 h-16 rounded-2xl flex items-center justify-center bg-[#e6f4ea] text-[#137333]"><IconBrandGoogleDrive size={30} /></span>
         <p className="font-display font-bold text-lg text-cpi-navy mt-4">Aperçu non disponible</p>
-        <p className="text-sm text-cpi-ink mt-2 break-words">{info.nom} : téléchargez le fichier pour l'ouvrir.</p>
+        <p className="text-sm text-cpi-ink mt-2 break-words">{info.nom ? `${info.nom} : t` : "T"}éléchargez le fichier pour l'ouvrir.</p>
         <a href={`${relais}&dl=1`} className="mt-5 inline-flex items-center gap-2 bg-cpi-teal text-white font-semibold text-sm px-4 py-2.5 rounded-lg hover:bg-[#15697b]">
           <IconDownload size={17} /> Télécharger
         </a>
@@ -265,7 +283,7 @@ export default function LecteurDocument({ docs, index, onChange, onClose, sousTi
 
   let contenu;
   if (c.sourceType === "drive" && c.driveId) {
-    contenu = <LecteurDrive key={c.driveId} id={c.driveId} />;
+    contenu = <LecteurDrive key={c.driveId} id={c.driveId} type={c.driveType} />;
   } else if (c.sourceType === "youtube" && c.youtubeId) {
     contenu = (
       <div className="h-full flex items-center justify-center p-6">

@@ -37,6 +37,8 @@ export default function AjouterCoursPage() {
   const { user, userData } = useAuth();
   const router = useRouter();
 
+  // Type du fichier Drive vérifié par l'aperçu, mémorisé avec l'identifiant pour ne pas garder celui d'un ancien lien
+  const [driveVu, setDriveVu] = useState(null);
   const [form, setForm] = useState({
     titre: '',
     description: '',
@@ -196,6 +198,8 @@ export default function AjouterCoursPage() {
         ...(sourceType === 'drive' && {
           driveUrl: form.driveUrl.trim(),
           driveId: getDriveId(form.driveUrl),
+          // Type du fichier (PDF, vidéo…) : le lecteur l'ouvre tout de suite, sans appel préalable
+          ...(driveVu?.id === getDriveId(form.driveUrl) && { driveType: driveVu.type }),
         }),
         ...(sourceType === 'youtube' && {
           youtubeUrl: form.youtubeUrl,
@@ -488,7 +492,7 @@ export default function AjouterCoursPage() {
                 {getDriveId(form.driveUrl) && (
                   // Aperçu par le relais du site : s'il s'affiche, les étudiants pourront l'ouvrir
                   <div className="mt-1 rounded-xl overflow-hidden border border-[#d3dce5] bg-cpi-bg h-72">
-                    <LecteurDrive key={getDriveId(form.driveUrl)} id={getDriveId(form.driveUrl)} />
+                    <LecteurDrive key={getDriveId(form.driveUrl)} id={getDriveId(form.driveUrl)} onInfo={(i) => setDriveVu({ id: getDriveId(form.driveUrl), type: i.type })} />
                   </div>
                 )}
               </div>
